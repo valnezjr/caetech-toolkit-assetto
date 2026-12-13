@@ -18,7 +18,7 @@ GitHub Pages distribui HTML, CSS, JavaScript e downloads. O criador roda no nave
 
 Arquivos do Assetto, músicas e perfis ficam no computador. Não há serviço de upload no Pages. O download separado do Runtime e seu manifesto permanecem no repositório caetech-runtime-assetto.
 
-Este repositório contém a distribuição compilada, editor compilado e ZIP do conector. O catálogo do conector começa vazio, com os serviços compartilhados necessários; não contém os carros, telas pessoais, preferências ou tokens do responsável pela publicação. Créditos e licenças dos componentes de compatibilidade acompanham a distribuição.
+Este repositório contém a distribuição compilada, editor compilado e ZIP do conector. O link de download usa o arquivo original do GitHub; o checksum consta em distribution.json. O catálogo do conector começa vazio, com os serviços compartilhados necessários; não contém os carros, telas pessoais, preferências ou tokens do responsável pela publicação. Créditos e licenças dos componentes de compatibilidade acompanham a distribuição.
 
 ## Manutenção e testes
 

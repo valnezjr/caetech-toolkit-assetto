@@ -1,6 +1,7 @@
 {
-  "builtAt": "2026-12-13T20:10:29.374Z",
+  "builtAt": "2026-12-13T20:32:15.569Z",
   "connector": "downloads/caetech-conector-699b8b085409.zip",
+  "connectorDownload": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-conector-699b8b085409.zip",
   "connectorSha256": "699b8b08540947016ce85f5ce94e83dbdb2dc82c61d7d9638f5e348d6f8a59ff",
   "files": 195
 }
