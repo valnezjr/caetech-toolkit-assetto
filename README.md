@@ -7,9 +7,9 @@ Aplicação web para criar telas, consultar o tutorial e configurar a integraç�
 ## Uso
 
 - **Criar telas e consultar o tutorial:** abra o site. Não precisa do conector. Exportar uma tela sem conexão baixa o ZIP no navegador.
-- **Preparar a instalação:** em Chrome/Edge, abra Instalação e atualizações e clique em Preparar Assetto. Escolha a pasta principal do jogo. Runtime, conector e Node portátil são instalados juntos. Requer CSP 0.2.8+ já instalado, Windows x64 ou Linux x64.
-- **Ativar uma vez:** execute Ativar Caetech Toolkit.cmd (Windows) ou `sh ativar-caetech-toolkit.sh` (Linux) na pasta do jogo. Isso registra o protocolo local. Nas próximas vezes, use **Abrir conector instalado** no site e confirme no navegador.
-- **Alternativa manual:** baixe o conector separado e use Node.js 24+. Firefox/Zen podem conectar ao serviço local, mas não oferecem a seleção direta da pasta usada nesta preparação.
+- **Instalar no Assetto Corsa:** baixe o pacote do seu sistema no site, extraia o ZIP completo e execute Instalar Caetech.cmd (Windows) ou `sh instalar-caetech.sh` em um terminal (Linux). O instalador inclui Runtime, conector e Node portátil, pede a pasta do jogo, registra a conexão e abre o site no navegador padrão. CSP 0.2.8+ já instalado é pré-requisito.
+- **Nas próximas visitas:** use Conectar ao Assetto no site e confirme a abertura do aplicativo. Não precisa executar um ativador separado.
+- **Compatibilidade:** Windows x64 e Linux x64. Zen/Firefox podem ser usados no fluxo principal. No Linux, a seleção de pasta usa zenity/kdialog quando disponíveis e permite informar o caminho no terminal como alternativa. Preparação direta pelo navegador e downloads separados ficam como opções avançadas.
 - O navegador pode pedir permissão para acessar serviços deste computador. Essa permissão é necessária para consultar a instalação pelo site.
 - Em Instalação e atualizações, informe a pasta principal do Assetto Corsa. Selecione o carro e aplique as telas; músicas e vínculos do volante continuam por essa conexão local.
 - **Para jogar:** o site e o conector podem ser encerrados. O Runtime do CSP executa as telas instaladas.

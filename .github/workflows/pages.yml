@@ -24,7 +24,7 @@ jobs:
       - name: Preparar aplicação web
         run: |
           mkdir -p _site
-          cp index.html distribution.json *.js *.css MOTHERSHIP-LICENSE _site/
+          cp index.html distribution.json installer.json *.js *.css MOTHERSHIP-LICENSE _site/
           cp -R editor conector _site/
           mkdir -p _site/dependencies
           cp dependencies/node.json _site/dependencies/

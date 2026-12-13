@@ -1,5 +1,15 @@
 # Histórico
 
+## 13/12/2026 — Instalação completa em um único fluxo
+
+- Tutorial reorganizado em cinco etapas navegáveis, com foco acessível, retomada da etapa, instruções curtas, ações para as áreas correspondentes e confirmação esperada em cada etapa. Cards, badges, alertas, acordeões e contador de etapas usam os estilos e tokens do Mothership DS, compostos em HTML. Ajuda agrupada por sintoma e validada por teclado e em 390px.
+- A entrada principal passa a ser Instalar no Assetto Corsa. Um ZIP completo por sistema inclui Runtime, conector e Node portátil. Extraia o ZIP e execute o instalador; ele pede a pasta principal do jogo, instala e registra a conexão local, abrindo o Toolkit no navegador padrão.
+- Nas próximas visitas, Conectar ao Assetto inicia o conector instalado. A seleção nativa de pasta elimina a dependência de Chrome/Edge do fluxo principal; preparação direta pelo navegador fica em opções avançadas.
+- Instalação do pacote funciona offline, com SHA-256 dos componentes, backup e preservação de alterações posteriores. O Runtime recebe seu token local sem baixar novamente o mod. Jogo aberto impede instalação.
+- Compatibilidade: Windows x64 e Linux x64; CSP 0.2.8+ deve estar instalado previamente. No Linux usa zenity/kdialog para escolher a pasta ou pede o caminho no terminal quando indisponíveis. Downloads separados continuam disponíveis.
+- Validação: 52 testes automatizados; ZIP extraído e instalação offline executados com o Node incluído em uma pasta temporária com espaços. Interface verificada sem File System Access API e em 390px. Seletor e registro nativos no Windows e teste em pista não validados nesta entrega.
+- Publicação: commit desta atualização no histórico Git da distribuição, em 13/12/2026.
+
 ## 13/12/2026 — Preparação pelo site e abertura do conector
 
 - Em Chrome/Edge, Preparar Assetto permite escolher a pasta principal do jogo e instalar Runtime, conector e Node.js portátil 24.24.0 juntos. Windows x64 e Linux x64; CSP 0.2.8+ já instalado é pré-requisito.
