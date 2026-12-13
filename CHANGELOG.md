@@ -1,5 +1,15 @@
 # Histórico
 
+## 13/12/2026 — Lista focada em carros do Automation
+
+- A lista exclui carros convencionais e identifica exports do Automation pelas tags, autoria do exportador ou cabeçalho do relatório, sem depender do nome da pasta.
+- Filtro inicial mostra carros com padrões de tela no relatório ou com configuração Caetech existente. Desmarcar permite os demais carros do Automation para configuração manual; carros convencionais permanecem fora.
+- Opções indicam cluster, multimídia e tela superior. Seleções ocultas pelo filtro são substituídas por uma opção válida, com contagem e estado vazio.
+- Listagem usa somente metadados/relatórios, evitando carregar todos os KN5. A malha exata continua sendo validada na inspeção/aplicação. Cache da inspeção mantém entradas por modelo sem limpar toda a coleção após 20 arquivos.
+- Conector atualizado para protocolo interno 3; o lançador substitui o serviço anterior ao abrir a versão nova para disponibilizar os dados de compatibilidade.
+- Validação: 53 testes automatizados e filtro no navegador, inclusive em 390px. Na instalação do ambiente: 18 exports do Automation e quatro opções no filtro inicial. Teste em pista não realizado nesta entrega.
+- Publicação: commit desta atualização no histórico Git da distribuição, em 13/12/2026.
+
 ## 13/12/2026 — Estados de conexão e notificações
 
 - Conectar ao Assetto mostra abertura, espera, verificação autenticada e conexão confirmada. Tem cancelamento, timeout, recuperação por janela local e orientação para instalar/reparar. Uma resposta de abertura do sistema não é tratada como sucesso; a API da instalação precisa autorizar o acesso.
