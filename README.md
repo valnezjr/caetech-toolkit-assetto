@@ -2,19 +2,21 @@
 
 [**Abrir o Toolkit web**](https://valnezjr.github.io/caetech-toolkit-assetto/) · [Conector local](https://valnezjr.github.io/caetech-toolkit-assetto/conector/) · [Runtime separado](https://valnezjr.github.io/caetech-runtime-assetto/)
 
-Aplicação web para criar telas, consultar o tutorial e configurar a integração Caetech com Assetto Corsa. Interface e editor são hospedados no GitHub Pages; operações nos arquivos do jogo são feitas pelo conector local.
+Aplicação web para criar telas, consultar o tutorial e configurar a integração Caetech com Assetto Corsa. Interface e editor são hospedados no GitHub Pages; a preparação usa a File System Access API mediante seleção da pasta; configurações dos carros usam o conector local.
 
 ## Uso
 
 - **Criar telas e consultar o tutorial:** abra o site. Não precisa do conector. Exportar uma tela sem conexão baixa o ZIP no navegador.
-- **Instalar ou configurar:** baixe o conector, extraia em uma pasta própria e instale Node.js 24 ou posterior. No Windows execute iniciar-conector.cmd; no Linux execute sh iniciar-conector.sh. No site, clique em Conectar instalação e confirme na janela local.
+- **Preparar a instalação:** em Chrome/Edge, abra Instalação e atualizações e clique em Preparar Assetto. Escolha a pasta principal do jogo. Runtime, conector e Node portátil são instalados juntos. Requer CSP 0.2.8+ já instalado, Windows x64 ou Linux x64.
+- **Ativar uma vez:** execute Ativar Caetech Toolkit.cmd (Windows) ou `sh ativar-caetech-toolkit.sh` (Linux) na pasta do jogo. Isso registra o protocolo local. Nas próximas vezes, use **Abrir conector instalado** no site e confirme no navegador.
+- **Alternativa manual:** baixe o conector separado e use Node.js 24+. Firefox/Zen podem conectar ao serviço local, mas não oferecem a seleção direta da pasta usada nesta preparação.
 - O navegador pode pedir permissão para acessar serviços deste computador. Essa permissão é necessária para consultar a instalação pelo site.
 - Em Instalação e atualizações, informe a pasta principal do Assetto Corsa. Selecione o carro e aplique as telas; músicas e vínculos do volante continuam por essa conexão local.
 - **Para jogar:** o site e o conector podem ser encerrados. O Runtime do CSP executa as telas instaladas.
 
 ## Arquitetura e dados
 
-GitHub Pages distribui HTML, CSS, JavaScript e downloads. O criador roda no navegador. O conector expõe uma API apenas em loopback e utiliza sessão temporária após confirmação local. CORS é limitado à origem oficial e todas as chamadas vindas do site precisam da sessão; páginas e token persistente locais não são expostos a essa sessão.
+GitHub Pages distribui a interface e os manifestos. Pacotes são baixados do repositório oficial no GitHub, com verificação SHA-256. Node portátil inclui a licença upstream. O criador roda no navegador. O conector expõe uma API apenas em loopback e utiliza sessão temporária após confirmação local. CORS é limitado à origem oficial e todas as chamadas vindas do site precisam da sessão; páginas e token persistente locais não são expostos a essa sessão.
 
 Arquivos do Assetto, músicas e perfis ficam no computador. Não há serviço de upload no Pages. O download separado do Runtime e seu manifesto permanecem no repositório caetech-runtime-assetto.
 

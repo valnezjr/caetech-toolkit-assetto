@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "caetech-node-portable",
+  "version": "24.24.0",
+  "platforms": {
+    "linux-x64": {
+      "url": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/dependencies/node-v24.24.0-linux-x64-482f805e11bb.zip",
+      "sha256": "482f805e11bba71b8f92bf776e6d2ad1d665c4fdff7881974a8985254feec2f4",
+      "size": 46263924,
+      "files": {
+        "node": "33a44002e9325102d5c6b62ded489d780fa5de598991538bc3c83187718ce48f",
+        "LICENSE.txt": "0d3371e921ea91519c5fb046f169eb2fb3ac3a9cee53d06a7e87604425dc491b"
+      },
+      "source": {
+        "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-linux-x64.tar.gz",
+        "sha256": "dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937"
+      }
+    },
+    "win-x64": {
+      "url": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/dependencies/node-v24.24.0-win-x64-707a9ffc5452.zip",
+      "sha256": "707a9ffc545250191572d45d9689f4809d1f2f3e847deba31c6c568988f4d97b",
+      "size": 36282176,
+      "files": {
+        "node.exe": "48d1892809ac34d21aed7b21b3fbf6d6a4273b34a6637215e02f2d8fcefcb38e",
+        "LICENSE.txt": "64baf6633cdbe45fcb8c0cabcb9c278b325b1ff1f828b51481d4e4e2b4c8c7c6"
+      },
+      "source": {
+        "url": "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-x64.zip",
+        "sha256": "97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc"
+      }
+    }
+  }
+}

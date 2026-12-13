@@ -1,14 +1,10 @@
-# Caetech Toolkit no navegador · 13/12/2026
+# Preparar o Assetto pelo Toolkit web · 13/12/2026
 
-Abra: https://valnezjr.github.io/caetech-toolkit-assetto/
+- Um botão instala Runtime, conector e Node portátil na pasta escolhida do Assetto.
+- Ative o conector uma vez pelo arquivo criado no jogo. Depois, abra-o pelo botão do próprio site e confirme no navegador.
+- Backup e verificação dos downloads; arquivos modificados são preservados.
+- Preparação direta: Chrome/Edge, Windows x64 ou Linux x64, com CSP 0.2.8+ instalado. Firefox/Zen continuam com conexão local e download separado.
+- Site e conector podem ser fechados para jogar com telas já configuradas.
+- Validado em instalações temporárias e Chromium. Ativação nativa no Windows ainda não validada.
 
-- Toolkit hospedado no GitHub Pages, com criador de telas e tutorial.
-- Crie e baixe o ZIP sem instalar o conector.
-- Para configurar o carro, inicie o conector local, clique em Conectar instalação e confirme a conexão.
-- O navegador pode pedir permissão de acesso aos serviços deste computador.
-- Runtime continua com download separado: https://valnezjr.github.io/caetech-runtime-assetto/
-- Depois de configurar, site e conector podem ficar fechados durante o jogo.
-
-Conector: https://valnezjr.github.io/caetech-toolkit-assetto/conector/
-
-Validado em Chromium/Linux, incluindo exportação, pareamento e instalação temporária. Windows e Zen/Firefox ainda precisam de teste manual; sem novo teste de pista.
+https://valnezjr.github.io/caetech-toolkit-assetto/

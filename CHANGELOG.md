@@ -1,5 +1,14 @@
 # Histórico
 
+## 13/12/2026 — Preparação pelo site e abertura do conector
+
+- Em Chrome/Edge, Preparar Assetto permite escolher a pasta principal do jogo e instalar Runtime, conector e Node.js portátil 24.24.0 juntos. Windows x64 e Linux x64; CSP 0.2.8+ já instalado é pré-requisito.
+- O ativador criado na pasta do jogo registra uma vez o protocolo caetech-toolkit. Depois, Abrir conector instalado inicia o serviço e conecta a mesma página, mediante confirmação do navegador. O site não executa programas sem essa ativação local.
+- Downloads verificam SHA-256, caminhos e limites; instalação tem backup e recuperação, preserva alterações posteriores e bloqueia com heartbeat do jogo ativo.
+- Conector separado e Runtime separado continuam disponíveis. Firefox/Zen podem usar o conector, mas a seleção direta da pasta exige Chrome/Edge.
+- Validação: 50 testes automatizados; preparação completa em pasta temporária, Node portátil Linux executado e pareamento do botão no Chromium com resposta nativa simulada. Ativação nativa no Windows e teste em pista não realizados nesta entrega.
+- Publicação: commit desta atualização no histórico Git da distribuição; fonte de desenvolvimento separado.
+
 ## 13/12/2026 — primeira distribuição web do Toolkit
 
 - Interface completa no GitHub Pages, com editor integrado e tutorial disponíveis sem conector.
