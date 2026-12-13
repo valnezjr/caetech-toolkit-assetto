@@ -1,5 +1,15 @@
 # Histórico
 
+## 13/12/2026 — Estados de conexão e notificações
+
+- Conectar ao Assetto mostra abertura, espera, verificação autenticada e conexão confirmada. Tem cancelamento, timeout, recuperação por janela local e orientação para instalar/reparar. Uma resposta de abertura do sistema não é tratada como sucesso; a API da instalação precisa autorizar o acesso.
+- Notificações do Mothership DS para progresso, informação, sucesso e erro, com ações, dispensa, temporizador e histórico da sessão. Erros e operações em andamento permanecem visíveis. As mensagens são compostas como texto, sem interpretar HTML dos arquivos ou erros.
+- Aplicação/restauração de telas, importação, músicas, mod, exportação do criador e encerramento do conector passam a mostrar feedback. Downloads são identificados como solicitados, sem afirmar que terminaram; captura de botão e atualização aguardando jogo fechado não são anunciadas como concluídas.
+- Botões de uma operação preservam os estados anteriores ao serem liberados, sem habilitar indevidamente controles de outras áreas. Perda de conexão, sessão expirada e falhas da consulta de controles têm aviso e recuperação.
+- Corrigido registro do protocolo no Linux: cache de aplicativos atualizado e caminhos simples sem aspas incompatíveis com o parser genérico do xdg-open. Abertura pelo protocolo e autorização na instalação real do ambiente foram verificadas sem reinstalar suas telas.
+- Validação: 52 testes automatizados; estados com timeout, bloqueio de pop-up, cancelamento, resposta tardia, token recusado, progresso e erro/sucesso de operações, histórico e viewport de 390px. Compatibilidade nativa do Windows e teste em pista não validados nesta entrega.
+- Publicação: commit desta atualização no histórico Git da distribuição, em 13/12/2026.
+
 ## 13/12/2026 — Instalação completa em um único fluxo
 
 - Tutorial reorganizado em cinco etapas navegáveis, com foco acessível, retomada da etapa, instruções curtas, ações para as áreas correspondentes e confirmação esperada em cada etapa. Cards, badges, alertas, acordeões e contador de etapas usam os estilos e tokens do Mothership DS, compostos em HTML. Ajuda agrupada por sintoma e validada por teclado e em 390px.

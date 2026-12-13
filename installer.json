@@ -2,17 +2,17 @@
   "format": 1,
   "id": "caetech-complete-installer",
   "runtime": "45f76ee84adbead86778a960c521ac5bc217b7b5435a0bf792f37dd00edf62e7",
-  "connector": "7645682d25ec98278e30f1871f819d41256700bf5b4fcea2040c19ee7ff97f7e",
+  "connector": "86835e9e0488db3400fb2665af72197470e1dd51e606aabf9205de12ae872304",
   "platforms": {
     "linux-x64": {
-      "url": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-instalar-linux-x64-dc44ac3d67d2.zip",
-      "sha256": "dc44ac3d67d2962d862b1776833c55de83b46f9c774e040f7d1b46cb800f1305",
-      "size": 49696960
+      "url": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-instalar-linux-x64-397e6e9a13ea.zip",
+      "sha256": "397e6e9a13ea8077b289a421368b3f0d20a4bc295c6f7641eec34d1a42061b70",
+      "size": 49703057
     },
     "win-x64": {
-      "url": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-instalar-win-x64-6eca8e246c49.zip",
-      "sha256": "6eca8e246c491fd64af5ef23e0a38c66b46d4751aaed7300c29b703f1fbbf8bd",
-      "size": 39715130
+      "url": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-instalar-win-x64-a5b83dd82404.zip",
+      "sha256": "a5b83dd82404307174fa3bb40c42350e481d8826a091d593a9f2b71c7c7f673a",
+      "size": 39721227
     }
   }
 }
