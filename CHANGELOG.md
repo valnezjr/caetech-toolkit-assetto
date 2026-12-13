@@ -1,0 +1,11 @@
+# Histórico
+
+## 13/12/2026 — primeira distribuição web do Toolkit
+
+- Interface completa no GitHub Pages, com editor integrado e tutorial disponíveis sem conector.
+- Exportação sem conexão baixa ZIP; instalação, catálogo local, músicas e volante utilizam conector durante a configuração.
+- Conexão confirmada em janela local, sessão temporária e controle de origem/token. O site não acessa diretamente o token persistente ou o HTML local.
+- ZIP do conector compilado para execução com Node.js 24 ou posterior; catálogo inicial vazio, serviços compartilhados e lançadores Windows/Linux.
+- Runtime preservado no canal separado caetech-runtime-assetto; site e conector podem ficar encerrados durante o jogo.
+- 47 testes passaram no projeto de desenvolvimento. Fluxo web validado em Chromium com permissão local concedida e layout de 390 px; conector compilado importou, instalou e restaurou em ambiente Linux temporário. Windows e Zen/Firefox ainda aguardam conferência manual. Sem novo teste de pista.
+- Identificação da distribuição em distribution.json e nomes de assets/pacote derivados de seus hashes. Data/commit publicados serão registrados após a publicação real, sem criar versão semântica.

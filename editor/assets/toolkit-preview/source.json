@@ -1,0 +1,18 @@
+{
+  "source": "PS Toolkit(3).exe",
+  "version": "2.2.1",
+  "purpose": "Editor-only offline preview; exported skins load the installed Toolkit.",
+  "sha256": {
+    "core/common.js": "bdfca63eda8054f70f56a6d3d7d00c237229c49e0dbc0afa65ab6f6d9cd96488",
+    "core/ps_core.js": "beefb967c4babf79d8491db0696829a8415b594d838123a246812c491cd96c20",
+    "core/ps_icons.js": "869b4f9ad907f11e082f03e04da297bf1b1e8852f9dc2ad7bdf070b65448d35c",
+    "core/ps_i18n.js": "b3ec2f5150aa6d58a346c2c2aa0173a61d066837555b4a238392d6fbc039f549",
+    "core/ps_nav.js": "0b58996d13455581d68f7a98701561b5c6756c90871ec5db804e5da27a4eede3",
+    "core/ps_ui.css": "8e379d1059f4998cb4363f1b0e0b54518297aee813766f45b9e23bbb8706125a",
+    "views/inf_settings.js": "d08043df3c337f96f0ed6847983730e4cf95bf3fc878570fd6c066fe00093ccf",
+    "views/inf_climate.js": "9a419109b6df2c5670bc7402415e0e7397a3a0ce7e1c7b5abcfb6cfc49c77609",
+    "views/inf_park.js": "9dbc6d66438a12dc253daa64572475aab91e44c47ddb632af29f7b2d4dd5ead4",
+    "views/inf_music.js": "7754bae5ce0e68b0425399bffa8c830b781ac105edc01f84dd4cb781104d58ad",
+    "views/inf_nav.js": "ad3b5fdc5da458499e9d25c584061fb5d9189e973c1b91f2119d4d31e3f9371f"
+  }
+}
