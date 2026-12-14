@@ -2,6 +2,7 @@
 
 ## 14/12/2026 — Soundworks e navegação integrada
 
+- Commit da distribuição: 5c5b846; publicação de 14/12/2026.
 - Base publicada: 548bb08 (registro 1517e62). Distribuição e instaladores Windows/Linux recompilados; Runtime permanece no canal existente.
 - **Soundworks:** Studio de síntese de motor, bancadas, escapes com curvas, turbo/supercharger, alívio, estalos e controles de organicidade; bases de motor e referência V8 Aston agressivo. Projetos JSON, monitoramento no navegador e acelerador por gamepad/G29.
 - **Aplicar no carro:** geração via AC Audio SDK 1.9 e FMOD Studio 1.08.12, verificação e instalação de banco com backup/restauração; ganhos separados para motor, efeitos, câmbio e trocas, lembrados por carro. Requer gerar e reinstalar para aplicar novos ajustes de áudio.
