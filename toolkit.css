@@ -304,3 +304,108 @@ html[data-host=web] body[data-connected=false] #shutdown{display:none}
 .catalog-layout>*{min-width:0}.catalog-layout .skin-preview{max-width:100%}
 
 .fixes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.fixes-grid section{margin:0;border:1px solid var(--color-border)}.fixes-grid .steering-fix{grid-column:1/-1}.fix-heading{display:flex;align-items:center;gap:14px;margin-bottom:18px}.fix-heading .ui-icon{width:30px;height:30px}.fix-heading h2{margin-bottom:6px}.fixes-grid small{display:block}.steering-fix label{display:flex;justify-content:space-between;gap:16px}.steering-fix output{font-variant-numeric:tabular-nums;font-size:20px}.steering-fix input[type=range]{padding:8px 0;accent-color:var(--color-accent);border:0;background:transparent}.steering-scale{display:flex;justify-content:space-between;color:var(--color-text-muted);font-size:12px}.steering-presets{display:flex;gap:6px;flex-wrap:wrap}.steering-presets button.ms-button{margin:12px 0;padding:8px 14px}body[data-panel=carro] #panel-carro>.hint{margin-top:20px}@media(max-width:720px){.fixes-grid{grid-template-columns:minmax(0,1fr)}.fixes-grid .steering-fix{grid-column:auto}.steering-scale{font-size:11px}}
+
+/* Áreas de criação compartilham a janela e o contexto do Toolkit. */
+body:is([data-panel=criador],[data-panel=soundworks]){max-width:none;margin:0;padding:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+body:is([data-panel=criador],[data-panel=soundworks])>.toolkit-header{display:flex;flex:none;margin:0;padding:10px 20px;border-bottom:1px solid var(--color-border);gap:16px}
+body:is([data-panel=criador],[data-panel=soundworks])>.toolkit-header h1{font-size:17px;margin:0}
+body:is([data-panel=criador],[data-panel=soundworks])>.toolkit-header small,body:is([data-panel=criador],[data-panel=soundworks])>.toolkit-header p{display:none}
+body:is([data-panel=criador],[data-panel=soundworks])>.toolkit-header button{font-size:12px;padding:6px 10px;margin:0}
+body:is([data-panel=criador],[data-panel=soundworks])>.app-nav{flex:none;padding:6px 16px;gap:4px;flex-wrap:nowrap;overflow-x:auto}
+body:is([data-panel=criador],[data-panel=soundworks])>.app-nav button{font-size:12px;white-space:nowrap;padding:8px 12px}
+body:is([data-panel=criador],[data-panel=soundworks])>.car-context{display:flex;flex:none;margin:0;padding:8px 20px;gap:12px;border-bottom:1px solid var(--color-border);font-size:12px;min-height:48px}
+body:is([data-panel=criador],[data-panel=soundworks])>.car-context select{max-width:460px;padding:7px 10px;font-size:12px}
+body:is([data-panel=criador],[data-panel=soundworks])>.car-context .car-filter{font-weight:400}
+body[data-panel=soundworks]>.car-context .car-filter,body[data-panel=soundworks] #car-filter-status{display:none}
+body:is([data-panel=criador],[data-panel=soundworks])>main{flex:1;min-height:0;display:flex;margin:0}
+body:is([data-panel=criador],[data-panel=soundworks]) .toolkit-panel:not([hidden]){flex:1;min-width:0;min-height:0;display:flex}
+body:is([data-panel=criador],[data-panel=soundworks])>#result{flex:none;max-height:64px;overflow:auto;margin:0;padding:6px 20px;border-radius:0;font-size:11px;background:var(--bg-base);border-top:1px solid var(--color-border)}
+body:is([data-panel=criador],[data-panel=soundworks])>p.muted{display:none}
+body:is([data-panel=criador],[data-panel=soundworks])>#connection-bar{flex:none;margin:0;border-radius:0;padding:8px 20px;font-size:12px;max-height:30dvh;overflow:auto}
+.workspace-card,.sound-workspace{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;margin:0;padding:0;border:0;border-radius:0;background:var(--bg-base);overflow:hidden}
+.workspace-toolbar{display:flex;flex:none;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:10px 20px;border-bottom:1px solid var(--color-border);background:var(--color-surface)}
+.workspace-title,.workspace-actions{display:flex;align-items:center;gap:12px;min-width:0}
+.workspace-title h2{font-size:16px;margin:0;white-space:nowrap}
+.workspace-title p,.workspace-description{margin:0;color:var(--color-text-muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.workspace-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--color-text-muted)}
+.workspace-actions{flex-shrink:0}.workspace-actions>a{font-size:12px;text-decoration:none;color:var(--color-text-muted)}
+.workspace-toolbar button.ms-button{margin:0;padding:7px 12px;font-size:12px}
+#creator-frame{flex:1;min-height:0;height:100%;width:100%;border:0;display:block}
+.sound-workspace-body{display:flex;flex:1;min-height:0;min-width:0}
+.studio-surface{flex:1;min-width:0;min-height:0;display:flex}
+#sound-studio{display:block;flex:1;width:100%;height:100%;min-height:0;border:0;background:var(--bg-base)}
+.sound-delivery{width:350px;flex:none;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-left:1px solid var(--color-border);border-radius:0;margin:0;padding:20px;background:var(--color-surface)}
+.delivery-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.delivery-heading h2{font-size:18px;margin:4px 0 0}.delivery-heading button.ms-button{font-size:11px;margin:0;padding:6px 8px}
+.sound-delivery>p{font-size:12px}.sound-delivery label{font-size:12px;margin:12px 0 4px}.game-mix{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;padding:8px 0 16px;border-bottom:1px solid var(--color-border)}
+.game-mix label{grid-column:1/-1}.game-mix input{padding:0;border:0;accent-color:var(--color-accent);height:28px}.game-mix output{font:11px var(--font-mono);color:var(--color-text-muted);min-width:60px;text-align:right}
+.delivery-help{font-size:12px;padding:10px 0;border-bottom:1px solid var(--color-border)}.delivery-help summary{color:var(--color-text-muted)}.delivery-help p{font-size:11px}
+.sound-delivery button.ms-button{font-size:12px}.sound-delivery>#sound-build,.sound-delivery>#sound-install{display:flex;width:100%;margin:12px 0}
+.sound-delivery progress{accent-color:var(--color-accent);height:5px}.sound-delivery pre:empty{display:none}.sound-delivery pre{font:11px var(--font-mono);padding:12px;background:var(--bg-base);border-radius:var(--radius-md)}
+#sound-apply-toggle[aria-expanded=true]{background:var(--color-accent-soft);border-color:var(--color-accent)}
+@media(max-width:1100px){.sound-workspace-body{position:relative}.sound-delivery{position:absolute;inset:0 0 0 auto;z-index:5;width:min(380px,100%);box-shadow:-12px 0 32px #0005}}
+@media(max-width:720px){body:is([data-panel=criador],[data-panel=soundworks])>.toolkit-header{flex-direction:row;padding:8px 12px}body:is([data-panel=criador],[data-panel=soundworks])>.car-context{flex-direction:row;padding:6px 12px;flex-wrap:wrap;gap:6px}body:is([data-panel=criador],[data-panel=soundworks])>.car-context select{flex:1;max-width:none}.car-context .car-filter,.car-context #car-filter-status{font-size:10px}.workspace-toolbar{padding:8px 12px;gap:8px}.workspace-title{gap:6px}.workspace-title .workspace-kicker,.workspace-description,.workspace-actions>a,.creator-context{display:none}.workspace-actions{gap:6px}.workspace-toolbar button.ms-button{font-size:11px;padding:7px 9px}}
+
+.requirements-guide{border:1px solid var(--color-border)}.requirements-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:20px 0}.requirements-grid>div{min-width:0;padding:0 20px 0 0;border-right:1px solid var(--color-border)}.requirements-grid>div:last-child{padding-right:0;border-right:0}.requirements-grid p,.requirements-grid li{font-size:13px}.requirements-grid ol{padding-left:18px}.requirements-grid li{margin-bottom:12px}.requirements-grid h3{font-size:16px}.requirements-grid details{font-size:12px}.workspace-requirements{flex:none;padding:8px 20px;border-bottom:1px solid var(--color-border);background:var(--color-accent-soft)}.workspace-requirements p{margin:0;font-size:12px}.workspace-requirements>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.workspace-requirements button.ms-button{font-size:11px;padding:4px 8px;margin:6px 0 0}.workspace-requirements [role=status]{font-size:11px;color:var(--color-text-muted)}.sound-readiness{padding:12px;border:1px solid var(--color-border);border-radius:var(--radius-md);font-size:12px}.sound-readiness p{font-size:11px}.sound-readiness button.ms-button{font-size:11px;padding:6px 8px;margin:4px 0}.installation-prerequisites{border:1px solid var(--color-border)}
+@media(max-width:1050px){.requirements-grid{grid-template-columns:1fr}.requirements-grid>div{padding:0 0 16px;border-right:0;border-bottom:1px solid var(--color-border)}.requirements-grid>div:last-child{border-bottom:0}}
+@media(max-width:720px){.workspace-requirements{padding:8px 12px;max-height:140px;overflow:auto}.workspace-requirements p{font-size:11px}.workspace-requirements>div{gap:6px}}
+
+/* DS application shell: navigation stays available while changing tasks. */
+body,body[data-panel=criador],body[data-panel=soundworks]{max-width:none;display:grid;grid-template-columns:210px minmax(0,1fr);gap:0 var(--space-5);margin:0;padding:var(--space-4)}
+.toolkit-header,#connection-bar,.car-context,.workflow-context,body>dialog,body>footer{grid-column:2}
+.toolkit-header{margin-bottom:var(--space-3)}
+.app-nav{grid-column:1;grid-row:1 / span 5;display:flex;flex-direction:column;flex-wrap:nowrap;align-self:start;position:sticky;top:var(--space-4);max-height:calc(100dvh - 32px);overflow:auto;border:0;border-right:var(--border-width) solid var(--color-border);padding:var(--space-3);gap:var(--space-5)}
+.workflow-group{display:flex;flex-direction:column;gap:var(--space-1)}
+.workflow-group-label{font-size:var(--text-xs);color:var(--color-text-muted);padding:var(--space-2);font-weight:var(--font-weight-medium)}
+.app-nav button.ms-button{text-align:left;justify-content:flex-start;width:100%;white-space:normal}
+#workspace{grid-column:2;min-width:0}
+.workflow-context{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-3);font-size:var(--text-sm)}
+.workflow-breadcrumb{color:var(--color-text-muted)}
+.workflow-search{width:min(540px,calc(100vw - 32px));max-height:80dvh;overflow:auto;border:var(--border-width) solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5);background:var(--bg-base);color:var(--color-text)}
+dialog::backdrop{background:rgb(0 0 0 / .6)}
+.workflow-results{display:grid;gap:var(--space-2);margin-block:var(--space-4)}
+.workflow-results .ms-button{justify-content:flex-start;text-align:left}
+.toolkit-panel:not([hidden]),dialog[open],.ms-alert--toast{animation:workflow-assentar var(--motion-assentar-duration) var(--motion-assentar-ease)}
+@keyframes workflow-assentar{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes workflow-recolher{to{opacity:0;translate:0 -6px}}
+@media(max-width:900px){body,body[data-panel=criador],body[data-panel=soundworks]{display:block;padding:var(--space-3)}.app-nav{position:static;max-height:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-right:0;border-bottom:var(--border-width) solid var(--color-border);gap:var(--space-2)}.app-nav button.ms-button{font-size:var(--text-sm);padding:var(--space-2)}.workflow-context{flex-wrap:wrap}.car-context{flex-wrap:wrap}}
+@media(max-width:520px){.app-nav{grid-template-columns:1fr}.workflow-group{display:flex;flex-direction:row;flex-wrap:wrap}.workflow-group-label{width:100%}.workflow-group button.ms-button{width:auto;flex:1 1 40%}}
+@media(prefers-reduced-motion:reduce){.toolkit-panel:not([hidden]),dialog[open],.ms-alert--toast{animation:none}}
+
+body[data-panel=criador]>.toolkit-header,body[data-panel=criador] .car-context{display:flex}
+
+/* Explicit shell rows prevent the viewport height stretching every toolbar. */
+body{align-content:start;grid-auto-rows:max-content;grid-template-columns:240px minmax(0,1fr)}
+body>.app-nav{grid-row:1 / span 8;min-width:0}
+body>.app-nav button.ms-button{white-space:normal;overflow-wrap:anywhere;font-size:12px;line-height:1.4}
+body:is([data-panel=criador],[data-panel=soundworks]){grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:0 12px;padding:8px;height:100dvh;align-content:stretch}
+body:is([data-panel=criador],[data-panel=soundworks])>.toolkit-header{grid-row:1;min-height:44px;padding:6px 12px;gap:8px}
+body:is([data-panel=criador],[data-panel=soundworks])>.toolkit-header>div:last-child{display:flex;gap:6px;flex-wrap:wrap}
+body:is([data-panel=criador],[data-panel=soundworks])>#connection-bar{grid-column:2;grid-row:2}
+body:is([data-panel=criador],[data-panel=soundworks])>.car-context{grid-row:3;min-height:42px;padding:5px 12px}
+body:is([data-panel=criador],[data-panel=soundworks])>.car-context label{margin:0}
+body:is([data-panel=criador],[data-panel=soundworks])>.car-context select{flex:1;max-width:640px;margin:0}
+body:is([data-panel=criador],[data-panel=soundworks])>.workflow-context{display:none}
+body:is([data-panel=criador],[data-panel=soundworks])>main{grid-row:4;overflow:hidden}
+body:is([data-panel=criador],[data-panel=soundworks])>#result{grid-column:2;grid-row:5;max-height:32px;padding:4px 12px}
+body:is([data-panel=criador],[data-panel=soundworks])>.app-nav{grid-row:1 / -1;position:static;height:100%;max-height:none;padding:8px;gap:20px;overflow-y:auto;overflow-x:hidden}
+body:is([data-panel=criador],[data-panel=soundworks]) .workspace-toolbar{min-height:42px;padding:5px 12px}
+@media(max-width:900px){body:is([data-panel=criador],[data-panel=soundworks]){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr) auto;height:100dvh;gap:0;padding:4px}body:is([data-panel=criador],[data-panel=soundworks])>.app-nav{grid-column:1;grid-row:2;display:flex;flex-direction:row;overflow-x:auto;height:auto;padding:4px;gap:12px}body:is([data-panel=criador],[data-panel=soundworks]) .workflow-group{flex-direction:row;flex-wrap:nowrap;gap:4px}body:is([data-panel=criador],[data-panel=soundworks]) .workflow-group-label{display:none}body:is([data-panel=criador],[data-panel=soundworks])>.app-nav button.ms-button{white-space:nowrap;width:auto;flex:none;padding:6px 8px}body:is([data-panel=criador],[data-panel=soundworks])>.toolkit-header{grid-column:1;grid-row:1;flex-wrap:wrap}body:is([data-panel=criador],[data-panel=soundworks])>#connection-bar{grid-column:1;grid-row:3}body:is([data-panel=criador],[data-panel=soundworks])>.car-context{grid-column:1;grid-row:4}body:is([data-panel=criador],[data-panel=soundworks])>main{grid-column:1;grid-row:5}body:is([data-panel=criador],[data-panel=soundworks])>#result{grid-column:1;grid-row:6}}
+
+/* Collapsible Sidebar: keep the same destinations and keyboard navigation. */
+.sidebar-toggle{gap:10px}.sidebar-toggle>span:first-child{font-size:22px;line-height:1;width:20px;text-align:center;flex:none}
+.sidebar-item-label{min-width:0}
+@media(min-width:901px){
+body,body:is([data-panel=criador],[data-panel=soundworks]){transition:grid-template-columns var(--transition-spatial) var(--ease-spatial)}
+body>.app-nav{overflow-x:hidden;transition:padding var(--transition-spatial) var(--ease-spatial)}
+body>.app-nav button.ms-button{transition:padding var(--transition-spatial) var(--ease-spatial);white-space:nowrap;overflow-wrap:normal;gap:0}
+body>.app-nav .sidebar-item-label,body>.app-nav .sidebar-toggle-label,body>.app-nav .workflow-group-label{display:block;overflow:hidden;white-space:nowrap;max-width:240px;opacity:1;translate:0;transition:max-width var(--transition-spatial) var(--ease-spatial),opacity var(--motion-assentar-duration) var(--motion-assentar-ease),translate var(--motion-assentar-duration) var(--motion-assentar-ease)}
+body>.app-nav .sidebar-item-label,body>.app-nav .sidebar-toggle-label{margin-left:10px;transition: max-width var(--transition-spatial) var(--ease-spatial),margin-left var(--transition-spatial) var(--ease-spatial),opacity var(--motion-assentar-duration) var(--motion-assentar-ease),translate var(--motion-assentar-duration) var(--motion-assentar-ease)}
+body.sidebar-collapsed,body.sidebar-collapsed:is([data-panel=criador],[data-panel=soundworks]){grid-template-columns:64px minmax(0,1fr)}
+body.sidebar-collapsed>.app-nav{padding-inline:4px}
+body.sidebar-collapsed>.app-nav .workflow-group-label,body.sidebar-collapsed>.app-nav .sidebar-item-label,body.sidebar-collapsed>.app-nav .sidebar-toggle-label{max-width:0;opacity:0;translate:-6px 0;margin-left:0;padding-inline:0;transition-duration:var(--transition-spatial),var(--transition-spatial),var(--motion-recolher-duration),var(--motion-recolher-duration);transition-timing-function:var(--ease-spatial),var(--ease-spatial),var(--motion-recolher-ease),var(--motion-recolher-ease)}
+body.sidebar-collapsed>.app-nav button.ms-button{justify-content:center;padding:10px;width:100%;min-height:42px}
+body.sidebar-collapsed>.app-nav .workflow-group{gap:6px;padding-top:10px;border-top:1px solid var(--color-border)}
+body.sidebar-collapsed>.app-nav svg{flex-shrink:0;margin:0}
+}
+@media(prefers-reduced-motion:reduce){body,body:is([data-panel=criador],[data-panel=soundworks]),body>.app-nav,body>.app-nav button.ms-button,body>.app-nav .sidebar-item-label,body>.app-nav .sidebar-toggle-label,body>.app-nav .workflow-group-label{transition:none!important}}
+@media(max-width:900px){.sidebar-toggle{display:none!important}}

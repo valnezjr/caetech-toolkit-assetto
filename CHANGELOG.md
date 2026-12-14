@@ -1,5 +1,262 @@
 # Histórico
 
+## 14/12/2026 — Soundworks e navegação integrada
+
+- Base publicada: 548bb08 (registro 1517e62). Distribuição e instaladores Windows/Linux recompilados; Runtime permanece no canal existente.
+- **Soundworks:** Studio de síntese de motor, bancadas, escapes com curvas, turbo/supercharger, alívio, estalos e controles de organicidade; bases de motor e referência V8 Aston agressivo. Projetos JSON, monitoramento no navegador e acelerador por gamepad/G29.
+- **Aplicar no carro:** geração via AC Audio SDK 1.9 e FMOD Studio 1.08.12, verificação e instalação de banco com backup/restauração; ganhos separados para motor, efeitos, câmbio e trocas, lembrados por carro. Requer gerar e reinstalar para aplicar novos ajustes de áudio.
+- **Interface:** Criador e Soundworks integrados ao espaço de trabalho, lateral de aplicação recolhível, topo compacto, cards legíveis, navegação por tarefas, busca Ctrl/Cmd K e menu recolhível com persistência e movimento do DS. Movimento reduzido respeitado.
+- **Preparação:** requisitos visíveis antes de gerar; links oficiais para FMOD, recuperação do SDK pela Steam, CSP e Wine. FMOD requer login e escolha da versão antiga; SDK acompanha o jogo. Orientação sobre backup de mods antes de verificar arquivos pela Steam. FMOD/SDK não são incluídos no instalador.
+- **Correção de publicação:** workflow passa a incluir soundworks/ no GitHub Pages.
+- **Compatibilidade e limites:** instalar conector atualizado; no Linux, geração requer Wine e prefixo indicado no guia. Sem novo teste nativo Windows/Zen/Firefox nesta entrega. Valnez relatou aprovação do som no Assetto durante o desenvolvimento; não é teste em pista pelo agente nem validação de todos os carros. Referência Aston é síntese, não gravação ou medição do carro.
+- **Validação:** 143 testes aprovados; build web/conector e instaladores gerados; SHA-256 e correspondência entre instaladores/conector conferidos. Chromium sobre a distribuição compilada: Studio, links, downloads, menu persistente, largura 390 px e ausência de erros JS. Catálogo do conector vazio; sem configurações pessoais. Detalhes de cada etapa local abaixo.
+
+## 14/12/2026 — Movimento do menu lateral, etapa local desta atualização
+
+- Largura do menu acompanha o par espacial do DS; rótulos entram com assentar e saem com recolher, sem ocultação instantânea. Movimento reduzido desativa as transições.
+- Chromium: largura intermediária durante o recolhimento, estados de 240/64 px, retorno dos rótulos e transição de 0 s com movimento reduzido verificados. Sem publicação.
+
+## 14/12/2026 — Menu lateral recolhível, etapa local desta atualização
+
+- Botão no topo recolhe o menu para ícones e expande novamente; preferência mantida neste navegador. Destinos preservam nomes acessíveis, identificação ao passar o mouse e navegação por teclado.
+- Recolhimento disponível no desktop; navegação compacta de telas menores preservada. Sem mudanças no áudio ou nos projetos.
+- Chromium: recolher/expandir, visibilidade de ícones e rótulos e persistência após recarregar conferidos, junto dos fluxos anteriores. Sem publicação.
+
+## 14/12/2026 — Cards do Soundworks mais legíveis, etapa local desta atualização
+
+- Biblioteca e coluna de efeitos ampliadas no modo integrado; em larguras intermediárias os efeitos passam para baixo da bancada.
+- Cards com cantos moderados, espaço para ícones e textos e títulos sem compressão; cabeçalhos de efeitos em grid com valor separado.
+- Chromium: fluxos existentes conferidos e captura real em 1920×1080 inspecionada. Alteração apenas de CSS, sem mudança no áudio ou nos projetos; sem publicação.
+
+## 14/12/2026 — Correção do espaço de trabalho integrado, etapa local desta atualização
+
+- Corrigidas linhas automáticas do grid que distribuíam a altura da janela entre cabeçalho, carro e caminho da área, comprimindo o Studio.
+- Criador e Soundworks usam linhas compactas e destinam a altura restante ao editor; caminho/atalho redundante ocultado nessas áreas. Menu ampliado e rótulos sem corte.
+- Chromium: busca, teclado, lateral de som, larguras 1440/768/390 e movimento reduzido aprovados. Captura real do servidor em 1920×1080 inspecionada: Studio começa em y=209,5 e dispõe de 837 px de altura. Sem publicação.
+
+## 14/12/2026 — Fluxo por tarefas e gestos do DS, etapa local desta atualização
+
+- Navegação lateral agrupada em Criar, Configurar carro e Preparar e aprender; adapta-se em telas menores. Cabeçalho e seleção de carro permanecem acessíveis no criador.
+- Busca de áreas por nome, sem distinção de acentos, com Ctrl/Cmd K, teclado e retorno de foco; contexto da área e atalhos entre criação e aplicação.
+- Composição HTML nativa dos padrões Sidebar, Breadcrumbs e diálogo de busca do DS, preservando a arquitetura sem React. Assentar nas entradas, pulso nos cliques, recolher nas notificações e lateral de som; deriva do indicador de processamento existente. Respeita movimento reduzido.
+- Valnez confirmou teste no Assetto com os novos ajustes de exportação de som e aprovou o resultado; relato do usuário, sem nova validação no jogo pelo agente.
+- Validação: 143 testes aprovados após os ajustes finais; Chromium conferiu busca, navegação, teclado, criador, ausência de overflow em 1440/768/390 px e movimento reduzido, sem erros JS. Sem publicação.
+
+## 14/12/2026 — Toolkit: requisitos antes do uso, etapa local desta atualização
+
+- Base publicada: 548bb08. Sem commit/publicação.
+- Guia Antes de começar distingue criação no navegador, instalação de telas e geração de sons; inclui ordem de preparação, compatibilidade, uso opcional do G29 e backup JSON.
+- Página de instalação informa o que o instalador inclui (Runtime, conector, Node portátil) e o que exige preparação separada (SDK de áudio e FMOD Studio 1.08.12).
+- Soundworks mostra os pré-requisitos antes do Studio e a detecção de FMOD/SDK em texto visível; lateral de aplicação mantém os requisitos junto ao botão de geração. Guia explica caminho do SDK, versão exata do FMOD, download oficial, instalação padrão no Windows e prefixo Wine no Linux.
+- Sem instalação automática de FMOD/SDK e sem novas confirmações. Compilação continua bloqueada pela detecção existente.
+
+## 14/12/2026 — Soundworks: referência V8 Aston agressivo, etapa local desta atualização
+
+- Base publicada: 548bb08. Sem commit/publicação.
+- Nova referência acessível na biblioteca de bases: V8 · Aston agressivo. Abre projeto independente e salva o projeto atual usando o fluxo de importação existente. Base V8 genérica preservada.
+- Inspiração: vídeo oficial FORMULA 1, volta do Aston Martin Safety Car em Zandvoort (02/09/2021): https://www.youtube.com/watch?v=_KmFRx4r_-M. Plataforma de referência Vantage V8 4,0 biturbo; bore/stroke 83×92 mm e cadência 1–5–4–2–6–3–7–8. Bancadas configuradas conforme a numeração da referência, com intervalos irregulares.
+- Som usa apenas ferramentas existentes: dois escapes, ramais próprios, mistura de saídas, Organicidade 80%, Borbulhado 78%, corpo, presença e textura. Turbo discreto; alívio recirculado, sem flutter; estalos moderados.
+- Geometria do escape, limites de giro, volumes e afinação são escolhas de síntese, não medições do carro. Análise espectral do áudio completo, sem escuta técnica pelo agente ou promessa de correspondência perceptiva. Nenhum áudio/código do vídeo foi incorporado; áudio de análise temporário fora do projeto.
+- JSON e exportação usam o formato existente. Para uso no Assetto, selecionar a referência, gerar e instalar novo banco com backup. Não altera bancos ou projetos existentes automaticamente.
+
+## 14/12/2026 — Toolkit: áreas integradas de CCC e Soundworks, etapa local desta atualização
+
+- Base publicada: 548bb08. Sem commit/publicação.
+- Criação em janela completa com cabeçalho compacto, navegação do Toolkit e seleção de carro compartilhados. Removidos cartões, introduções e cabeçalhos duplicados em torno dos editores.
+- CCC mantém ferramentas, canvas e ponte de exportação; aplicação ao carro acessível pela barra da área. A identidade própria continua na abertura independente.
+- Soundworks ocupa a área de trabalho. Aplicar no carro abre lateral recolhível com volumes, geração, progresso, verificação, instalação com backup e restauração. Fechar/Escape retornam o foco ao acionador; em telas menores a lateral sobrepõe o Studio. Ajuda técnica recolhida em detalhes.
+- Ganhos de motor, efeitos, câmbio e trocas lembrados por carro no navegador, com valores padrão independentes para carros sem ajustes salvos.
+- Mantidos projetos, permissões de gamepad, workers, mensagens de exportação e desligamento do áudio ao sair do Soundworks. Áudio e formato dos bancos não alterados nesta revisão.
+- Validação: suíte completa com 142 testes aprovada; após ajuste final de persistência, 13 testes direcionados aprovados, incluindo abertura/fechamento/Escape da lateral, envio de ganhos, troca de carro e recuperação de volumes. Estrutura HTML e sintaxe conferidas. Sem validação visual: nenhum navegador conectado à sessão. Alterações locais, sem publicação.
+
+## 14/12/2026 — Soundworks: trocas e transição de carga, etapa local desta atualização
+
+- Base publicada: 548bb08. Sem commit/publicação.
+- Volume das trocas de marcha separado do assobio da transmissão, de −48 a +12 dB relativos ao SDK; padrão −12 dB. Mantém samples, parâmetros e física do carro.
+- Parâmetro throttle do FMOD com seekSpeed 12 e curva de mistura com 65 pontos por carga, reduzindo o vale artificial da interpolação em dB da antiga curva de cinco pontos. Não elimina cortes físicos de acelerador/ignição.
+- Ganhos de motor, efeitos e transmissão preservados; bancos antigos não são alterados. Requer regenerar e reinstalar o banco.
+- Testes de envio do ganho, curva de carga e suavização estrutural; avaliação auditiva no Assetto pendente.
+
+## 14/12/2026 — Soundworks: volume do câmbio, etapa local desta atualização
+
+- Base publicada: 548bb08. Sem commit/publicação.
+- Controle Volume do câmbio (assobio) de −48 a +12 dB, relativo ao nível original do evento transmission; padrão 0 dB. Ajusta reprodução interna/externa sem alterar motor, efeitos ou sons de troca de marcha.
+- Valor validado no servidor, enviado ao compilador e registrado no manifesto. É necessário gerar e reinstalar o banco; bancos anteriores permanecem intactos.
+- Testes cobrem volume relativo, preservação de samples/parâmetros, limites e envio pela interface. Escuta no Assetto pendente.
+
+## 14/12/2026 — Soundworks: ganho separado de efeitos, etapa local desta atualização
+
+- Base publicada: 548bb08. Sem commit/publicação.
+- Exportador oferece ganho de alívio/flutter/estalos de −12 a +36 dB (inicial +24 dB), independente do motor e sem alterar câmbio. Flutter compartilha o áudio de alívio.
+- Ganho comum aplicado aos samples dos efeitos antes do FMOD, com margem de pico de 0,95 e indicação do ganho efetivo. Preserva proporção entre efeitos; não normaliza cada efeito separadamente.
+- Banco anterior mantido. Regenerar e reinstalar para receber o ajuste; disparo BOV/transientes no jogo ainda depende de validação humana.
+
+## 14/12/2026 — Soundworks: nível do motor no banco, etapa local desta atualização
+
+- Base publicada: 548bb08. Sem commit/publicação.
+- Ganho do motor de −12 a +36 dB aplicado aos WAVs antes da compilação; evento do motor em 0 dB. Um fator comum preserva as proporções entre RPM/carga e a mistura do Studio.
+- Margem de pico de 0,95 limita o ganho comum; interface informa o ganho realmente aplicado. Não há normalização individual ou alteração do timbre do Studio.
+- Câmbio preservado. Alívio/estalos mantêm o ganho de exportação de +12 dB e não acompanham o controle do motor.
+- Requer gerar e reinstalar o banco. Bancos anteriores permanecem intactos.
+- Validação: 140 testes aprovados, incluindo ganho acima de +18 dB, proporção entre samples e teto de pico. Sem escuta ou validação no Assetto; equilíbrio final depende de avaliação no jogo.
+
+## 14/12/2026 — Soundworks: foco do pedal no Studio integrado, etapa local desta atualização
+
+- Base publicada: 548bb08. Sem commit/publicação.
+- Pedal considera o foco da janela do Toolkit quando o Studio está incorporado: clicar nos controles externos ao Studio não zera mais o acelerador. Aba oculta ou janela sem foco continuam zerando o comando.
+- Compatibilidade: acesso ao documento pai somente na mesma origem; outras origens mantêm a verificação local. Sem mudança de calibração ou áudio exportado.
+- Validação: regressão simulada de foco do Toolkit, perda de foco e aba oculta; teste físico do G29 no navegador pendente.
+
+## 14/12/2026 — Soundworks: confirmação pertinente e rascunho reutilizado, etapa local desta atualização
+
+- Base publicada: 548bb08. Sem commit/publicação; áudio/núcleo sem mudanças nesta revisão de interface.
+- Confirmação somente ao escolher uma base diferente com alterações não salvas. Projeto salvo, mesma base, mudanças de layout e quantidade no criador não abrem o aviso. Comparação ignora versão do núcleo, ordem das propriedades e RPM/carga de teste; considera a construção, efeitos, afinação e mixer.
+- Aviso oferece Salvar e trocar / Trocar sem salvar / Cancelar. Salvar atualiza o projeto existente; não cria mais cópias “antes de…”. Projetos explicitamente salvos/importados/duplicados são preservados ao escolher outra base.
+- Um rascunho automático é reutilizado ao experimentar bases. Salvar/nomear fixa o projeto; autosaves atualizam o mesmo registro. Projeto ativo recuperado pelo ID ou configuração equivalente após recarregar, inclusive para projetos salvos antes desta correção.
+- Salvar aplica e inclui o rascunho visível do criador mesmo com a atualização automática desligada. Cópias antigas já existentes permanecem preservadas; não há remoção de dados.
+- Validação: 138 testes, incluindo fluxo completo, falha ao salvar, descartar, cancelar, mesma base, projeto salvo/reabertura, cilindros/layout sem diálogo, proteção de projeto anterior e reutilização de rascunho sem multiplicar registros. DOM/IndexedDB simulados; sem inspeção visual real. Build local atualizado, sem publicação.
+
+## 14/12/2026 — Soundworks: diferenciação dos timbres das válvulas, etapa local desta atualização
+
+- Base publicada: 548bb08. Sem commit/publicação. Núcleo studio-research-10.
+- Corrigida a semelhança de blowoff: recirculada ganha filtragem grave e descarga mais curta; dupla tem frente atmosférica breve e segundo sopro médio atrasado. Aplicado também ao alívio dos superchargers. A atmosférica aprovada mantém o sinal anterior.
+- Wastegate com filtros/fontes próprios: interna abafada, externa com retorno combina corpo grave e rasgo médio, aberta combina ressonâncias agudas e fluxo amplo. Mantidas as rotas pelo escape/direta e controles de abertura/presença.
+- Rótulos descrevem a assinatura sonora. Ajustes salvos são preservados; perfis recirculada/dupla e WG mudam de áudio nesta revisão. Bancos existentes precisam ser gerados novamente para receber os timbres.
+- Validação: 135 testes, incluindo diferenças espectrais com RMS igual e distribuição de energia no tempo. Fonte de teste: centroides BOV aproximadamente 4,87 kHz atmosférica / 1,46 kHz recirculada / 3,27 kHz dupla; são medições do sintetizador, não referência de equipamento real. Regressão neutra/aprovada e margem em múltiplas taxas cobertas. Sem julgamento auditivo, inspeção visual real ou teste dentro do Assetto.
+
+## 14/12/2026 — Soundworks: ronco orgânico, borbulhado e opções de turbo, etapa local desta atualização
+
+- Base publicada: 548bb08. Sem novo commit/publicação. Núcleo studio-research-9.
+- Organicidade altera frente/duração/força dos pulsos com variações por cilindro/ciclo; Borbulhado adiciona grupos de pulsações e grãos graves/médios antes da rede de escape, sem disparar backfires ou suprimir ignições. Atalhos Original/Orgânico/Nervoso alteram apenas esses dois controles. Novos projetos começam com 35% de organicidade; projetos anteriores sem os campos carregam em zero, mantendo o áudio-base.
+- Blowoff: atmosférica, recirculada, dupla saída e sem descarga. Wastegate separada: interna, externa com retorno e externa aberta/screamer; presença, limiar sonoro estimado, indicação de abertura e audição isolada sob carga. Interna/retorno entram na rede de escape; aberta entra na camada turbo sem esse abafamento. Limiar controla som, não a pressão/física do carro.
+- Flutter: desligado/curto/longo, intensidade e ritmo inicial, pulsos de ar desacelerando após soltada com pressão acumulada. Independente do volume da blowoff; pode ser ouvido sozinho com Sem descarga. Wastegate/flutter desativados para aspirados/superchargers. Perfis acústicos paramétricos, sem mapa real de compressor/surge.
+- Controles preservados em JSON, projetos, cópias antes de troca de base, loops e banco FMOD. Exporta flutter mesmo com blowoff em volume zero. Referência neutra dos efeitos aprovada permanece coberta por regressão; streams próprios de textura/flutter não alteram o gerador original de ruído/eventos.
+- Validação: 134 testes aprovados, incluindo determinismo, dispersão por ciclo, ausência de cortes/backfires extras, curvas/smoothing, pressão/soltada, estados incompatíveis, audições, exportação e margem em 48/96/192 kHz. Compilação FMOD real com Organicidade/Borbulhado/WG/flutter; flutter sem blowoff reproduzido pelo runtime FMOD do jogo (pico 0,01975). Build local e ambos os Studios conferidos. Sem instalação em carro real, sessão no Assetto, avaliação auditiva ou inspeção visual real.
+
+## 14/12/2026 — Soundworks: seleção de base e proteção dos ajustes, etapa local desta atualização
+
+- Base publicada: 548bb08. Sem commit/publicação nova.
+- Cartões de base acionam diretamente a troca de configuração; removido o caminho via evento sintético no select oculto e o destaque visual independente da aplicação. Seleção muda após confirmar/aplicar, com feedback na biblioteca.
+- Troca de base, disposição e quantidade de fontes pede confirmação antes de modificar o motor. Cancelar/Escape mantém o formulário; valores são normalizados antes do aviso. Afinação, mixer e efeitos preservados.
+- Antes de confirmar, salva cópia da configuração atual (incluindo construção, percursos e afinação) em Projetos e adiciona estado ao histórico. Falha de salvamento bloqueia a troca e mostra erro. Cópias podem ser abertas na biblioteca; Undo recupera o estado anterior na sessão.
+- 125 testes aprovados; fluxo DOM/IndexedDB simulado cobre os 12 cartões, confirmação/cancelamento, cópia de coletor Bézier e afinação, Undo, falha ao salvar e atualização automática após confirmar layout. Build local atualizado. Sem navegador conectado para inspeção visual real; sem publicação.
+
+## 14/12/2026 — Soundworks: gerar banco e instalar pelo Toolkit, etapa local desta atualização
+
+- Base publicada: 548bb08. Sem novo commit/publicação.
+- Fluxo local Studio → loops RPM/carga → projeto FMOD → .bank/GUIDs → plano de instalação → instalação com backup/restauração. Botão Gerar banco deste Studio, ganho no jogo, progresso e cancelamento; geração roda em worker e não modifica o carro. SDK e FMOD são da instalação local, sem redistribuir binários/assets no conector.
+- Adapter original para o template AC Audio SDK 1.9: cria grupos por carga, fades entre rotações e autopitch por RPM. Engine interior/exterior usam a mistura aplicada no Studio com roteamento do SDK. GUIDs novos nos eventos/banco do carro preservam o mixer compartilhado. Alívio usa bov com timeline mantida ativa enquanto aguarda o disparo; backfires usam eventos do jogo. Não-motor vem do SDK. Corte físico segue a física do carro; não sobrepõe a demonstração completa de corte do Studio ao motor.
+- Jobs ficam em ~/.local/share/caetech-toolkit/soundworks-builds no Linux (LOCALAPPDATA no Windows), com projeto, config, manifesto, log e saída. Resultado pronto pode ser consultado após reiniciar; geração interrompida pede nova execução. Uma geração por vez.
+- Validação: 125 testes aprovados; compilação real dos loops do Studio; banco carregado com DLLs FMOD do jogo e filtro de distância do SDK, gerando áudio com RPM/carga distintos. Geração/compilação/instalação/restauração completas em carro temporário, 19 eventos; som original recuperado. Build local do site/conector inclui worker e módulos necessários.
+- Limites: sem audição técnica, navegador visual conectado ou sessão real no Assetto. Nenhum som instalado em carro real. Calibração de volume/perspectivas e diferenças entre o comportamento da física do jogo e o Studio exigem avaliação no carro.
+
+## 14/12/2026 — FMOD Studio instalado e compilador detectado, etapa local desta atualização
+
+- Base publicada: 548bb08. Sem novo commit/publicação.
+- Instalado FMOD Studio 1.08.12 Windows 64-bit pelo instalador baixado do site oficial, em prefixo Wine dedicado ~/.local/share/caetech-toolkit/fmod-wine. Binários proprietários ficam na instalação local; não incluídos na distribuição do Toolkit.
+- Toolkit detecta fmodstudiocl.exe no prefixo dedicado (Linux) e nos diretórios padrão Windows. Status distingue compilador disponível de integração de build automático ainda ausente.
+- Compilação real de tatuusfa1 em cópia temporária do SDK: .bank de 35.350.016 bytes e GUIDs exportados, formato FEV/FMT 80. SDK original e sons de carros preservados. Isso valida o compilador, não a geração automática do projeto Soundworks nem reprodução no jogo.
+- 121 testes aprovados, incluindo detecção/ausência de executável e regressão completa.
+
+## 14/12/2026 — Soundworks no Toolkit e instalação de banco compilado, etapa local desta atualização
+
+- Base publicada: 548bb08. Sem commit/publicação nova.
+- Nova aba Soundworks com Studio incorporado e abertura separada, recursos servidos pelo conector e incluídos no build do site/conector. Workers/worklet usam URLs relativas ao módulo. Som do Studio pausa ao sair da aba do Toolkit; projetos da porta 4790 podem ser transferidos por JSON.
+- Carro selecionado permite conferir pasta de compilação, tamanho/hash/eventos e destinos antes de instalar. Exige banco FMOD 1.08 com GUIDs de engine_int/engine_ext e ID exato; não transforma WAV em .bank. SDK local encontrado, compilador FMOD Studio 1.08.12 ausente: geração→compilação→instalação automática continua bloqueada.
+- Instalação/restauração com backup, transação/rollback, hash dos arquivos, temporários exclusivos e bloqueio com jogo aberto. Alterações posteriores e backups adulterados são preservados. Reparos de áudio e Soundworks exigem restauração antes da troca de gestão.
+- Validação: 120 testes aprovados, build estático/conector em /tmp, checagem HTTP de 11 recursos e consulta de estado em carro real somente leitura. Instalação testada apenas em fixtures temporárias, com envelopes sintéticos; sem instalação de som em carro real, validação no Assetto ou inspeção visual real. Sem publicação.
+
+## 14/12/2026 — Soundworks: cadência e escuta das bancadas, etapa local desta atualização
+
+- Base publicada: 548bb08; sem commit/publicação nova. Núcleo studio-research-8.
+- Corrigido o preset V8: ordem crossplane explícita com pulsação irregular por bancada, substituindo ordem genérica. Perfis acionáveis: uniforme, V8 crossplane, V8 alternado (exemplo de grupos regulares) e V6 odd-fire 90°/150°; preservam dimensões e afinação. Gráfico de disparos e intervalos por grupo.
+- Escuta A/B das saídas independentes: pesos lineares de uma saída isolada à outra, com centro igual à soma antiga. Atua no render/exportação, não é pan/posição 3D. Novos presets V8/Flat 6 começam em 75% A/25% B; configurações existentes migram para centro.
+- 111 testes aprovados: intervalos, compatibilidade, persistência e energia relativa em 25/75/125/175 Hz a 3.000 RPM, confirmando que a soma igual pode ocultar a pulsação do crossplane. Referência neutra preservada.
+- Fonte básica de combustão permanece compartilhada; sem biela/solver de virabrequim. Não garante assinatura real de motor. Nenhum navegador conectado para inspeção visual; audição humana pendente.
+
+## 14/12/2026 — Soundworks: Bézier, bancadas, supercharger e corte, etapa local desta atualização
+
+- Base publicada: 548bb08. Sem novo commit/publicação.
+- Primários e escape com Bézier, comprimento integrado, edição gráfica/coordenadas; dimensionamento da seção comum do coletor.
+- Rede acústica por grupos A/B: junção única, bancadas reunidas ou escapes independentes; dimensões/distribuição explícitas e esquema atualizado. Presets novos Flat 6/I6 diferem em roteamento/ordem; projetos salvos preservam topologia anterior.
+- Supercharger Roots/parafuso/centrífugo com relação/pressão paramétricas; limitador fuel/ignition/combined, hard/soft, faixa/histerese/retenção e teste. Loops estáveis sem corte; demonstração separada na exportação.
+- Validação: 109 testes aprovados fora do sandbox; oito WAVs com hashes. Referência neutra aprovada preservada. DOM/IndexedDB simulados, sem revisão visual real, calibração acústica ou teste em jogos. Biela, química e CFD não simulados.
+
+## 14/12/2026 — Soundworks: construção explicada e correção do percurso, etapa local desta atualização
+
+- Base publicada: 548bb08. Sem commit/publicação nova.
+- Construir motor mostra litros, cm³ por cilindro/rotor, fórmula, desenho de bore/curso e resultados derivados imediatamente. Grupos com sliders, unidades em mm/°C e explicações de causa/resultado/limites; atualização automática opcional do som.
+- Disposição/ângulo só alteram rotas automáticas; dutos e ordem manuais preservados ao trocar layout sem mudar quantidade. Controles sem efeito ficam desativados com motivo.
+- Editor de percurso com retas/curvas por peça, sentidos, raio/ângulo, presets Reto/L/S/U e total calculado. Removidos os coeficientes não validados de perda/cutoff por curvatura; mesmo comprimento/diâmetro não inventa mudança de timbre. Sem CFD/contrapressão.
+- Presença média e variação entre ciclos ampliam a afinação; neutros preservam a referência aprovada.
+- Validação: 102 testes aprovados, incluindo cálculo/preview, efeito condicional de layout, preservação de parâmetros e invariância do percurso; sem navegador real para validação visual. Física completa de combustão/internos/turbo ainda não implementada. Projetos com curvas da revisão anterior precisam ser reavaliados.
+
+## 14/12/2026 — Soundworks: produção local, auditoria e curvas do escape, etapa local desta atualização
+
+- Base realmente publicada: 548bb08. Sem novo commit/publicação; bancada local em 127.0.0.1:4790.
+- Referência aprovada dos efeitos congelada com fontes/WAVs/hashes; mixer de escape/ronco, admissão, turbo, alívio e estalos preserva a soma neutra por teste de regressão. Ganho, mute, solo e medidores reais.
+- Projetos locais IndexedDB: nome, duplicação, autosave, importação como novo projeto, undo/redo nesta sessão. A/B com capturas fixas e igualação aproximada por RMS em condição comum.
+- Captura real da saída do Studio por até 120 s, player/histórico e ZIP com WAV/taxa do dispositivo e trajetória por bloco. Monitor não é incluído; não promete re-render de automação completa.
+- Loops multiciclo, crossfade de emenda, grade RPM/carga com idle/redline exatos, stems e transitórios, manifesto e ZIP, progresso/cancelamento e CLI reproduzível. Sem normalização por loop.
+- Curvas de escape: quantidade, ângulo, raio e percurso desenhado; comprimento dos arcos, perdas e filtragem no modelo 1D. Auditoria explica controles reais, condicionais e ainda ausentes.
+- Avaliação por arquitetura com FFT, referência local, A/B oculto e relatório manual; sem aprovação automática ou calibração perceptiva inventada.
+- BeamNG: blends/WAVs e fragmento de configuração; Assetto: intermediário/plano de eventos. SDK local confirma FMOD 1.08.12, mas não há compilador disponível para build. Nenhum banco/GUID fictício ou asset proprietário redistribuído, nenhum carro alterado.
+- Validação: 99 testes aprovados, incluindo fluxos DOM/IndexedDB simulados e áudio gravado; ZIPs/WAVs/blends/hashes conferidos independentemente. Sem navegador conectado para validação visual, sem teste no jogo. Curvas são aproximação acústica, sem CFD/contrapressão. Compatibilidade/alpha continuam pendentes.
+
+## 14/12/2026 — Soundworks: mesa visual, afinação e revisão dos efeitos, etapa local desta atualização
+
+- Base publicada: 548bb08; sem novo commit/publicação.
+- Biblioteca com miniaturas SVG, fontes/disparos esquemáticos, abas, cards, badges, toggle e botões com CSS original do Mothership DS/licença preservada. Engenharia e pedais em abas.
+- Knobs de grave/agudo, corpo, abafamento, textura e ressonância; faders de ganho e monitor, reset e curva calculada dos filtros. Controles alteram fonte, rede e DSP reais; JSON/persistência/WAV incluem afinação.
+- Turbo sem osciladores tonais, alívio com envelope/filtragem e dois perfis; estalos sem senoide de 110 Hz, agora excitando a rede de escape. Testes isolados de 4,5 s retornam à mistura sem alterar o motor.
+- Proteção de pico com margem para monitor até 8×. Calibração do G29 preservada.
+- Validação: 88 testes aprovados, curva comparada ao sinal, propagação dos estalos e ciclo de audição; sete WAVs/hashes conferidos. Sem navegador conectado ou escuta pelo agente; revisão visual e qualidade perceptiva ainda pendentes.
+
+## 14/12/2026 — Soundworks: Studio configurável, etapa local desta atualização
+
+- Base publicada: 548bb08; sem novo commit/publicação.
+- Fontes generalizadas para motores em linha, V, Flat e Wankel; 12 referências experimentais e configuração de quantidade, ordem e ângulos dos disparos.
+- Bore/stroke/compressão passam a influenciar a fonte; dutos, temperatura, diâmetros e abafamento editáveis. Geometria pode derivar percursos; comprimentos manuais prevalecem.
+- Aspirado/single/biturbo paralelo ou sequencial, com estados/porte relativos. Pedal acompanha idle/redline escolhidos.
+- Troca de motor com crossfade; JSON versionado com seed e controles, importação validada, persistência local e CLI para reproduzir o render.
+- Validação: 85 testes aprovados, incluindo 12 referências e transição no worklet; render V8 por JSON executado. Sem teste visual ou escuta pelo agente.
+- Limites: relações acústicas paramétricas; não calcula termodinâmica, virabrequim, mapas de compressor ou câmara Wankel real. Flat não distingue boxer de V180. Sem compatibilidade validada nos jogos.
+
+## 14/12/2026 — Soundworks: turbo, alívio e overrun, etapa local desta atualização
+
+- Base publicada: 548bb08; sem novo commit/publicação.
+- Turbo paramétrico com estado de energia, spool, pressão simulada, som harmônico/fluxo e atenuação do escape.
+- Alívio condicionado à pressão e fechamento; backfires opcionais em desaceleração. Três controles ao vivo e pressão exibida.
+- Variação por ciclo correlacionada, fluxo discreto e coeficientes de radiação/DC calculados por taxa; melhora perceptiva pendente.
+- Export worker inclui controles e soltada opcional. Sete casos CLI, metadados de efeitos/eventos e amostras anteriores preservadas.
+- Validação: 81 testes aprovados; sete WAVs PCM24/48 kHz e hashes conferidos independentemente. G29 confirmado funcional pelo usuário; efeitos novos e latência sem validação perceptiva.
+- Limites: efeitos são aproximações de sound design; backfires não excitam ainda a rede de escape. Sem mapas de compressor, combustão de overrun calibrada, gravação de sessão ou validação nos jogos.
+
+## 14/12/2026 — Soundworks: acelerador G29, etapa local desta atualização
+
+- Base publicada: 548bb08; sem novo commit/publicação.
+- Gamepad API com seleção e calibração de acelerador em duas posições, incluindo eixos invertidos e botões analógicos; calibração salva localmente.
+- Aceleração livre simplificada: RPM sobe ao pisar e cai ao soltar; desativar devolve os sliders.
+- Perda de foco, desconexão e timeout não mantêm o acelerador preso. Sem alterações de driver ou force feedback.
+- Validação: 78 testes aprovados e G29 detectado no Linux; teste físico pelo navegador pendente. Sem modelo de torque calibrado.
+
+## 14/12/2026 — Soundworks: bancada local com sliders, etapa local desta atualização
+
+- Base publicada: 548bb08; sem novo commit/publicação.
+- Frontend local com RPM, carga e volume, pontos de comparação e medidor do sinal real.
+- AudioWorklet reutiliza o núcleo I5; start/stop preservam controles e suavizam o ganho. Download WAV de 3 s renderiza em worker.
+- Servidor dedicado em 127.0.0.1:4790; não altera navegação pública ou instaladores.
+- Validação: npm test 75/75, simulação do worklet, sintaxe e HTTP; sem navegador conectado para avaliação visual ou áudio do dispositivo. Qualidade acústica e integração nos jogos seguem pendentes.
+
+## 14/12/2026 — Soundworks: pesquisa local, etapa local desta atualização
+
+- Base realmente publicada: 548bb08. Sem novo commit ou publicação.
+- Módulo offline isolado: I5 com cinco fontes/dutos, junção 5-1, seed e render WAV mono 48 kHz/24 bits com manifesto.
+- CLI reproduz cinco casos, mede síntese/encode e recusa saída existente. Não altera vendor, interface ou carros.
+- Pesquisa documental de Engine Simulator e enginesound; implementação original JS provisória, sem dependências novas.
+- Validação: 74 testes aprovados, cinco WAVs gerados; resultados em soundworks/BENCHMARK.md.
+- Limites: escuta/calibração pendentes, sem turbo dinâmico, preview, projetos, loops ou integração validada em jogos. Não é alpha concluída.
+
 ## 14/12/2026 — Publicação de telas, ajustes e telemetria
 
 - Commit da distribuição: 548bb08; publicação de 14/12/2026.

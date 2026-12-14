@@ -1,0 +1,4113 @@
+@import "./glass.css";
+
+/* ============================================================
+   MOTHERSHIP DS — Componentes
+   Requer tokens.css. Prefixo de classe: ms-
+   ============================================================ */
+
+/* ---------- Base ----------
+   Nada de reset global aqui: uma biblioteca não deve reescrever o CSS
+   da aplicação que a instala. O box-sizing e a zeragem de margens valem
+   apenas dentro de .ms-page — e de .ms-portal-root, a mesma folha
+   aplicada às raízes portadas pro <body> (ARCHITECTURE.md § Portais):
+   Modal/StepModal, Drawer, Popover, DropdownMenu, toasts, tooltip e o
+   menu da Navbar escapam do DOM de .ms-page por causa do bloco de
+   contenção de `position: fixed`, mas não podem escapar do escopo de
+   estilo do sistema — sem isso caem no serifado/preto padrão do
+   navegador. Quem quiser o reset completo pode importar
+   `mothership-ds/reset.css`. */
+.ms-page,
+.ms-page *,
+.ms-page *::before,
+.ms-page *::after,
+.ms-portal-root,
+.ms-portal-root *,
+.ms-portal-root *::before,
+.ms-portal-root *::after {
+  box-sizing: border-box;
+}
+
+.ms-page h1, .ms-page h2, .ms-page h3, .ms-page h4,
+.ms-page p, .ms-page figure, .ms-page blockquote,
+.ms-page dl, .ms-page dd, .ms-page ul, .ms-page ol,
+.ms-portal-root h1, .ms-portal-root h2, .ms-portal-root h3, .ms-portal-root h4,
+.ms-portal-root p, .ms-portal-root figure, .ms-portal-root blockquote,
+.ms-portal-root dl, .ms-portal-root dd, .ms-portal-root ul, .ms-portal-root ol {
+  margin: 0;
+  padding: 0;
+}
+
+.ms-page ul, .ms-page ol,
+.ms-portal-root ul, .ms-portal-root ol { list-style: none; }
+
+.ms-page,
+.ms-portal-root {
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--text-md);
+  line-height: var(--line-height-base);
+}
+
+/* Só .ms-page ganha o fundo vivo — .ms-portal-root é sempre conteúdo
+   flutuante com o próprio vidro (--color-surface + blur), nunca uma
+   segunda página. */
+.ms-page {
+  min-height: 100vh;
+  background-color: var(--bg-base);
+  background-image: var(--bg-page);
+  /* Repete por causa da textura (a granulação do Paperpen é um
+     ladrilho); os glows ocupam a área inteira, e repetir não muda nada
+     neles. */
+  background-repeat: repeat;
+  background-attachment: fixed;
+}
+
+/* Herança em vez de força bruta: os controles nativos não herdam cor e
+   fonte sozinhos, então só eles precisam ser instruídos. Isso é o que
+   permite ao consumidor colorir o próprio conteúdo dentro da página. */
+.ms-page :where(input, textarea, select, button, a),
+.ms-portal-root :where(input, textarea, select, button, a) {
+  color: inherit;
+  font-family: inherit;
+}
+
+.ms-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: var(--space-7) auto 0;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-md);
+}
+
+/* ---------- App-shell (layout de uma seção por vez) ----------
+   Trava a viewport num wrapper de altura fixa em vez de deixar a
+   página crescer — pensado pra layouts "SPA" onde só um painel de
+   conteúdo (normalmente um <main> com overflow-y: auto) rola por
+   dentro, e o resto (header, Sidebar variant="fill", footer) fica
+   sempre visível. Combine com o hook `useHashRoute` e `Sidebar`
+   `active` pra montar só a seção ativa por vez — ver
+   ARCHITECTURE.md § Performance do styleguide, o primeiro consumidor
+   real desse trio. Opt-in: sem esta classe, uma página comum rola
+   inteira, como sempre. */
+.ms-app-shell {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Layout: Stack & Divider ----------
+   Primitivas finas — só aplicam CSS, sem lógica própria. `Stack`
+   resolve direção/gap/align via style inline (o valor de `gap` varia
+   por instância, então não dá pra fixar numa classe); esta regra só
+   garante o `display: flex` base. */
+.ms-stack { display: flex; }
+
+.ms-divider {
+  border: none;
+  border-top: var(--border-width) solid var(--color-border);
+  margin: 0;
+}
+
+.ms-divider--vertical {
+  border-top: none;
+  border-left: var(--border-width) solid var(--color-border);
+  width: 0;
+  height: auto;
+  align-self: stretch;
+}
+
+/* ---------- Prose (texto corrido vindo de markdown) ----------
+   Devolve o que o reset da .ms-page tirou (margens, marcadores) só
+   aqui dentro, no ritmo do sistema. Mesma especificidade do reset
+   (classe + tag) e declarado depois dele, então vence sem !important. */
+.ms-prose {
+  /* Cor fixa, não herdada: dentro de um bloco de texto secundário
+     (prévia, legenda) o corpo da leitura viraria muted inteiro. */
+  color: var(--color-text);
+  line-height: var(--line-height-prose);
+  overflow-wrap: break-word;
+}
+.ms-prose h1,
+.ms-prose h2,
+.ms-prose h3,
+.ms-prose h4 {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-base);
+}
+.ms-prose h1 { font-size: var(--text-xl); margin: var(--space-6) 0 var(--space-3); }
+.ms-prose h2 { font-size: var(--text-lg); margin: var(--space-5) 0 var(--space-2); }
+.ms-prose h3,
+.ms-prose h4 { font-size: var(--text-md); margin: var(--space-4) 0 var(--space-2); }
+.ms-prose h4 { color: var(--color-text-muted); }
+.ms-prose p,
+.ms-prose ul,
+.ms-prose ol,
+.ms-prose blockquote,
+.ms-prose pre {
+  margin: 0 0 var(--space-3);
+}
+.ms-prose ul,
+.ms-prose ol { padding-left: var(--space-5); }
+.ms-prose ul { list-style: disc; }
+.ms-prose ol { list-style: decimal; }
+.ms-prose li + li { margin-top: var(--space-1); }
+.ms-prose li > ul,
+.ms-prose li > ol { margin: var(--space-1) 0 0; }
+.ms-prose a { color: var(--color-accent-text); }
+.ms-prose code {
+  font-family: var(--font-mono);
+  font-style: var(--font-mono-style);
+  font-size: var(--text-sm);
+}
+.ms-prose pre {
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  font-size: var(--text-sm);
+  line-height: var(--line-height-base);
+}
+.ms-prose pre code { font-size: inherit; }
+.ms-prose blockquote {
+  padding-left: var(--space-4);
+  border-left: calc(var(--border-width) * 2) solid var(--color-border);
+  color: var(--color-text-muted);
+}
+.ms-prose hr {
+  border: none;
+  border-top: var(--border-width) solid var(--color-border);
+  margin: var(--space-5) 0;
+}
+.ms-prose img { max-width: 100%; height: auto; }
+/* As pontas não empurram o que está fora do bloco. */
+.ms-prose > :first-child { margin-top: 0; }
+.ms-prose > :last-child,
+.ms-prose blockquote > :last-child { margin-bottom: 0; }
+
+/* ---------- Barra de rolagem ----------
+   Segue a linguagem do sistema: trilho invisível, polegar em pill de
+   vidro que clareia no hover. Firefox usa scrollbar-color; os demais,
+   os pseudo-elementos ::-webkit-scrollbar. */
+/* Onde os pseudo-elementos não existem (Firefox), usa as propriedades
+   padrão. Definir scrollbar-width no Chrome desativaria a estilização
+   detalhada abaixo, por isso a consulta de suporte. */
+@supports not selector(::-webkit-scrollbar) {
+  .ms-page,
+  .ms-page *,
+  .ms-portal-root,
+  .ms-portal-root * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+}
+
+.ms-page ::-webkit-scrollbar,
+.ms-page::-webkit-scrollbar,
+.ms-portal-root ::-webkit-scrollbar,
+.ms-portal-root::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.ms-page ::-webkit-scrollbar-track,
+.ms-page::-webkit-scrollbar-track,
+.ms-portal-root ::-webkit-scrollbar-track,
+.ms-portal-root::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ms-page ::-webkit-scrollbar-thumb,
+.ms-page::-webkit-scrollbar-thumb,
+.ms-portal-root ::-webkit-scrollbar-thumb,
+.ms-portal-root::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+  /* o border transparente + clip afina o polegar sem encostar na borda */
+  background-clip: content-box;
+  transition: background var(--transition-slow);
+}
+
+.ms-page ::-webkit-scrollbar-thumb:hover,
+.ms-page::-webkit-scrollbar-thumb:hover,
+.ms-portal-root ::-webkit-scrollbar-thumb:hover,
+.ms-portal-root::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-strong);
+  background-clip: content-box;
+}
+
+.ms-page ::-webkit-scrollbar-corner,
+.ms-page::-webkit-scrollbar-corner,
+.ms-portal-root ::-webkit-scrollbar-corner,
+.ms-portal-root::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ---------- Foco visível ----------
+   Sobre as superfícies de vidro escuras o anel padrão some. Um único
+   anel accent, aplicado só na navegação por teclado. `.ms-portal-root`
+   cobre popover/dropdown-menu/toast/tooltip; os três seletores
+   explícitos abaixo ficam por compatibilidade e não fazem mais nada
+   sozinhos, já que Modal/Navbar/Drawer também carregam a classe. */
+.ms-page :is(a, button, input, textarea, select, [tabindex]):focus-visible,
+.ms-portal-root :is(a, button, input, textarea, select, [tabindex]):focus-visible,
+.ms-modal :is(a, button, input, textarea, select, [tabindex]):focus-visible,
+.ms-navbar__menu :is(a, button):focus-visible,
+.ms-drawer :is(a, button):focus-visible {
+  outline: var(--focus-width) solid var(--color-accent-text);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+.ms-page .ms-switch__thumb:focus-visible,
+.ms-page .ms-icon-button:focus-visible,
+.ms-page .ms-navbar__bell:focus-visible,
+.ms-page .ms-theme-menu__trigger:focus-visible,
+.ms-page .ms-navbar__burger:focus-visible,
+.ms-page .ms-carousel__arrow:focus-visible,
+.ms-page .ms-alert__close:focus-visible,
+.ms-page .ms-table__action:focus-visible,
+.ms-sidebar__toggle:focus-visible,
+.ms-page .ms-dock__menu-toggle:focus-visible,
+.ms-modal__close:focus-visible {
+  border-radius: var(--radius-full);
+}
+
+.ms-page .ms-button:focus-visible,
+.ms-page .ms-gallery__filter:focus-visible,
+.ms-page .ms-navbar__link:focus-visible,
+.ms-page .ms-dock:not(.ms-dock--expanded) .ms-dock__item:focus-visible,
+.ms-page .ms-carousel__bullet:focus-visible,
+.ms-step-indicator__dot:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+/* ---------- Tipografia utilitária ---------- */
+.ms-h1,
+.ms-h2,
+.ms-h3 { font-family: var(--font-family-display); }
+.ms-h1 { font-size: var(--text-2xl); font-weight: var(--font-weight-medium); }
+.ms-h2 { font-size: var(--text-xl);  font-weight: var(--font-weight-medium); }
+.ms-h3 { font-size: var(--text-lg);  font-weight: var(--font-weight-medium); }
+.ms-display,
+.ms-stat__value {
+  font-family: var(--font-family-display);
+  font-size: var(--text-display);
+  font-weight: var(--font-weight-display);
+  line-height: 1.1;
+}
+.ms-text-sm { font-size: var(--text-sm); }
+.ms-text-xs { font-size: var(--text-xs); }
+.ms-text-muted { color: var(--color-text-muted) !important; }
+
+/* ---------- Utilitário: contorno reativo no hover/active ----------
+   Adicione .ms-hover-edge a qualquer superfície (card, widget, item de
+   galeria) para: crescer levemente, projetar sombra suave e trocar a
+   borda por um anel em degradê que GIRA acompanhando o mouse. Dispara
+   em :hover e também em :active, pra dar feedback de toque em telas
+   sem hover de verdade.
+
+   Parametrize por elemento:
+     --ms-edge-a / --ms-edge-b   cores do degradê (as cores vivas do
+                                 próprio conteúdo: série do gráfico,
+                                 verde de lucro, vermelho de prejuízo…)
+     --ms-edge-radius            raio do anel (padrão --radius-md)
+     --ms-edge-lift              deslocamento vertical (padrão -4px)
+     --ms-edge-scale             escala no hover (padrão 1.03)
+   O ângulo (--ms-grad-angle) é atualizado por scripts/hover-edge.js. */
+/* Crescer é chegar (assentar); voltar ao lugar é sair (recolher), sem
+   overshoot passando do tamanho original. A transição de cada sentido
+   mora no estado de destino (D2 em docs/decisoes.md). */
+.ms-hover-edge,
+.ms-gallery__item {
+  position: relative;
+  transition: transform var(--motion-recolher-duration) var(--motion-recolher-ease),
+              box-shadow var(--motion-recolher-duration) var(--motion-recolher-ease),
+              border-color var(--transition-slow) var(--ease-default);
+}
+
+.ms-hover-edge::after,
+.ms-gallery__item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: var(--ms-edge-radius, var(--radius-md));
+  padding: 2px;
+  background: linear-gradient(
+    var(--ms-grad-angle, 135deg),
+    var(--ms-edge-a, var(--color-accent)),
+    var(--ms-edge-b, var(--color-accent-300))
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--transition-slow);
+  pointer-events: none;
+}
+
+/* Paperpen e Flat: sem cor passada, o anel fica todo na tinta, sem o
+   ciano -300 de fallback. */
+:is([data-ms-theme="paperpen"], [data-ms-theme="flat"]) :is(.ms-hover-edge, .ms-gallery__item)::after {
+  background: linear-gradient(
+    var(--ms-grad-angle, 135deg),
+    var(--ms-edge-a, var(--color-accent)),
+    var(--ms-edge-b, var(--color-accent))
+  );
+}
+
+.ms-hover-edge:hover,
+.ms-hover-edge:active,
+.ms-gallery__item:hover,
+.ms-gallery__item:active {
+  transform: translateY(var(--ms-edge-lift, -4px)) scale(var(--ms-edge-scale, 1.03));
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+  transition: transform var(--motion-assentar-duration) var(--motion-assentar-ease),
+              box-shadow var(--motion-assentar-duration) var(--motion-assentar-ease),
+              border-color var(--transition-slow) var(--ease-default);
+}
+
+.ms-hover-edge:hover::after,
+.ms-hover-edge:active::after,
+.ms-gallery__item:hover::after,
+.ms-gallery__item:active::after { opacity: 1; }
+
+/* ---------- Sinal de ativo: anel no gradiente da logo ----------
+   Item atual de Navbar/Sidebar/Dock e Card selected. Mesma máscara do
+   contorno reativo acima, só que estático e no --gradient-active. No
+   ::before, para não brigar com o ::after do .ms-hover-edge num card
+   que tenha os dois. Onde o elemento tem borda, o anel cobre ela
+   (inset negativo) e a borda fica transparente. No Sidebar, só o item
+   com aria-current: a seção-mãe de um subtópico ativo fica no fundo
+   "soft", senão seriam dois anéis e um deles sem estado em aria. */
+.ms-navbar__link--active,
+.ms-sidebar__section[aria-current],
+.ms-sidebar__link[aria-current],
+.ms-dock__item--active,
+.ms-card--selected { position: relative; }
+
+.ms-navbar__link--active::before,
+.ms-sidebar__section[aria-current]::before,
+.ms-sidebar__link[aria-current]::before,
+.ms-dock__item--active::before,
+.ms-card--selected::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--border-width);
+  background: var(--gradient-active);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.ms-navbar__link--active::before,
+.ms-card--selected::before { inset: calc(-1 * var(--border-width)); }
+
+/* ---------- Botão (glassmorphism, herdado dos links da página) ---------- */
+.ms-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--text-md);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition-slow), border var(--transition-slow);
+}
+
+.ms-button:hover {
+  background: var(--color-surface-hover);
+  border: 1.5px solid var(--color-border-strong);
+}
+
+/* Variantes */
+.ms-button--solid {
+  background: var(--fill-solid), var(--color-accent);
+  border-color: transparent;
+}
+.ms-button--solid,
+.ms-button--solid:hover { color: var(--color-on-accent); }
+.ms-button--solid:hover {
+  background: var(--fill-solid), var(--color-accent);
+  border-color: transparent;
+  filter: brightness(1.15);
+}
+
+.ms-button--ghost {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.ms-button--ghost:hover { background: var(--color-surface); }
+
+/* Tamanhos */
+.ms-button--sm { padding: var(--space-2) var(--space-4); font-size: var(--text-sm); }
+.ms-button--lg { padding: 20px var(--space-6); font-size: 18px; }
+
+/* Largura natural (fora de listas de links) */
+.ms-button--inline { display: inline-flex; width: auto; }
+
+/* Estado desabilitado */
+.ms-button:disabled,
+.ms-button--disabled {
+  opacity: var(--opacity-disabled);
+  pointer-events: none;
+}
+
+/* ---------- Lista de links (layout da página) ---------- */
+.ms-link-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  list-style: none;
+  text-align: center;
+  padding: var(--space-5) 0;
+}
+
+/* ---------- Botão de ícone (redes sociais) ---------- */
+.ms-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--text-xl);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background var(--transition-slow);
+}
+
+.ms-icon-button:hover { background: var(--color-surface-hover); }
+
+.ms-icon-button svg {
+  width: 1em;
+  height: 1em;
+  display: block;
+  fill: currentColor;
+}
+
+.ms-icon-button--sm { padding: 10px; font-size: 18px; }
+.ms-icon-button--lg { padding: 20px; font-size: 28px; }
+
+.ms-icon-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  padding: var(--space-5) 0;
+}
+
+/* ---------- Switch de tema ---------- */
+.ms-switch {
+  width: var(--switch-width);
+  position: relative;
+  margin: 0 auto;
+  cursor: pointer;
+}
+
+.ms-switch__thumb {
+  cursor: pointer;
+  width: var(--switch-thumb);
+  height: var(--switch-thumb);
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--color-thumb) var(--icon-switch) no-repeat center;
+  animation: ms-slide-out var(--motion-pulso-duration) var(--motion-pulso-ease);
+  transition: outline var(--transition-fast);
+}
+
+.ms-switch__thumb:hover { outline: var(--switch-hover-ring) solid var(--color-border); }
+
+[data-ms-mode="dark"] .ms-switch__thumb {
+  animation: ms-slide-in var(--motion-pulso-duration) var(--motion-pulso-ease) forwards;
+}
+
+.ms-switch__track {
+  display: block;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-soft));
+  backdrop-filter: blur(var(--blur-soft));
+}
+
+@keyframes ms-slide-in {
+  from { left: 0; }
+  to   { left: 50%; }
+}
+
+@keyframes ms-slide-out {
+  from { left: 50%; }
+  to   { left: 0; }
+}
+
+/* ---------- Avatar & Perfil ---------- */
+.ms-avatar {
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.ms-avatar--md { width: 80px; height: 80px; }
+.ms-avatar--sm { width: 48px; height: 48px; }
+
+/* Placeholder de avatar (sem foto) */
+.ms-avatar--placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(0, 167, 218, 0.8), transparent 70%),
+    linear-gradient(135deg, #3b1d6e, #0b1023);
+  color: var(--color-on-solid) !important;
+  font-weight: var(--font-weight-medium);
+  font-size: calc(var(--avatar-size) / 3.2);
+  border: 2px solid var(--color-border);
+}
+.ms-avatar--md.ms-avatar--placeholder { font-size: 25px; }
+.ms-avatar--sm.ms-avatar--placeholder { font-size: 15px; }
+
+/* O gradiente roxo fixo destoaria do papel e do neutro: no Paperpen e
+   no Flat o avatar sem foto é preenchimento de tinta, como o Button solid. */
+:is([data-ms-theme="paperpen"], [data-ms-theme="flat"]) .ms-avatar--placeholder {
+  background: var(--fill-solid), var(--color-accent);
+  color: var(--color-on-accent) !important;
+}
+
+.ms-profile {
+  padding: var(--space-5);
+  text-align: center;
+}
+
+.ms-profile__handle {
+  margin-top: var(--space-2);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+}
+
+/* ---------- Campos de formulário ---------- */
+.ms-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: left;
+}
+
+.ms-field__label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.ms-input {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-field);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--text-md);
+  transition: border var(--transition-slow), background var(--transition-slow);
+}
+
+.ms-input::placeholder { color: var(--color-text-muted); }
+
+.ms-input:hover:not(:disabled) { background: var(--color-surface-hover); }
+
+/* Campo focado: a borda vira o gradiente de ativo (exceção ao anel de
+   foco sólido, decidida no ticket 06). Outline não aceita gradiente e
+   <input> não tem ::before, então é borda transparente com o fundo em
+   camadas (--gradient-field-ring). A borda engrossa até --focus-width e
+   o padding encolhe o mesmo tanto, para o texto não pular. O gatilho
+   do Select conta como ativo também com a lista aberta. Prefixo
+   .ms-page/.ms-portal-root para vencer o hover e a regra global de foco. */
+.ms-page .ms-input:focus-visible,
+.ms-portal-root .ms-input:focus-visible,
+.ms-page .ms-select__trigger[aria-expanded="true"],
+.ms-portal-root .ms-select__trigger[aria-expanded="true"] {
+  outline: none;
+  border: var(--focus-width) solid transparent;
+  padding: calc(var(--space-3) + var(--border-width) - var(--focus-width))
+           calc(var(--space-4) + var(--border-width) - var(--focus-width));
+  background: var(--gradient-field-ring);
+}
+
+/* Só cancela o anel nativo do navegador — a regra global de foco
+   (`.ms-page :is(...):focus-visible`, mais específica que qualquer
+   coisa aqui por causa do `[tabindex]` dentro do `:is()`) já desenha
+   o anel accent sozinha. Mudar `border-color` OU somar `box-shadow`
+   aqui em cima disso não "engrossa" o mesmo anel — desenha um
+   segundo, com um vão visível entre os dois (o `outline-offset` da
+   regra global): é exatamente o "contorno duplo" reportado. Uma coisa
+   só, não duas. */
+.ms-input:focus { outline: none; }
+
+.ms-input:disabled { opacity: var(--opacity-disabled); }
+
+textarea.ms-input { min-height: 96px; resize: vertical; }
+
+/* ---------- Select & Combobox (listbox própria) ----------
+   A lista (.ms-listbox) é portal no <body>, posicionada pelo
+   componente; o wrapper .ms-select é só o campo. */
+
+.ms-select__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ms-select__trigger::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  background: var(--icon-select) no-repeat center / contain;
+  transition: transform var(--motion-pulso-duration) var(--motion-pulso-ease);
+}
+
+.ms-select__trigger[aria-expanded="true"]::after { transform: rotate(180deg); }
+.ms-select__trigger:disabled { cursor: not-allowed; }
+.ms-select__value--placeholder { color: var(--color-text-muted); }
+
+/* Portal no <body>, posição e largura vindas do componente (ver
+   select.tsx). Mesma camada do Popover/DropdownMenu (700): acima do
+   Modal, para um Select dentro de diálogo continuar visível. */
+.ms-listbox {
+  position: fixed;
+  z-index: 700;
+  max-height: 240px;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  box-shadow: var(--shadow-md);
+  animation: ms-listbox-in var(--motion-assentar-duration) var(--motion-assentar-ease);
+}
+
+.ms-listbox__option {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.ms-listbox__option--active { background: var(--color-surface-hover); }
+.ms-listbox__option--selected { font-weight: var(--font-weight-medium); color: var(--color-accent-text) !important; }
+
+/* Rótulo da opção selecionada (e do item marcado do DropdownMenu) em
+   texto no gradiente de ativo. Num <span> próprio porque background-clip:
+   text no item brigaria com o fundo de hover dele. text-fill-color, não
+   color: o color segue valendo para ícones em currentColor. */
+.ms-listbox__option--selected .ms-listbox__label,
+.ms-dropdown-menu__item[aria-checked="true"] .ms-dropdown-menu__text {
+  background: var(--gradient-active-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ms-listbox__option--selected.ms-listbox__option--active .ms-listbox__label,
+.ms-dropdown-menu__item[aria-checked="true"]:is(:hover, :focus-visible) .ms-dropdown-menu__text {
+  background-image: var(--gradient-active-text-hover);
+}
+.ms-listbox__option--disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+
+.ms-listbox__empty {
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+}
+
+/* Sem espaço embaixo do campo: abre para cima (decidido no componente). */
+.ms-listbox--above { animation-name: ms-listbox-in-above; }
+
+/* Saída dos painéis flutuantes (Select/Combobox, Popover, DropdownMenu):
+   ficam montados pelo tempo do recolher (usePresence, presence.ts). */
+.ms-listbox--leaving,
+.ms-popover--leaving,
+.ms-dropdown-menu--leaving {
+  animation: ms-listbox-out var(--motion-recolher-duration) var(--motion-recolher-ease) forwards;
+  pointer-events: none;
+}
+
+@keyframes ms-listbox-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes ms-listbox-in-above {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes ms-listbox-out {
+  to { opacity: 0; transform: scale(0.98); }
+}
+
+/* ---------- Popover ----------
+   z-index na mesma camada do Tooltip (700, ver ARCHITECTURE.md § escala
+   de z-index) — os dois são overlays leves flutuantes, não bloqueiam a
+   página como o Modal (500). Reaproveita o keyframe de entrada do
+   Select/Combobox (mesma sensação de popup). */
+.ms-popover {
+  position: fixed;
+  z-index: 700;
+  max-width: 320px;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  box-shadow: var(--shadow-md);
+  animation: ms-listbox-in var(--motion-assentar-duration) var(--motion-assentar-ease);
+}
+
+/* ---------- DropdownMenu ----------
+   Mesma camada do Popover (700) e mesmo keyframe de entrada — é a
+   mesma família de painel flutuante leve, só com itens navegáveis
+   por teclado em vez de conteúdo livre. Absorve o antigo `ContextMenu`
+   (`triggerOn="context"`): visual idêntico, só muda o gesto/posição
+   de abertura, então não precisa de CSS próprio. */
+.ms-dropdown-menu {
+  position: fixed;
+  z-index: 700;
+  min-width: 180px;
+  max-width: 320px;
+  padding: var(--space-1);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  box-shadow: var(--shadow-md);
+  animation: ms-listbox-in var(--motion-assentar-duration) var(--motion-assentar-ease);
+}
+
+.ms-dropdown-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.ms-dropdown-menu__item:hover,
+.ms-dropdown-menu__item:focus-visible { background: var(--color-surface-hover); }
+.ms-dropdown-menu__item:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+.ms-dropdown-menu__item--danger { color: var(--color-danger); }
+
+.ms-dropdown-menu__text {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ms-dropdown-menu__text > svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Opção de escolha única (menuitemradio): o check fica na ponta direita
+   e só aparece na opção marcada. Na cor do texto, não em accent: o
+   ciano sobre o vidro claro fica abaixo de 3:1 (WCAG para ícone), e o
+   menu é monocromático. O estado também vai em aria-checked. */
+.ms-dropdown-menu__check {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--color-text);
+  visibility: hidden;
+}
+
+.ms-dropdown-menu__item[aria-checked="true"] .ms-dropdown-menu__check { visibility: visible; }
+
+.ms-dropdown-menu__label {
+  padding: var(--space-2) var(--space-3) var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ms-dropdown-menu__divider {
+  margin: var(--space-1) 0;
+  border: 0;
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.ms-checkbox-field,
+.ms-radio-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+.ms-checkbox-field:has(:disabled),
+.ms-radio-field:has(:disabled) { cursor: not-allowed; }
+
+.ms-checkbox,
+.ms-radio {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-field);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.ms-checkbox { border-radius: 6px; }
+.ms-radio { border-radius: var(--radius-full); }
+
+.ms-checkbox::after {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: var(--bg-base);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  transform: scale(0);
+  transition: transform var(--motion-pulso-duration) var(--motion-pulso-ease);
+}
+
+.ms-radio::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  transform: scale(0);
+  transition: transform var(--motion-pulso-duration) var(--motion-pulso-ease);
+}
+
+/* Marcado: o gradiente de ativo fica só no contorno; o preenchimento
+   é a cor do texto (branco no escuro, quase preto no claro) e a marca,
+   a cor do fundo do tema. */
+.ms-checkbox:checked {
+  border-color: transparent;
+  background:
+    var(--fill-solid) padding-box,
+    linear-gradient(var(--color-text), var(--color-text)) padding-box,
+    var(--gradient-active) border-box;
+}
+.ms-checkbox:checked::after { transform: scale(1); }
+
+.ms-radio:checked {
+  border-color: transparent;
+  background: var(--gradient-field-ring);
+}
+
+.ms-radio:checked::after { background: var(--color-text); }
+.ms-radio:checked::after { transform: scale(1); }
+
+.ms-checkbox:disabled,
+.ms-radio:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+
+/* Interruptor de formulário — pill + polegar num único elemento
+   (pseudo-elemento ::after), diferente do ThemeSwitch (que anima a
+   troca de ícone sol/lua preso ao data-ms-mode do <html>, não a um
+   estado de `checked` local). Deliberadamente não compartilha classe
+   com `.ms-switch`: são dois mecanismos diferentes por baixo, mesmo
+   parecendo o mesmo controle visual. */
+.ms-toggle {
+  appearance: none;
+  position: relative;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  flex-shrink: 0;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-soft));
+  backdrop-filter: blur(var(--blur-soft));
+  cursor: pointer;
+  transition: background var(--transition-slow), border-color var(--transition-slow);
+}
+
+/* Polegar maior que o trilho (--switch-thumb 32px > --switch-height
+   24px, mesmos tokens do ThemeSwitch) — protrui 4px acima/abaixo,
+   centralizado por top/translateY em vez de altura fixa, igual ao
+   ThemeSwitch. */
+.ms-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  box-sizing: border-box;
+  width: var(--switch-thumb);
+  height: var(--switch-thumb);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-full);
+  background: var(--color-thumb) border-box;
+  /* ThemeSwitch não precisa de sombra porque o ícone sol/lua desenhado
+     no polegar já garante contraste. Este polegar é liso — sem sombra,
+     fica quase invisível no tema claro (branco sobre o tom "soft"
+     quase branco do trilho ativo). */
+  box-shadow: var(--shadow-xs);
+  transition: left var(--motion-pulso-duration) var(--motion-pulso-ease), outline var(--transition-fast);
+}
+
+/* Mesmo anel de hover do ThemeSwitch (`--switch-hover-ring`, token
+   compartilhado) — o polegar aqui é `::after`, não elemento próprio,
+   então o hover é escutado no `<input>` (`.ms-toggle`) e aplicado no
+   pseudo-elemento. */
+.ms-toggle:hover:not(:disabled)::after { outline: var(--switch-hover-ring) solid var(--color-border); }
+
+/* Ligado ganha o gradiente de ativo. A borda some e o degradê começa
+   nela (border-box), senão ele se repete na faixa da borda. O polegar
+   segue legível pela sombra. */
+.ms-toggle:checked {
+  background: var(--gradient-active) border-box;
+  border-color: transparent;
+}
+
+/* Polegar ligado: contorno no gradiente, como Checkbox/Radio marcados. */
+.ms-toggle:checked::after {
+  left: calc(100% - var(--switch-thumb));
+  background:
+    linear-gradient(var(--color-thumb), var(--color-thumb)) padding-box,
+    var(--gradient-active) border-box;
+}
+
+.ms-toggle:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+
+/* ---------- Card ---------- */
+.ms-card {
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--color-border-surface);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+}
+
+.ms-card--selected { border-color: transparent; }
+
+.ms-card__title {
+  font-family: var(--font-family-display);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-2);
+}
+
+.ms-card__text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Badge ---------- */
+.ms-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.ms-badge--accent    { background: var(--color-accent-soft);    border-color: var(--color-accent); }
+.ms-badge--highlight { background: var(--color-highlight-soft); border-color: var(--color-highlight); }
+.ms-badge--success   { background: var(--color-success-soft);   border-color: var(--color-success); }
+.ms-badge--danger    { background: var(--color-danger-soft);    border-color: var(--color-danger); }
+.ms-badge--violet    { background: var(--color-violet-soft);    border-color: var(--color-violet); }
+.ms-badge--pink      { background: var(--color-pink-soft);      border-color: var(--color-pink); }
+.ms-badge--orange    { background: var(--color-orange-soft);    border-color: var(--color-orange); }
+.ms-badge--gray      { background: var(--color-gray-soft);      border-color: var(--color-gray); }
+
+/* ---------- Marketing: card de precificação ---------- */
+.ms-pricing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-6) var(--space-5);
+  border: var(--border-width) solid var(--color-border-surface);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  transition: border-color var(--transition-slow), box-shadow var(--transition-slow);
+}
+
+/* Destaque do plano recomendado: borda accent + glow, sem depender só
+   da cor — o badge acima do card carrega o texto ("Popular" etc). */
+.ms-pricing--highlighted {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-glow-accent);
+}
+
+.ms-pricing__badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--fill-solid), var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.ms-pricing__title {
+  font-family: var(--font-family-display);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+.ms-pricing__description {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.ms-pricing__price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  margin: var(--space-5) 0;
+}
+
+.ms-pricing__price-value {
+  font-family: var(--font-family-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-medium);
+}
+
+.ms-pricing__price-period {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.ms-pricing__features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.ms-pricing__feature {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+/* Estado "não incluído": ícone muda de forma (traço em vez de check) e
+   o texto ganha risco — nunca só a cor, que falharia para daltonismo. */
+.ms-pricing__feature--excluded {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.ms-pricing__feature-icon {
+  display: flex;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: var(--color-success);
+}
+
+.ms-pricing__feature--excluded .ms-pricing__feature-icon {
+  color: var(--color-text-muted);
+}
+
+.ms-pricing__feature-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ms-pricing__cta {
+  margin-top: auto;
+  padding-top: var(--space-5);
+}
+
+/* ---------- Marketing: card de depoimentos ---------- */
+.ms-testimonial {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-6) var(--space-5);
+  border: var(--border-width) solid var(--color-border-surface);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  transition: border-color var(--transition-slow), box-shadow var(--transition-slow);
+}
+
+.ms-testimonial--highlighted {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-glow-accent);
+}
+
+.ms-testimonial__rating {
+  display: flex;
+  gap: 2px;
+  margin-bottom: var(--space-3);
+}
+
+.ms-testimonial__star {
+  display: flex;
+  width: 16px;
+  height: 16px;
+  color: var(--color-highlight);
+}
+
+.ms-testimonial__star--empty { color: var(--color-border); }
+
+.ms-testimonial__star svg { width: 100%; height: 100%; }
+
+.ms-testimonial__quote {
+  margin: 0 0 var(--space-5);
+  color: var(--color-text);
+  font-size: var(--text-md);
+  line-height: var(--line-height-base);
+}
+
+.ms-testimonial__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: auto;
+}
+
+.ms-testimonial__identity {
+  display: flex;
+  flex-direction: column;
+}
+
+.ms-testimonial__author {
+  font-weight: var(--font-weight-medium);
+}
+
+.ms-testimonial__role {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Marketing: bento grid ----------
+   grid-auto-flow: dense preenche os buracos deixados por spans
+   irregulares em vez de deixar o layout "furado". Tiles esticam pra
+   altura uniforme da linha (stretch, o padrão do grid) — linhas
+   alinhadas, só o tamanho (colSpan/rowSpan) varia entre eles. */
+.ms-bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(120px, auto);
+  grid-auto-flow: dense;
+  gap: var(--space-4);
+}
+
+.ms-bento__tile--col-2 { grid-column: span 2; }
+.ms-bento__tile--col-3 { grid-column: span 3; }
+.ms-bento__tile--col-4 { grid-column: span 4; }
+.ms-bento__tile--row-2 { grid-row: span 2; }
+.ms-bento__tile--row-3 { grid-row: span 3; }
+
+/* Abaixo de 720px o grid vira uma coluna — nenhum tile fica maior
+   que outro numa lista vertical (mesmo breakpoint do resto do sistema). */
+@media (max-width: 720px) {
+  .ms-bento { grid-template-columns: 1fr; }
+  .ms-bento__tile--col-2,
+  .ms-bento__tile--col-3,
+  .ms-bento__tile--col-4 { grid-column: span 1; }
+  .ms-bento__tile--row-2,
+  .ms-bento__tile--row-3 { grid-row: span 1; }
+}
+
+/* Em layouts estreitos, a largura do container importa mais que a viewport. */
+@container (max-width: 680px) {
+  .ms-bento { grid-template-columns: 1fr; }
+  .ms-bento__tile--col-2, .ms-bento__tile--col-3, .ms-bento__tile--col-4 { grid-column: span 1; }
+  .ms-bento__tile--row-2, .ms-bento__tile--row-3 { grid-row: span 1; }
+}
+
+@container (min-width: 340px) and (max-width: 680px) {
+  .ms-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ms-bento__tile--col-2, .ms-bento__tile--col-3, .ms-bento__tile--col-4 { grid-column: span 2; }
+}
+
+.ms-bento__tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--color-border-surface);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+}
+
+.ms-bento__tile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+
+.ms-bento__tile-icon svg { width: 20px; height: 20px; }
+
+.ms-bento__tile-title {
+  font-family: var(--font-family-display);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-2);
+}
+
+.ms-bento__tile-desc {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* ---------- Alerta ---------- */
+/* Segue o color code das badges: fundo suave + borda colorida completa,
+   com bloco de ícone à esquerda em cor sólida (a mesma da borda) */
+.ms-alert {
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  padding: 0;
+  border: var(--border-width) solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  font-size: var(--text-sm);
+}
+
+.ms-alert__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0 var(--space-3);
+  background: var(--fill-solid), var(--color-accent);
+}
+
+.ms-alert__icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  /* Padrão = ícone escuro: cobre accent (tone padrão, sem classe
+     modificadora) e, por herdar daqui sem override próprio,
+     success/danger/orange/gray também — os quatro caem no mesmo
+     #1a1a2e e todos passam 4.5:1 (ver tokens.css). Só
+     neutral/violet/pink (abaixo) e highlight (já existia) precisam
+     de exceção pra continuar branco. */
+  color: var(--color-on-accent);
+}
+
+.ms-alert__body {
+  padding: var(--space-4) var(--space-5) var(--space-4) var(--space-4);
+}
+
+.ms-alert--neutral   { background: var(--color-surface);        border-color: var(--color-border); }
+.ms-alert--highlight { background: var(--color-highlight-soft); border-color: var(--color-highlight); }
+.ms-alert--success   { background: var(--color-success-soft);   border-color: var(--color-success); }
+.ms-alert--danger    { background: var(--color-danger-soft);    border-color: var(--color-danger); }
+.ms-alert--violet    { background: var(--color-violet-soft);    border-color: var(--color-violet); }
+.ms-alert--pink      { background: var(--color-pink-soft);      border-color: var(--color-pink); }
+.ms-alert--orange    { background: var(--color-orange-soft);    border-color: var(--color-orange); }
+.ms-alert--gray      { background: var(--color-gray-soft);      border-color: var(--color-gray); }
+
+.ms-alert--neutral   .ms-alert__icon { background: var(--fill-solid), var(--color-border); }
+.ms-alert--highlight .ms-alert__icon { background: var(--fill-solid), var(--color-highlight); }
+.ms-alert--success   .ms-alert__icon { background: var(--fill-solid), var(--color-success); }
+.ms-alert--danger    .ms-alert__icon { background: var(--fill-solid), var(--color-danger); }
+.ms-alert--violet    .ms-alert__icon { background: var(--fill-solid), var(--color-violet); }
+/* pink-600 (não pink-500) só aqui: pink-500 falha 4.5:1 com texto
+   branco OU escuro (4.06 / 4.20) — o único dos 8 tons sem margem
+   de sobra pra nenhum dos dois lados. Um tom mais escuro da própria
+   escala (já existente, não é cor nova) resolve com branco (5.39). */
+.ms-alert--pink      .ms-alert__icon { background: var(--fill-solid), var(--color-pink-600); }
+.ms-alert--orange    .ms-alert__icon { background: var(--fill-solid), var(--color-orange); }
+.ms-alert--gray      .ms-alert__icon { background: var(--fill-solid), var(--color-gray); }
+
+/* Amarelo pede ícone escuro para manter contraste */
+.ms-alert--highlight .ms-alert__icon svg { color: var(--color-on-highlight); }
+/* Estes três têm contraste real com o branco padrão do sistema
+   (--color-on-solid) — exceção ao novo padrão escuro da regra base
+   acima, não repetição dela. neutral: fundo é --color-border, sem
+   saturação de marca; violet mede 4.82:1; pink already ajustado pro
+   fundo -600 acima, 5.39:1. */
+.ms-alert--neutral .ms-alert__icon svg,
+.ms-alert--violet  .ms-alert__icon svg,
+.ms-alert--pink    .ms-alert__icon svg { color: var(--color-on-solid); }
+/* No Cream escuro success e danger são -900 (para servir de texto no
+   papel âmbar), escuros demais para o ícone escuro. */
+[data-ms-theme="cream"][data-ms-mode="dark"] :is(.ms-alert--success, .ms-alert--danger) .ms-alert__icon svg { color: var(--color-on-solid); }
+/* O pink-600 fica em 2.03 com o ícone no papel azul; o -400 dá 3.43. */
+[data-ms-theme="paperpen"][data-ms-mode="dark"] .ms-alert--pink .ms-alert__icon { background: var(--fill-solid), var(--color-pink); }
+/* No Flat base o --color-on-accent é quase branco (o accent é tinta
+   preta), e sobre success/danger/orange/gray fica em 1.83–3.20. Volta ao
+   ícone escuro de sempre (#1a1a2e, 8.95/5.31/5.77/5.10). */
+[data-ms-theme="flat"]:not([data-ms-mode="dark"]) :is(.ms-alert--success, .ms-alert--danger, .ms-alert--orange, .ms-alert--gray) .ms-alert__icon svg { color: var(--color-on-highlight); }
+
+/* ---------- Alertas como notificação (toast) ----------
+   Uso via JS: MsAlerts.notify({ title, message, variant, duration })
+   (scripts/alerts.js). Entrada suave, 20s de vida por padrão e barra
+   decrescente mostrando o tempo restante. */
+/* Acima do modal (500): notificações disparadas com um diálogo aberto
+   precisam continuar visíveis. */
+.ms-toast-stack {
+  position: fixed;
+  top: 88px;
+  right: var(--space-5);
+  z-index: 600;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(380px, calc(100vw - 48px));
+}
+
+.ms-alert--toast {
+  position: relative;
+  animation: ms-toast-in var(--motion-assentar-duration) var(--motion-assentar-ease);
+  box-shadow: var(--shadow-sm);
+}
+
+.ms-alert--toast .ms-alert__body {
+  flex: 1;
+  padding-bottom: calc(var(--space-4) + 3px);
+}
+
+/* Botão de dispensar a notificação */
+.ms-alert__close {
+  align-self: flex-start;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: var(--space-2) var(--space-2) 0 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted) !important;
+  cursor: pointer;
+  transition: background var(--transition-slow), color var(--transition-slow);
+}
+
+.ms-alert__close:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text) !important;
+}
+
+.ms-alert__close svg { width: 14px; height: 14px; display: block; }
+
+.ms-alert__timer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: left;
+  background: var(--color-accent);
+  animation: ms-timer-decay 20s linear forwards;
+}
+
+.ms-alert--neutral   .ms-alert__timer { background: var(--color-border); }
+.ms-alert--violet    .ms-alert__timer { background: var(--color-violet); }
+.ms-alert--pink      .ms-alert__timer { background: var(--color-pink); }
+.ms-alert--orange    .ms-alert__timer { background: var(--color-orange); }
+.ms-alert--gray      .ms-alert__timer { background: var(--color-gray); }
+.ms-alert--highlight .ms-alert__timer { background: var(--color-highlight); }
+.ms-alert--success   .ms-alert__timer { background: var(--color-success); }
+.ms-alert--danger    .ms-alert__timer { background: var(--color-danger); }
+
+.ms-alert--leaving { animation: ms-toast-out var(--motion-recolher-duration) var(--motion-recolher-ease) forwards; }
+
+@keyframes ms-toast-in {
+  from { opacity: 0; transform: translateX(24px) scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes ms-toast-out {
+  to { opacity: 0; transform: translateX(24px); }
+}
+
+@keyframes ms-timer-decay {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+/* ---------- Painel de histórico de alertas ---------- */
+.ms-alert-history {
+  position: fixed;
+  top: 80px;
+  right: var(--space-5);
+  z-index: 610;
+  width: min(380px, calc(100vw - 48px));
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  animation: ms-toast-in var(--motion-assentar-duration) var(--motion-assentar-ease);
+}
+
+.ms-alert-history--leaving {
+  animation: ms-toast-out var(--motion-recolher-duration) var(--motion-recolher-ease) forwards;
+  pointer-events: none;
+}
+
+.ms-alert-history[hidden] { display: none; }
+
+.ms-alert-history__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.ms-alert-history__title { font-weight: var(--font-weight-medium); }
+
+.ms-alert-history__clear {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: var(--text-xs);
+  text-decoration: underline;
+}
+
+.ms-alert-history__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-top: var(--border-width) solid var(--color-surface);
+  font-size: var(--text-sm);
+}
+
+.ms-alert-history__dot {
+  width: var(--indicator-size);
+  height: var(--indicator-size);
+  border-radius: var(--radius-full);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.ms-alert-history__time {
+  margin-left: auto;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted) !important;
+  white-space: nowrap;
+}
+
+.ms-alert strong { font-weight: var(--font-weight-medium); }
+
+/* ---------- Hero ---------- */
+.ms-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: calc(var(--space-7) * 1.5) var(--space-5) var(--space-7);
+  text-align: center;
+}
+
+.ms-hero__title {
+  font-family: var(--font-family-display);
+  font-size: clamp(var(--text-2xl), 6vw, var(--text-display));
+  font-weight: var(--font-weight-display);
+  line-height: 1.15;
+  max-width: 720px;
+}
+
+/* Homemade Apple tem hastes longas: mais entrelinha e respiro antes do
+   subtítulo. */
+[data-ms-theme="paperpen"] .ms-hero__title { line-height: 1.45; padding-bottom: 0.25em; }
+
+/* Palavra em destaque no título: gradiente da logo como texto, única
+   exceção decorativa ao "gradiente = ativo" (D4 em docs/decisoes.md). */
+.ms-hero__highlight {
+  background: var(--gradient-active-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  /* O background-clip: text só pinta dentro da caixa inline, e glifos
+     de traço longo (cursivas) vazam dela e saem cortados. Folga com
+     margem negativa: a caixa cresce, o layout não; o clone repete a
+     folga em cada linha quando a palavra quebra. Só na vertical: o
+     gradiente corre na horizontal, e folga lateral o espalharia. */
+  padding: 0.15em 0 0.3em;
+  margin: -0.15em 0 -0.3em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* No Paperpen o ativo é cor chapada, então a folga lateral não muda
+   nada, e a cursiva vaza dos lados também. */
+[data-ms-theme="paperpen"] .ms-hero__highlight { padding-inline: 0.35em; margin-inline: -0.35em; }
+
+.ms-hero__subtitle {
+  max-width: 560px;
+  color: var(--color-text-muted) !important;
+}
+
+.ms-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* ---------- Carrossel ---------- */
+.ms-carousel {
+  position: relative;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border-surface);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  /* deixa o navegador cuidar do scroll vertical nativo; o arraste
+     horizontal (swipe) é decidido via JS, sem brigar um com o outro */
+  touch-action: pan-y;
+}
+
+/* Trilho: objeto grande que já está em cena e só se desloca — par
+   espacial, sem overshoot (D1/D2 em docs/decisoes.md). O bounce fica
+   nos bullets, que confirmam o clique (pulso). */
+.ms-carousel__track {
+  display: flex;
+  transition: transform var(--transition-spatial) var(--ease-spatial);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-carousel__track { transition: none; }
+}
+
+.ms-carousel__slide {
+  flex: 0 0 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  background: var(--ms-photo, linear-gradient(135deg, var(--bg-glow-1), var(--bg-glow-2)));
+  background-size: cover;
+  background-position: center;
+}
+
+.ms-carousel__caption {
+  width: 100%;
+  padding: var(--space-3) var(--space-5) calc(var(--space-5) + 20px);
+  background: linear-gradient(transparent, var(--carousel-overlay-scrim));
+  color: var(--color-on-solid) !important;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  text-align: left;
+}
+
+.ms-carousel__caption * { color: var(--color-on-solid) !important; }
+
+.ms-carousel__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: var(--border-width) solid var(--carousel-overlay-border);
+  border-radius: var(--radius-full);
+  background: var(--carousel-overlay-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  color: var(--color-on-solid) !important;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background var(--transition-slow);
+}
+
+.ms-carousel__arrow:hover { background: var(--carousel-overlay-surface-hover); }
+.ms-carousel__arrow--prev { left: var(--space-3); }
+.ms-carousel__arrow--next { right: var(--space-3); }
+.ms-carousel__arrow svg { width: 18px; height: 18px; }
+
+/* Bullets — o ativo se alonga em pill, mostrando qual está em destaque */
+.ms-carousel__bullets {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-3);
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.ms-carousel__bullet {
+  width: var(--dot-size);
+  height: var(--dot-size);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--carousel-overlay-dot);
+  cursor: pointer;
+  transition: width var(--motion-pulso-duration) var(--motion-pulso-ease), background var(--transition-slow);
+}
+
+.ms-carousel__bullet--active {
+  width: var(--dot-size-active);
+  background: var(--color-on-solid);
+}
+
+/* Modo "conteúdo" do carrossel (prop `items`): página livre em vez de
+   foto — sem aspect-ratio fixo, sem fundo de imagem, e setas/bullets
+   passam a usar as cores do tema em vez do branco fixo pensado pra
+   foto (que ficaria invisível sobre o vidro no tema claro). */
+.ms-carousel__slide--content {
+  aspect-ratio: auto;
+  align-items: stretch;
+  background: none;
+  padding: var(--space-6) var(--space-7) calc(var(--space-5) + 20px);
+}
+
+.ms-carousel--content .ms-carousel__arrow {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text) !important;
+}
+
+.ms-carousel--content .ms-carousel__arrow:hover { background: var(--color-surface-hover); }
+
+.ms-carousel--content .ms-carousel__bullet { background: var(--color-border); }
+.ms-carousel--content .ms-carousel__bullet--active { background: var(--color-accent); }
+
+/* Sem setas, o respiro lateral não precisa mais desviar de nada. */
+.ms-carousel--no-arrows .ms-carousel__slide--content {
+  padding-left: var(--space-5);
+  padding-right: var(--space-5);
+}
+
+/* ---------- Galeria com filtros ---------- */
+.ms-gallery__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.ms-gallery__filter {
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-pill);
+  background: none;
+  font-family: var(--font-family);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background var(--transition-slow), border var(--transition-slow);
+}
+
+.ms-gallery__filter:hover { background: var(--color-surface-hover); }
+
+.ms-gallery__filter--active {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.ms-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.ms-gallery__item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border-surface);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  animation: ms-gallery-in var(--motion-assentar-duration) var(--motion-assentar-ease);
+}
+
+.ms-gallery__item.is-hidden { display: none; }
+
+/* Reset de <button> nativo quando o item da galeria tem onClick — o
+   grid item real (.ms-gallery__item, largura/altura/display próprios)
+   fica dentro; este só precisa parar de parecer um <button>. */
+.ms-gallery__item-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: inherit;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+@keyframes ms-gallery-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Troca de filtro, ordem ou página: a leva atual recolhe, e só então a
+   nova monta e assenta (Gallery em disclosure.tsx). */
+.ms-gallery__grid--leaving { pointer-events: none; }
+.ms-gallery__grid--leaving .ms-gallery__item {
+  animation: ms-gallery-out var(--motion-recolher-duration) var(--motion-recolher-ease) forwards;
+}
+
+@keyframes ms-gallery-out {
+  to { opacity: 0; transform: scale(0.96); }
+}
+
+/* Composto com .ms-empty-state: sozinho, perde para a entrada dele,
+   que vem depois no arquivo com a mesma especificidade. */
+.ms-gallery__empty--leaving,
+.ms-empty-state.ms-gallery__empty--leaving {
+  pointer-events: none;
+  animation: ms-gallery-out var(--motion-recolher-duration) var(--motion-recolher-ease) forwards;
+}
+
+.ms-gallery__photo {
+  aspect-ratio: 4 / 3;
+  background: var(--ms-photo, linear-gradient(135deg, var(--bg-glow-2), var(--bg-glow-3)));
+  background-size: cover;
+  background-position: center;
+}
+
+.ms-gallery__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.ms-gallery__title { font-weight: var(--font-weight-medium); }
+
+.ms-gallery__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.ms-gallery__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted) !important;
+}
+
+/* Rodapé de paginação (só existe quando `itemsPerPage` está definido) —
+   mesmo ritmo de gap/align do .ms-modal__footer, que também combina
+   StepIndicator + anterior/próximo. */
+.ms-gallery__pager {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+/* Item recém-adicionado (GalleryItem.addedAt dentro de `newDays`):
+   reaproveita o próprio anel reativo do hover (--ms-edge-a/--ms-edge-b,
+   já as cores das categorias do item — ver colorsFor em disclosure.tsx)
+   deixando-o sempre visível, em vez de só no hover. Mesma ideia do
+   contorno fixo de .ms-pricing--highlighted, só que a cor vem do case,
+   não de --color-accent fixo. */
+.ms-gallery__item--new {
+  border-color: transparent;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--ms-edge-a, var(--color-accent)) 26%, transparent);
+}
+
+.ms-gallery__item--new::after { opacity: 1; }
+
+/* Brilho colorido fora da escala de sombras: Paperpen e Flat não têm sombra. */
+:is([data-ms-theme="paperpen"], [data-ms-theme="flat"]) .ms-gallery__item--new { box-shadow: none; }
+
+/* Badge "novo": é o próprio <Badge tone={...}> da categoria do item
+   (fundo suave + borda colorida — o mesmo par acessível já usado pelas
+   badges de categoria logo abaixo, ver ms-badge--*), só reposicionado
+   sobre a foto. Nunca um preenchimento sólido com texto branco fixo —
+   a cor da categoria é arbitrária (ou até um --color custom fora da
+   paleta de tons) e não dá pra garantir contraste 4.5:1 pra qualquer
+   uma delas, mesma lição do achado de contraste em CHANGELOG.md. */
+.ms-gallery__badge-new {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 3;
+}
+
+/* Botão de ordenação por data (addedAt), ao lado dos filtros — mesmo
+   ícone/alternância asc↔desc da Table (ver SortIcon, table.tsx), só
+   que sem o terceiro estado (ordem original): aqui são só as duas
+   direções, sempre uma ativa. */
+.ms-gallery__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  background: none;
+  font-family: var(--font-family);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color var(--transition-slow);
+}
+
+.ms-gallery__sort:hover { color: var(--color-text); }
+.ms-gallery__sort svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* ---------- Accordion ---------- */
+.ms-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ms-accordion__item {
+  border: var(--border-width) solid var(--color-border-surface);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  overflow: hidden;
+}
+
+.ms-accordion__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: var(--text-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  transition: background var(--transition-slow);
+}
+
+.ms-accordion__header:hover { background: var(--color-surface); }
+
+.ms-accordion__chevron {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform var(--motion-pulso-duration) var(--motion-pulso-ease);
+}
+
+.ms-accordion__item--open .ms-accordion__chevron { transform: rotate(180deg); }
+
+/* Expansão via grid-template-rows (0fr → 1fr): assenta ao abrir (com
+   overshoot), recolhe ao fechar (sem). A transição de cada sentido
+   mora no estado de destino. */
+.ms-accordion__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--motion-recolher-duration) var(--motion-recolher-ease);
+}
+
+.ms-accordion__item--open .ms-accordion__body {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--motion-assentar-duration) var(--motion-assentar-ease);
+}
+
+.ms-accordion__inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.ms-accordion__content {
+  padding: 0 var(--space-5) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Tabs ---------- */
+.ms-tabs__list {
+  position: relative;
+  display: flex;
+  gap: var(--space-5);
+  border-bottom: var(--border-width) solid var(--color-border);
+  overflow-x: auto;
+  /* `overflow-x: auto` sozinho faz o `overflow-y` computado virar `auto`
+     também, por especificação — sem isso, o indicador (`bottom: -1px`)
+     já bastava pra abrir um scroll vertical indesejado no próprio
+     container das abas. */
+  overflow-y: hidden;
+}
+
+.ms-tabs__tab {
+  flex-shrink: 0;
+  padding: var(--space-3) var(--space-1);
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  transition: color var(--transition-slow);
+}
+
+.ms-tabs__tab:hover { color: var(--color-text); }
+.ms-tabs__tab--active { color: var(--color-text); font-weight: var(--font-weight-medium); }
+.ms-tabs__tab:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+
+/* Posição/largura vêm de style inline (medidos via DOM) — só a
+   aparência e a transição ficam na classe. */
+.ms-tabs__indicator {
+  position: absolute;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gradient-active);
+  border-radius: var(--radius-pill);
+  transition: transform var(--motion-pulso-duration) var(--motion-pulso-ease), width var(--motion-pulso-duration) var(--motion-pulso-ease);
+}
+
+.ms-tabs__panel { padding-top: var(--space-4); }
+
+/* ---------- Navbar flutuante ---------- */
+.ms-navbar {
+  position: fixed;
+  top: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  width: calc(100vw - 48px);
+  max-width: 1100px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border: var(--border-width) solid var(--color-border-surface);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+}
+
+.ms-navbar::-webkit-scrollbar { display: none; }
+
+/* Variante em fluxo (para demonstração/documentação) */
+.ms-navbar--static {
+  position: static;
+  transform: none;
+  width: 100%;
+}
+
+.ms-navbar__brand {
+  margin-right: auto; /* empurra os itens de navegação pra direita */
+  padding: var(--space-2) var(--space-4);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ms-navbar__link {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--transition-slow), border var(--transition-slow);
+}
+
+.ms-navbar__link:hover { background: var(--color-surface-hover); }
+
+.ms-navbar__link--active { background: var(--color-surface-selected); box-shadow: var(--shadow-selected); }
+
+.ms-navbar .ms-switch { margin: 0 var(--space-1); flex-shrink: 0; }
+
+/* Sem marca, os itens de navegação ficam centralizados */
+.ms-navbar:not(:has(.ms-navbar__brand)) { justify-content: center; }
+
+/* Sino de notificações (histórico de alertas) */
+.ms-navbar__bell,
+.ms-theme-menu__trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--transition-slow);
+}
+
+.ms-navbar__bell:hover,
+.ms-theme-menu__trigger:hover { background: var(--color-surface-hover); }
+
+.ms-navbar__bell svg,
+.ms-theme-menu__trigger svg { width: 20px; height: 20px; display: block; }
+
+/* O gatilho do ThemeMenu é o mesmo botão redondo do sino (mesma família
+   de ações da barra); a cor vem do texto do tema. */
+.ms-theme-menu__trigger { color: var(--color-text); }
+
+.ms-navbar__bell-badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: var(--color-danger);
+  color: var(--color-on-danger) !important;
+  font-size: 10px;
+  font-weight: var(--font-weight-medium);
+}
+
+.ms-navbar__bell-badge[hidden] { display: none; }
+
+/* Botão hamburguer — só aparece em viewports estreitas */
+.ms-navbar__burger {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--transition-slow);
+}
+
+.ms-navbar__burger:hover { background: var(--color-surface-hover); }
+
+.ms-navbar__burger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-text);
+  transition: transform var(--motion-pulso-duration) var(--motion-pulso-ease), opacity var(--motion-pulso-duration) var(--motion-pulso-ease);
+}
+
+/* Hamburguer ⇄ X: barras externas giram, a do meio some */
+.ms-navbar--open .ms-navbar__burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.ms-navbar--open .ms-navbar__burger span:nth-child(2) { opacity: 0; transform: scaleX(0.4); }
+.ms-navbar--open .ms-navbar__burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Menu que abre logo abaixo do header — mesma receita de vidro dos
+   demais painéis do sistema (surface + blur + borda). Vive no <body>
+   (o JS o posiciona sob a navbar), porque backdrop-filter aninhado
+   dentro da navbar não se aplica. */
+.ms-navbar__menu {
+  position: fixed;
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  opacity: 0;
+  /* visibility (e não só opacity) tira os links do foco e dos leitores
+     de tela enquanto o menu está fechado */
+  visibility: hidden;
+  transform: translateY(-8px);
+  pointer-events: none;
+  /* Fechando: recolhe, e só depois some do foco (visibility atrasada). */
+  transition: opacity var(--motion-recolher-duration) var(--motion-recolher-ease), transform var(--motion-recolher-duration) var(--motion-recolher-ease),
+              visibility 0s linear var(--motion-recolher-duration);
+}
+
+.ms-navbar__menu--open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition: opacity var(--motion-assentar-duration) var(--motion-assentar-ease), transform var(--motion-assentar-duration) var(--motion-assentar-ease), visibility 0s;
+}
+
+.ms-navbar__menu .ms-navbar__link {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Responsivo: em telas estreitas os links saem da barra e vão pro menu —
+   mas SÓ em navbars que têm o botão hamburguer. Sem ele, os links
+   permanecem visíveis (a pill rola horizontalmente se faltar espaço). */
+@media (max-width: 720px) {
+  /* tudo sob :has(): sem suporte, links e hambúrguer não aparecem juntos */
+  .ms-navbar:has(.ms-navbar__burger) { overflow: visible; }
+  .ms-navbar:has(.ms-navbar__burger) > .ms-navbar__link { display: none; }
+  .ms-navbar:has(.ms-navbar__burger) .ms-navbar__burger { display: inline-flex; }
+}
+
+@media (min-width: 720.001px) {
+  .ms-navbar__menu { display: none; }
+}
+
+/* Âncoras não somem atrás da navbar fixa (escopado à página do DS) */
+.ms-page [id] { scroll-margin-top: 96px; }
+
+/* ---------- Drawer ----------
+   Painel deslizante + véu, extraído da gaveta mobile do Sidebar
+   (v1.2.2) — mesma z-index (150 véu, 151 painel, ver ARCHITECTURE.md
+   § escala de z-index) e as mesmas cores de antes, agora
+   compartilhadas. "Leve" como o Popover: sem contrato de foco de
+   Modal — só o véu (clique) ou Esc fecham. */
+.ms-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--motion-recolher-duration) var(--motion-recolher-ease), visibility 0s linear var(--motion-recolher-duration);
+}
+
+/* Véu do Cream: o próprio fundo, como o do Modal (ver lá). */
+[data-ms-theme="cream"] .ms-drawer-backdrop,
+[data-ms-theme="paperpen"] .ms-drawer-backdrop { background: color-mix(in srgb, var(--bg-base) 72%, transparent); }
+
+.ms-drawer-backdrop--open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--motion-assentar-duration) var(--motion-assentar-ease), visibility 0s;
+}
+
+.ms-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 151;
+  display: flex;
+  flex-direction: column;
+  width: min(300px, 80vw);
+  padding: var(--space-6) var(--space-4);
+  overflow-y: auto;
+  border-right: var(--border-width) solid var(--color-border);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  transform: translateX(-100%);
+  /* a11y (mothership-ds/#a11y-005, achado real de um consumidor —
+     valnezJrLP): o painel montava incondicionalmente (mounted não
+     depende de open, só do 1º client render) e só o transform tirava
+     da tela — conteúdo interativo (nav de 4 links) continuava
+     alcançável por Tab mesmo fechado, inclusive no desktop, onde o
+     hambúrguer que abriria a gaveta nunca aparece. `visibility:hidden`
+     já tira elemento do tab order por spec (mesmo mecanismo do
+     backdrop logo acima) — mesmo truque de delay (0s linear
+     <duração>): esconde só DEPOIS do slide-out terminar, mas revela
+     na hora ao abrir (visibility 0s em --open). Abre assentando,
+     fecha recolhendo (D1 em docs/decisoes.md). */
+  visibility: hidden;
+  transition: transform var(--motion-recolher-duration) var(--motion-recolher-ease), visibility 0s linear var(--motion-recolher-duration);
+}
+
+.ms-drawer--right {
+  left: auto;
+  right: 0;
+  border-right: none;
+  border-left: var(--border-width) solid var(--color-border);
+  transform: translateX(100%);
+}
+
+.ms-drawer--open {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--motion-assentar-duration) var(--motion-assentar-ease), visibility 0s;
+}
+
+/* ---------- Sidebar (sumário completo) ----------
+   Nav fixa à esquerda no desktop (o host decide o layout ao redor —
+   flex/grid próprio, a lib não empurra um template de página).
+   Abaixo de 720px vira botão + gaveta com o MESMO conteúdo (dois
+   `<nav aria-label="Sumário">`, um por breakpoint) — mesma receita da
+   Navbar: display:none remove o que não é da vez tanto da tela quanto
+   da árvore de acessibilidade, sem precisar de aria-hidden/inert. */
+.ms-sidebar {
+  position: sticky;
+  top: 96px;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 240px;
+  flex-shrink: 0;
+  max-height: calc(100vh - 96px - var(--space-6));
+  overflow-y: auto;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border-surface);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+}
+
+/* variant="fill": sem sticky nem teto de altura próprio — esse é o
+   trabalho do flex pai (align-items: stretch, o padrão). Pensado pra
+   um app-shell de altura fixa (.ms-app-shell), onde só o conteúdo ao
+   lado rola e a Sidebar deve acompanhar 100% da altura da coluna. */
+.ms-sidebar--fill {
+  position: static;
+  min-height: 0;
+  max-height: none;
+  height: 100%;
+}
+
+.ms-sidebar__group { display: flex; flex-direction: column; gap: var(--space-1); }
+
+.ms-sidebar__section {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  transition: background var(--transition-slow), color var(--transition-slow);
+}
+
+.ms-sidebar__section:hover { background: var(--color-surface-hover); }
+
+/* Seção da página atual (ou mãe do subtópico atual): vidro branco, sem
+   anel; o anel fica só em quem tem aria-current. */
+.ms-sidebar__section--active { color: var(--color-text); background: var(--color-surface-selected); box-shadow: var(--shadow-selected); }
+
+.ms-sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  list-style: none;
+  border-left: var(--border-width) solid var(--color-border);
+}
+
+/* .ms-page ul { padding: 0 } tem mais especificidade (classe + elemento)
+   que uma classe sozinha — sem o prefixo, este padding-left nunca vencia
+   a cascata e a linha ficava colada nos itens (e no hover deles). */
+.ms-page .ms-sidebar__list { padding: 0 0 0 var(--space-4); }
+
+.ms-sidebar__link {
+  display: block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  transition: background var(--transition-slow), color var(--transition-slow);
+}
+
+.ms-sidebar__link:hover { background: var(--color-surface-hover); color: var(--color-text); }
+
+.ms-sidebar__link--active { color: var(--color-text); background: var(--color-surface-selected); box-shadow: var(--shadow-selected); }
+
+/* Botão flutuante que abre a gaveta — mesma anatomia (3 barras) do
+   hambúrguer da Navbar, escondido por padrão (só aparece abaixo de
+   720px, na media query no fim da seção). */
+.ms-sidebar__toggle {
+  display: none;
+  position: fixed;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  /* Acima do próprio drawer (151): continua visível/clicável como "X"
+     de fechar por cima da gaveta, em vez de ficar coberto por ela. */
+  z-index: 152;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+.ms-sidebar__toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-text);
+  transition: transform var(--motion-pulso-duration) var(--motion-pulso-ease), opacity var(--motion-pulso-duration) var(--motion-pulso-ease);
+}
+
+.ms-sidebar__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.ms-sidebar__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: scaleX(0.4); }
+.ms-sidebar__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Conteúdo da gaveta: só o espaçamento entre grupos de navegação —
+   o painel em si (largura, vidro, deslizar) é o Drawer genérico
+   abaixo, que o Sidebar consome com classes extras (`ms-sidebar__
+   drawer-panel`/`-backdrop`) só pra poder se esconder acima de 720px
+   sem afetar outros usos do Drawer. */
+.ms-sidebar__drawer-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+@media (max-width: 720px) {
+  .ms-sidebar { display: none; }
+  .ms-sidebar__toggle { display: inline-flex; }
+}
+
+@media (min-width: 720.001px) {
+  .ms-sidebar__toggle,
+  .ms-sidebar__drawer-backdrop,
+  .ms-sidebar__drawer-panel { display: none; }
+}
+
+/* ---------- Dock ----------
+   Navegação principal de app, em dois estados com regras diferentes:
+   - recolhida, é uma barra de ícones: fala a língua da Navbar na
+     vertical — painel e itens em pílula, respiro --space-3;
+   - expandida, vira painel com texto: segue o Sidebar — --radius-md
+     no painel e nos itens, respiro --space-4, largura de 240px.
+   Item = ícone de --space-5 com --space-3 de cada lado (48px, o mesmo
+   alvo do IconButton). Largura, raio e respiro animam juntos com o par
+   espacial (--transition-spatial/--ease-spatial). Animar `width` é
+   exceção consciente à regra de transform/opacity: a dock empurra o
+   conteúdo ao lado, então o reflow é o próprio efeito, num elemento. */
+.ms-dock {
+  --dock-item: calc(var(--space-5) + 2 * var(--space-3));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  /* + 2px: a borda de 1px dos dois lados (box-sizing: border-box). */
+  width: calc(var(--dock-item) + 2 * var(--space-3) + 2px);
+  height: 100%;
+  min-height: 0;
+  flex-shrink: 0;
+  padding: var(--space-3);
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border-surface);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  transition:
+    width var(--transition-spatial) var(--ease-spatial),
+    padding var(--transition-spatial) var(--ease-spatial),
+    border-radius var(--transition-spatial) var(--ease-spatial);
+}
+
+.ms-dock--expanded {
+  width: 240px; /* mesma largura do Sidebar */
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+.ms-dock__brand {
+  display: flex;
+  align-items: center;
+  min-height: var(--dock-item, calc(var(--space-5) + 2 * var(--space-3)));
+  padding: 0 var(--space-3);
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: var(--font-weight-medium);
+}
+
+/* Muitos destinos: só a lista rola, marca e pé ficam fixos. */
+.ms-dock__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.ms-dock__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  list-style: none;
+}
+
+.ms-page .ms-dock__list { padding: 0; }
+
+.ms-dock__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--dock-item, calc(var(--space-5) + 2 * var(--space-3)));
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--text-md);
+  font-weight: var(--font-weight-medium);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--transition-slow),
+    color var(--transition-slow),
+    border-radius var(--transition-spatial) var(--ease-spatial);
+}
+
+.ms-dock__item:hover { background: var(--color-surface-hover); }
+
+/* Expandida (e na gaveta do mobile), o item vira linha de texto: canto do Sidebar. */
+.ms-dock--expanded .ms-dock__item,
+.ms-dock__drawer-content .ms-dock__item { border-radius: var(--radius-md); }
+
+/* Mesmo destaque do Sidebar e da Navbar (vidro branco + anel no
+   gradiente de ativo); aria-current="page" carrega o estado. */
+.ms-dock__item--active,
+.ms-dock__item--active:hover { color: var(--color-text); background: var(--color-surface-selected); box-shadow: var(--shadow-selected); }
+
+.ms-dock__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--space-5);
+  height: var(--space-5);
+}
+
+.ms-dock__icon svg { width: 100%; height: 100%; display: block; }
+
+.ms-dock__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity var(--transition-base);
+}
+
+/* Recolhida, o rótulo continua no DOM (é o nome acessível do link),
+   só some da vista; o tooltip assume a leitura visual. */
+.ms-dock:not(.ms-dock--expanded) .ms-dock__label { opacity: 0; }
+
+.ms-dock__badge {
+  position: absolute;
+  top: var(--space-1);
+  left: calc(var(--space-3) + var(--space-4));
+  min-width: var(--space-4);
+  height: var(--space-4);
+  padding: 0 var(--space-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: var(--color-danger);
+  color: var(--color-on-danger);
+  font-size: var(--text-xs);
+  line-height: var(--space-4);
+}
+
+.ms-dock--expanded .ms-dock__badge,
+.ms-dock__drawer-content .ms-dock__badge {
+  position: static;
+  margin-left: auto;
+}
+
+.ms-dock__extras {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ms-dock--expanded .ms-dock__extras { align-items: flex-start; }
+
+.ms-dock__toggle svg { transition: transform var(--transition-spatial) var(--ease-spatial); }
+
+.ms-dock--expanded .ms-dock__toggle svg { transform: rotate(180deg); }
+
+/* Abaixo de 720px: a coluna inteira vira este botão (3 barras, a
+   anatomia do hambúrguer da Navbar), no lugar onde o host pôs a dock. */
+.ms-dock__menu-toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: var(--dock-item, calc(var(--space-5) + 2 * var(--space-3)));
+  height: var(--dock-item, calc(var(--space-5) + 2 * var(--space-3)));
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  cursor: pointer;
+}
+
+.ms-dock__menu-toggle span {
+  display: block;
+  width: var(--space-5);
+  height: 2px; /* traço do ícone, mesmo do hambúrguer da Navbar */
+  border-radius: var(--radius-pill);
+  background: var(--color-text);
+  transition: transform var(--motion-pulso-duration) var(--motion-pulso-ease), opacity var(--motion-pulso-duration) var(--motion-pulso-ease);
+}
+
+/* 6px = gap (--space-1) + traço (2px): leva a 1ª e a 3ª barra ao centro. */
+.ms-dock__menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.ms-dock__menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: scaleX(0.4); }
+.ms-dock__menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+.ms-dock__drawer-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+@media (max-width: 720px) {
+  .ms-dock,
+  .ms-dock--expanded {
+    align-self: flex-start;
+    width: auto;
+    height: auto;
+    padding: var(--space-1);
+    border-radius: var(--radius-pill);
+  }
+  .ms-dock > :not(.ms-dock__menu-toggle) { display: none; }
+  .ms-dock__menu-toggle { display: inline-flex; }
+}
+
+@media (min-width: 720.001px) {
+  .ms-dock__drawer-backdrop,
+  .ms-dock__drawer-panel { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-dock,
+  .ms-dock__item,
+  .ms-dock__label,
+  .ms-dock__toggle svg { transition: none; }
+}
+
+/* ---------- Splash screen (logo Mothership) ----------
+   Fase 1 (carregando): só o olho + sorriso, centralizados e ampliados,
+   com piscadas ocasionais. Fase 2 (--ready): o rosto volta ao lugar,
+   as letras se revelam a partir dele e o dirigível chega voando e
+   pousa. Fase 3 (--done): a tela se dissolve revelando a página. */
+.ms-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  /* linhas/colunas fixas na área disponível: sem isso o max-height:100%
+     do logo resolveria contra uma faixa de altura automática (circular) */
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--space-5);
+  background-color: var(--bg-base);
+  background-image: var(--bg-page);
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+.ms-splash--done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Volta imediata ao estado inicial (usado por MsSplash.reset) */
+.ms-splash--instant,
+.ms-splash--instant * { transition: none !important; }
+
+/* Variante presa ao container: aqui a splash é conteúdo da página, e
+   não uma sobreposição — por isso sai da camada de overlay e passa a
+   ficar abaixo da navbar (que é fixa e precisa continuar por cima). */
+.ms-splash--inline {
+  position: absolute;
+  z-index: 1;
+}
+.ms-splash--inline.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  border-radius: 0;
+}
+
+.ms-splash__logo {
+  width: min(78vw, 560px);
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* LogoMark part="word": só o nome, estático, fora do contexto do
+   Splash — sem `.ms-splash--ready` ancestral não há animação de
+   revelação disparando, então as letras (opacity:0 por padrão) e o
+   grupo do nome (transform de zoom/offset por padrão) precisam ser
+   forçados pro estado final "montado" diretamente. */
+.ms-logo--word .ms-splash__word,
+.ms-logo--word .ms-splash__letter {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Branco da logo vira tinta escura no tema claro */
+/* Cores da logo — antes viviam num <style> dentro do SVG, que não é
+   escopado e vazava as classes .fil* para o documento inteiro. */
+.ms-logo .fil1,
+.ms-mascote__ink { fill: var(--ms-logo-ink, #fefefe); }
+.ms-logo .fil13,
+.ms-mascote__iris { fill: #00aeed; }
+[data-ms-theme="cream"] .ms-splash,
+[data-ms-theme="cream"] .ms-logo,
+[data-ms-theme="cream"] .ms-mascote { --ms-logo-ink: #191933; }
+/* No Paperpen e no Flat o branco vira a tinta: caneta azul ou papel
+   claro no Paperpen, zinco preto ou quase branco no Flat. */
+:is([data-ms-theme="paperpen"], [data-ms-theme="flat"]) :is(.ms-splash, .ms-logo, .ms-mascote) { --ms-logo-ink: var(--color-text); }
+
+.ms-splash__word,
+.ms-splash__letter,
+.ms-splash__blimp,
+.ms-splash__eye,
+.ms-splash__blimp-in {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* --- O wordmark começa com o OLHO no centro da tela, ampliado (fase 1).
+   Ao revelar, percorre três momentos: se abre como palavra centralizada
+   na tela ("o nome se centraliza a partir do O"), segura enquanto o
+   dirigível se aproxima e, por fim, assenta na composição completa. --- */
+.ms-splash__word { transform: translate(4459px, -2180px) scale(2.4); }
+/* Origem fixa, em coordenadas do viewBox (centro do nome assentado):
+   no fill-box, o Firefox soma o transform das letras (ainda deslocadas
+   e encolhidas) à caixa do grupo, a origem do scale(2.4) muda e o olho
+   nasce ~50px fora do centro. O Chromium ignora esse transform; o valor
+   abaixo é o centro que ele já usava. */
+.ms-splash__word {
+  transform-box: view-box;
+  transform-origin: 4340.5px 6379.5px;
+}
+
+@keyframes ms-word-settle {
+  0% {
+    transform: translate(4459px, -2180px) scale(2.4);
+    animation-timing-function: cubic-bezier(0.34, 1.3, 0.64, 1);
+  }
+  34% {
+    transform: translate(5px, -1875px) scale(1.25);
+    animation-timing-function: linear;
+  }
+  52% {
+    transform: translate(5px, -1875px) scale(1.25);
+    animation-timing-function: cubic-bezier(0.34, 1.2, 0.64, 1);
+  }
+  100% { transform: none; }
+}
+
+.ms-splash--ready .ms-splash__word {
+  animation: ms-word-settle 3.5s forwards;
+}
+
+.ms-splash--instant .ms-splash__word { animation: none !important; }
+
+/* --ready--instant: além de cancelar a animação (regra acima, que sozinha
+   deixaria o transform no offset/zoom inicial — o mesmo problema que
+   --instant sozinho resolve pro "voltar ao início"), também precisa
+   forçar a posição final assentada, senão o nome fica congelado no
+   meio da revelação em vez de pronto. */
+.ms-splash--ready.ms-splash--instant .ms-splash__word { transform: none; }
+.ms-splash--ready.ms-splash--instant .ms-splash__blimp-in { animation-delay: 0s; }
+
+/* Piscada ocasional (dupla) */
+@keyframes ms-blink {
+  0%, 86%, 100% { transform: scaleY(1); }
+  88%           { transform: scaleY(0.08); }
+  90%           { transform: scaleY(1); }
+  93%           { transform: scaleY(0.08); }
+  95%           { transform: scaleY(1); }
+}
+
+.ms-splash__eye { animation: ms-blink 4.6s infinite; }
+
+/* --- Fase 2: letras se revelam a partir do olho --- */
+.ms-splash__letter {
+  opacity: 0;
+  transform: translateY(180px) scale(0.85);
+  transition: opacity 0.45s ease, transform 0.6s var(--ease-bounce);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.ms-splash--ready .ms-splash__letter {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- Fase 3: só depois do nome pronto, o dirigível chega voando --- */
+.ms-splash__blimp {
+  opacity: 0;
+  transform: translate(-6200px, -1100px) rotate(-7deg);
+  transition: opacity 0.5s ease 1.6s,
+              transform 1.9s cubic-bezier(0.28, 0.86, 0.3, 1) 1.6s;
+}
+
+.ms-splash--ready .ms-splash__blimp {
+  opacity: 1;
+  transform: none;
+}
+
+/* Flutuação contínua depois do pouso */
+@keyframes ms-blimp-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-110px) rotate(1.1deg); }
+}
+
+.ms-splash--ready .ms-splash__blimp-in {
+  animation: ms-blimp-float 6s ease-in-out 3.5s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-splash__eye,
+  .ms-splash--ready .ms-splash__blimp-in { animation: none; }
+  .ms-splash__word,
+  .ms-splash__letter,
+  .ms-splash__blimp { transition-duration: 0.3s; }
+  .ms-splash svg animateTransform { display: none; }
+}
+
+/* ---------- Loader (rosto da marca enchendo de líquido) ----------
+   A base é vidro — a mesma superfície translúcida do resto do sistema —
+   e o líquido a preenche de baixo para cima. A máscara tem duas camadas:
+   uma controla o NÍVEL (translateY, ligado ao progresso) e a outra faz a
+   onda deslizar continuamente no eixo X, dando o movimento de líquido. */
+.ms-loader {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ms-loader__mark {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Base: vidro translúcido com a borda do sistema */
+.ms-loader__glass {
+  fill: var(--color-surface);
+  stroke: var(--color-border);
+  stroke-width: 12;
+}
+
+/* Piscada ocasional — a mesma da splash */
+.ms-loader__eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ms-blink 4.6s infinite;
+}
+
+.ms-loader__liquid { stroke: none; }
+
+/* Nível do líquido: 0% deixa tudo abaixo da forma, 100% cobre o topo */
+.ms-loader__level {
+  transform: translateY(var(--ms-loader-level, 100%));
+  transition: transform 0.7s var(--ease-bounce);
+}
+
+/* Onda deslizando: um ciclo completo, em loop sem emenda */
+.ms-loader__wave {
+  animation: ms-liquid-wave 2.6s var(--motion-deriva-ease) infinite;
+}
+
+@keyframes ms-liquid-wave {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-738px); } /* = um ciclo (largura do viewBox) */
+}
+
+/* Sem valor definido, o nível oscila sozinho */
+.ms-loader--indeterminate .ms-loader__level {
+  animation: ms-liquid-idle 2.8s ease-in-out infinite;
+  transition: none;
+}
+
+@keyframes ms-liquid-idle {
+  0%, 100% { transform: translateY(72%); }
+  50%      { transform: translateY(38%); }
+}
+
+.ms-loader__label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted) !important;
+}
+
+.ms-loader__value {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-loader__eye,
+  .ms-loader__wave,
+  .ms-loader--indeterminate .ms-loader__level { animation: none; }
+}
+
+/* ---------- Mascote (rosto da marca em quatro expressões) ----------
+   Branco da esclera e ciano da pupila vêm das regras da logo, acima.
+   Saltos usam o pulso (0.2s = 5% de um ciclo de 4s); a curva vai no
+   keyframe onde o trecho começa, que é de onde ela vale. */
+.ms-mascote {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+
+.ms-mascote__face,
+.ms-mascote__babble,
+.ms-mascote__eye,
+.ms-mascote__pupil,
+.ms-mascote__ask,
+.ms-mascote__bubble {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ms-mascote__mouth,
+.ms-mascote__mark {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Dois pesos: o rosto usa o do anel e do sorriso da logo (≈110 no
+   viewBox); os adornos fora dele ("?", bolhas), a metade */
+.ms-mascote__mouth { stroke-width: 110; }
+.ms-mascote__mark {
+  stroke: var(--ms-logo-ink, #fefefe);
+  stroke-width: 55;
+}
+
+/* piscando: a mesma piscada dupla da splash e do loader */
+.ms-mascote--piscando .ms-mascote__eye { animation: ms-blink 4.6s infinite; }
+
+/* procurando: a pupila olha para um lado e para o outro e volta ao centro */
+.ms-mascote--procurando .ms-mascote__pupil {
+  animation: ms-mascote-look 4s infinite;
+}
+
+@keyframes ms-mascote-look {
+  0%, 73%, 100% { transform: none; }
+  12% { transform: none; animation-timing-function: var(--motion-pulso-ease); }
+  17% { transform: translate(-125px, -35px); }
+  40% { transform: translate(-125px, -35px); animation-timing-function: var(--motion-pulso-ease); }
+  45% { transform: translate(125px, -35px); }
+  68% { transform: translate(125px, -35px); animation-timing-function: var(--motion-pulso-ease); }
+}
+
+/* confuso: o rosto inclina para um lado e para o outro; o "?" assenta
+   na primeira inclinação e recolhe antes de o rosto voltar */
+.ms-mascote--confuso .ms-mascote__face {
+  animation: ms-mascote-tilt 4s infinite;
+}
+
+@keyframes ms-mascote-tilt {
+  0%, 90%, 100% { transform: none; }
+  10% { transform: none; animation-timing-function: var(--motion-pulso-ease); }
+  15% { transform: rotate(-8deg); }
+  45% { transform: rotate(-8deg); animation-timing-function: var(--motion-pulso-ease); }
+  50% { transform: rotate(7deg); }
+  85% { transform: rotate(7deg); animation-timing-function: var(--motion-pulso-ease); }
+}
+
+.ms-mascote__ask { animation: ms-mascote-ask 4s infinite; }
+
+@keyframes ms-mascote-ask {
+  0%, 10% {
+    opacity: 0;
+    transform: scale(0.6);
+    animation-timing-function: var(--motion-assentar-ease);
+  }
+  17.5% { opacity: 1; transform: none; }
+  85% { opacity: 1; transform: none; animation-timing-function: var(--motion-recolher-ease); }
+  88.75%, 100% { opacity: 0; transform: scale(0.6); }
+}
+
+/* pensando: o olhar fica no alto, derivando devagar, e as bolhas
+   assentam uma de cada vez, da menor à maior, e recolhem */
+.ms-mascote--pensando .ms-mascote__pupil {
+  animation: ms-mascote-ponder 6s var(--motion-deriva-ease) infinite;
+}
+
+@keyframes ms-mascote-ponder {
+  0%, 100% { transform: none; }
+  50% { transform: translate(-40px, 15px); }
+}
+
+/* boca entreaberta balbuciando: abre e fecha em saltos irregulares,
+   cada um um pulso (8% de 2.4s ≈ 0.2s), com uma pausa no meio */
+.ms-mascote__babble {
+  transform-origin: center top;
+  animation: ms-mascote-babble 2.4s var(--motion-pulso-ease) infinite;
+}
+
+@keyframes ms-mascote-babble {
+  0%, 34%, 50%, 82%, 100% { transform: scale(1, 0.7); }
+  8%  { transform: scale(1, 1.15); }
+  16% { transform: scale(1, 0.75); }
+  25% { transform: scale(0.95, 1.1); }
+  58% { transform: scale(1, 1.2); }
+  66% { transform: scale(1, 0.8); }
+  74% { transform: scale(1, 1.05); }
+}
+
+.ms-mascote__bubble {
+  opacity: 0;
+  animation: ms-mascote-bubble 3s infinite;
+  animation-delay: calc(var(--i, 0) * 0.4s);
+}
+
+@keyframes ms-mascote-bubble {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+    animation-timing-function: var(--motion-assentar-ease);
+  }
+  10% { opacity: 1; transform: none; }
+  70% { opacity: 1; transform: none; animation-timing-function: var(--motion-recolher-ease); }
+  75%, 100% { opacity: 0; transform: scale(0.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-mascote--piscando .ms-mascote__eye,
+  .ms-mascote--procurando .ms-mascote__pupil,
+  .ms-mascote--confuso .ms-mascote__face,
+  .ms-mascote__ask,
+  .ms-mascote--pensando .ms-mascote__pupil,
+  .ms-mascote__babble,
+  .ms-mascote__bubble { animation: none; }
+  .ms-mascote__bubble { opacity: 1; }
+}
+
+/* ---------- EmptyState (nada a mostrar) ----------
+   Assenta ao entrar, como qualquer conteúdo que chega à tela. O mascote
+   traz a própria animação; aqui só o bloco todo assenta. */
+.ms-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  animation: ms-empty-state-in var(--motion-assentar-duration) var(--motion-assentar-ease);
+}
+
+.ms-empty-state__art { margin-bottom: var(--space-2); }
+
+.ms-empty-state__title {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.ms-empty-state__description {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.ms-empty-state__action { margin-top: var(--space-3); }
+
+.ms-empty-state--compact {
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-2);
+}
+.ms-empty-state--compact .ms-empty-state__art { margin-bottom: var(--space-1); }
+.ms-empty-state--compact .ms-empty-state__title { font-size: var(--text-md); }
+.ms-empty-state--compact .ms-empty-state__action { margin-top: var(--space-2); }
+
+@keyframes ms-empty-state-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Modal / popup ---------- */
+.ms-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--space-5);
+  background: rgba(0, 0, 0, 0.55);
+  animation: ms-backdrop-in var(--motion-assentar-duration) var(--motion-assentar-ease);
+}
+
+/* No Cream o véu é o próprio fundo: CLARO no base, onde o modal (vidro
+   sobre fundo claro, texto escuro) precisa de um entorno mais claro que
+   ele para se destacar — um véu escuro atravessaria o vidro e derrubaria
+   o contraste do texto. No escuro vira o papel âmbar, sem regra própria. */
+[data-ms-theme="cream"] .ms-modal-backdrop,
+[data-ms-theme="paperpen"] .ms-modal-backdrop { background: color-mix(in srgb, var(--bg-base) 72%, transparent); }
+/* No Flat o modal é opaco e não precisa de entorno claro: véu de tinta,
+   mais leve no base, onde o preto a 55% pesava sobre a página clara. */
+[data-ms-theme="flat"]:not([data-ms-mode="dark"]) :is(.ms-modal-backdrop, .ms-drawer-backdrop) { background: color-mix(in srgb, var(--color-text) 40%, transparent); }
+
+.ms-modal-backdrop--closing { animation: ms-backdrop-out var(--motion-recolher-duration) var(--motion-recolher-ease) forwards; }
+
+@keyframes ms-backdrop-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes ms-backdrop-out {
+  to { opacity: 0; }
+}
+
+.ms-modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(640px, 100%);
+  max-height: 100%;
+  padding: var(--space-5);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  /* Mesma receita de vidro dos cards — o backdrop não usa filtro,
+     então o blur do modal funciona de fato */
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  box-shadow: var(--shadow-xl);
+  animation: ms-modal-in var(--motion-assentar-duration) var(--motion-assentar-ease);
+}
+
+.ms-modal--sm { width: min(480px, 100%); }
+.ms-modal--lg { width: min(880px, 100%); }
+/* height explícito (não só max-height, herdado de .ms-modal): as
+   variantes menores encolhem pro tamanho do próprio conteúdo, mas
+   "full" precisa preencher de verdade — senão um PDF/imagem embutido
+   com pouca altura própria deixaria a maior parte da viewport vazia. */
+.ms-modal--full { width: 100%; height: 100%; }
+
+.ms-modal-backdrop--closing .ms-modal { animation: ms-modal-out var(--motion-recolher-duration) var(--motion-recolher-ease) forwards; }
+
+@keyframes ms-modal-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes ms-modal-out {
+  to { opacity: 0; transform: translateY(10px) scale(0.97); }
+}
+
+.ms-modal__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.ms-modal__title {
+  flex: 1;
+  font-family: var(--font-family-display);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Empurrado à direita pelo flex: 1 do título, antes do botão de
+   fechar — mesma linha, sem cortar (diferente de .ms-modal__body, que
+   tem overflow-x: hidden pela barra de rolagem). */
+.ms-modal__head-extra {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ms-modal__close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: -4px -4px 0 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted) !important;
+  cursor: pointer;
+  transition: background var(--transition-slow), color var(--transition-slow);
+}
+
+.ms-modal__close:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text) !important;
+}
+
+.ms-modal__close svg { width: 16px; height: 16px; display: block; }
+
+.ms-modal__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* reserva o espaço da barra vertical: o conteúdo não desloca quando ela aparece */
+  scrollbar-gutter: stable;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  /* Achado real: sem essa folga, o anel de foco de um campo encostado na
+     borda (a maioria — `Stack` estica os filhos pra largura cheia, então
+     esquerda/direita SEMPRE encostam) fica cortado pelo próprio
+     `overflow` deste elemento — outline conta como ink overflow do
+     scrollport que o contém, não só do campo. `-3px` de margem compensa
+     o padding pra o texto não recuar visualmente. */
+  padding: 3px;
+  margin: -3px;
+}
+
+.ms-modal__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.ms-modal__footer--end { justify-content: flex-end; }
+
+/* Etapas: todos os painéis ocupam a MESMA célula da grade, então o
+   corpo do modal já nasce com a altura da etapa mais alta — trocar de
+   etapa não muda o tamanho nem faz a barra de rolagem piscar. */
+.ms-modal__steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  /* O painel que entra desliza no eixo X e transbordaria para fora.
+     `clip` corta esse excesso SEM criar área rolável (ao contrário de
+     `hidden`) e, por ser aplicado aqui — e não no corpo, que rola no
+     eixo Y — mantém `overflow-y: visible`, deixando a rolagem vertical
+     a cargo de .ms-modal__body. */
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.ms-modal__step {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.ms-modal__step[data-active="false"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ms-modal__step[data-active="true"] { animation: ms-step-in var(--motion-assentar-duration) var(--motion-assentar-ease); }
+.ms-modal__steps[data-dir="back"] .ms-modal__step[data-active="true"] {
+  animation-name: ms-step-in-back;
+}
+
+@keyframes ms-step-in {
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes ms-step-in-back {
+  from { opacity: 0; transform: translateX(-28px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Indicador de etapa/página (StepIndicator) — mesma linguagem dos
+   bullets do carrossel. Usado no rodapé do StepModal, mas não é
+   exclusivo dele (ver src/components/StepIndicator.tsx). */
+.ms-step-indicator__dots {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* Empurra os pontos pra esquerda só dentro do rodapé do StepModal (onde
+   Anterior/Próximo ficam à direita) — como margem própria do componente,
+   `margin-right: auto` também vencia um `justify-content: center` de
+   quem usasse `StepIndicator` sozinho fora de um modal (achado real:
+   paginação do Kanban ficava alinhada à esquerda mesmo dentro de um
+   wrapper centralizado). */
+.ms-modal__footer .ms-step-indicator__dots {
+  margin-right: auto;
+}
+
+.ms-step-indicator__dot {
+  width: var(--dot-size);
+  height: var(--dot-size);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+  cursor: pointer;
+  transition: width var(--motion-pulso-duration) var(--motion-pulso-ease), background var(--transition-slow);
+}
+
+.ms-step-indicator__dot--active {
+  width: var(--dot-size-active);
+  background: var(--gradient-active);
+}
+
+.ms-step-indicator__dot--done { background: var(--color-text-muted); }
+
+.ms-step-indicator__count {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted) !important;
+}
+
+/* Mesmo motivo do `.ms-step-indicator__dots` acima. */
+.ms-modal__footer .ms-step-indicator__count {
+  margin-right: auto;
+}
+
+/* ---------- Breadcrumbs ---------- */
+.ms-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.ms-breadcrumbs a {
+  padding: 4px 10px;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  font-weight: var(--font-weight-medium);
+  transition: background var(--transition-slow), border var(--transition-slow);
+}
+
+.ms-breadcrumbs a:hover { background: var(--color-surface-hover); }
+
+.ms-breadcrumbs__sep {
+  display: inline-flex;
+  color: var(--color-text-muted) !important;
+}
+
+.ms-breadcrumbs__sep svg { width: 14px; height: 14px; }
+
+.ms-breadcrumbs__current {
+  padding: 4px 10px;
+  color: var(--color-text-muted) !important;
+}
+
+/* Variante em pill de vidro (mesma linguagem da navbar) */
+.ms-breadcrumbs--glass {
+  display: inline-flex;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--color-border-surface);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+}
+
+/* ---------- Paginação ---------- */
+.ms-pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ms-pagination__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ms-pagination__arrow,
+.ms-pagination__page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 var(--space-2);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font-family: var(--font-family);
+  font-size: var(--text-sm);
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.ms-pagination__arrow svg { width: 16px; height: 16px; }
+
+.ms-pagination__arrow:hover:not(:disabled),
+.ms-pagination__page:hover:not(.ms-pagination__page--active) { background: var(--color-surface-hover); }
+
+.ms-pagination__arrow:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+
+/* Mesmo par cor sólida + var(--color-on-accent) do Button variant="solid". */
+.ms-pagination__page--active {
+  background: var(--fill-solid), var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.ms-pagination__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Dados: tooltip ---------- */
+.ms-tooltip {
+  position: fixed;
+  z-index: 700;
+  pointer-events: none;
+  max-width: 260px;
+  padding: 6px 10px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  font-size: var(--text-xs);
+  white-space: pre-line;
+  opacity: 0;
+  transition: opacity var(--motion-recolher-duration) var(--motion-recolher-ease);
+}
+
+.ms-tooltip--show {
+  opacity: 1;
+  transition: opacity var(--motion-assentar-duration) var(--motion-assentar-ease);
+}
+
+/* Wrapper do <Tooltip>: sem caixa própria, o gatilho fica no lugar. */
+.ms-tooltip-trigger { display: contents; }
+
+/* ---------- Dados: estrutura de gráfico ---------- */
+.ms-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ms-chart svg { display: block; width: 100%; height: auto; }
+
+.ms-chart svg text {
+  fill: var(--color-text-muted);
+  font-family: var(--font-family);
+  font-size: 11px;
+}
+
+.ms-chart [data-tip] { cursor: pointer; }
+
+/* Marcas SVG não aceitam ::after com máscara, então o destaque no hover
+   é feito com escala + halo (drop-shadow na própria cor) — o mesmo
+   vocabulário de "cresce e ganha sombra" do contorno reativo. */
+.ms-chart__dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--motion-recolher-duration) var(--motion-recolher-ease), filter var(--transition-slow);
+}
+
+/* pointer-events: all — um fill transparente não conta como "pintado",
+   então sem isso o alvo invisível não capturaria o ponteiro */
+.ms-chart__dot-hit {
+  cursor: pointer;
+  pointer-events: all;
+}
+
+/* o alvo transparente maior é quem captura o ponteiro; o grupo inteiro
+   responde ao hover */
+.ms-chart__dot:hover {
+  transform: scale(2.1);
+  filter: drop-shadow(0 0 4px currentColor);
+  transition: transform var(--motion-assentar-duration) var(--motion-assentar-ease), filter var(--transition-slow);
+}
+
+/* Fatias da pizza crescem a partir do centro do gráfico (destaque
+   radial) e ganham halo na própria cor. */
+.ms-pie__slice {
+  transform-box: view-box;
+  transform-origin: var(--ms-pie-origin, 50% 50%);
+  transition: transform var(--motion-recolher-duration) var(--motion-recolher-ease), filter var(--transition-slow);
+}
+
+.ms-pie__slice:hover {
+  transform: scale(1.06);
+  filter: var(--shadow-drop);
+  transition: transform var(--motion-assentar-duration) var(--motion-assentar-ease), filter var(--transition-slow);
+}
+
+/* ---------- Dados: legenda ---------- */
+.ms-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted) !important;
+}
+
+.ms-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-muted) !important;
+}
+
+.ms-legend__swatch {
+  width: var(--indicator-size);
+  height: var(--indicator-size);
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* ---------- Dados: grafo 3D (mothership-ds/3d) ----------
+   A cena desenha no <canvas>; tudo que é texto é HTML por cima,
+   para herdar fonte e tema. O tamanho vem de quem usa o componente. */
+.ms-grafo3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.ms-grafo3d__cena {
+  position: absolute;
+  inset: 0;
+}
+
+.ms-grafo3d__cena canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.ms-grafo3d__cena canvas:active { cursor: grabbing; }
+
+.ms-grafo3d__rotulos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ms-grafo3d__rotulo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: 220px;
+  padding: 2px var(--space-2);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-pill);
+  transition: opacity var(--transition-spatial) var(--ease-spatial);
+  will-change: transform;
+}
+
+.ms-grafo3d__rotulo[data-forte="1"] {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+}
+
+.ms-grafo3d__legenda {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  max-width: calc(100% - 2 * var(--space-4));
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+}
+
+/* Cada cor é um botão de filtro. Com algum filtro ligado, as desligadas recuam. */
+.ms-grafo3d__legenda-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px var(--space-2);
+  margin: -2px calc(-1 * var(--space-2));
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: color var(--transition-spatial) var(--ease-spatial),
+    border-color var(--transition-spatial) var(--ease-spatial),
+    opacity var(--transition-spatial) var(--ease-spatial);
+}
+
+.ms-grafo3d__legenda-item:hover { color: var(--color-text); }
+
+.ms-grafo3d__legenda--filtrando .ms-grafo3d__legenda-item { opacity: var(--opacity-dimmed); }
+
+.ms-grafo3d__legenda--filtrando .ms-grafo3d__legenda-item[aria-pressed="true"] {
+  opacity: 1;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.ms-grafo3d__legenda-cor {
+  width: var(--indicator-size);
+  height: var(--indicator-size);
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.ms-grafo3d__aviso {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Lista e anúncio existem só para teclado e leitor de tela. A lista
+   aparece quando recebe foco, para quem navega por Tab ver onde está. */
+.ms-grafo3d__lista,
+.ms-grafo3d__anuncio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ms-grafo3d__lista:focus-within {
+  top: var(--space-4);
+  left: var(--space-4);
+  width: auto;
+  height: auto;
+  max-height: calc(100% - 2 * var(--space-4));
+  margin: 0;
+  padding: var(--space-2);
+  overflow-y: auto;
+  clip-path: none;
+  list-style: none;
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+}
+
+.ms-grafo3d__lista button {
+  display: block;
+  width: 100%;
+  padding: 2px var(--space-2);
+  text-align: left;
+  font: inherit;
+  font-size: var(--text-xs);
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.ms-grafo3d__lista button[aria-pressed="true"] { color: var(--color-accent-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-grafo3d__rotulo,
+  .ms-grafo3d__legenda-item { transition: none; }
+}
+
+/* ---------- Dados: barras horizontais / progresso ---------- */
+.ms-meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.ms-meter__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.ms-meter__value { font-weight: var(--font-weight-medium); }
+
+.ms-meter__track {
+  height: 12px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  overflow: hidden;
+  /* o contorno reativo usa o raio da própria pill */
+  --ms-edge-radius: var(--radius-pill);
+  --ms-edge-lift: -2px;
+  --ms-edge-scale: 1.02;
+}
+
+/* Preenchimento em degradê: da cor da série para uma versão mais clara
+   e quase luminosa na ponta. No hover, o brilho aumenta. */
+.ms-meter__fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--ms-fill, var(--chart-1)),
+    color-mix(in srgb, var(--ms-fill, var(--chart-1)) 45%, white)
+  );
+  transition: width 0.6s var(--ease-bounce), filter var(--transition-slow),
+              box-shadow var(--transition-slow);
+}
+
+.ms-meter__track:hover .ms-meter__fill {
+  filter: brightness(1.15) saturate(1.1);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--ms-fill, var(--chart-1)) 55%, transparent);
+}
+:is([data-ms-theme="paperpen"], [data-ms-theme="flat"]) .ms-meter__track:hover .ms-meter__fill { box-shadow: none; }
+
+/* ---------- Dados: anel de progresso ---------- */
+.ms-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* o contorno reativo (e a sombra) acompanham o formato circular */
+  border-radius: var(--radius-full);
+  --ms-edge-radius: var(--radius-full);
+  --ms-edge-lift: -3px;
+  --ms-edge-scale: 1.04;
+}
+
+/* overflow visible: sem isso o drop-shadow do hover é cortado no
+   limite do viewport do SVG */
+.ms-ring svg { display: block; transform: rotate(-90deg); overflow: visible; }
+
+/* Camadas de material opcionais: só o Aerobubble as mostra. */
+.ms-ring__glass-rim, .ms-ring__glass-gloss { display: none; }
+
+.ms-ring__track {
+  fill: none;
+  stroke: var(--chart-grid);
+}
+
+/* O traço usa um degradê (cor da série → versão clara e luminosa)
+   definido no próprio SVG; no hover o brilho sobe. */
+.ms-ring__value {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s var(--ease-bounce), filter var(--transition-slow);
+}
+
+.ms-ring:hover .ms-ring__value {
+  filter: brightness(1.15) drop-shadow(0 0 8px currentColor);
+}
+
+.ms-ring__label {
+  position: absolute;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.ms-ring__number {
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-medium);
+  display: block;
+}
+
+.ms-ring__caption {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted) !important;
+}
+
+/* ---------- Dados: widgets de dashboard (stat tiles) ---------- */
+.ms-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-4);
+}
+
+.ms-stat {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border-surface);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+}
+
+.ms-stat__label {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted) !important;
+}
+
+/* Na coluna mínima do StatGrid (180px), "R$ 12.480" a 48px estoura o
+   tile; o número encolhe com a largura do próprio tile até --text-2xl.
+   Peso e tamanho máximo vêm do par de exibição, junto de .ms-display. */
+.ms-stat__value { font-size: clamp(var(--text-2xl), 30cqi, var(--text-display)); }
+/* A cursiva é larga: no tamanho de display o número não cabe no tile. */
+[data-ms-theme="paperpen"] .ms-stat__value { font-size: var(--text-2xl); }
+
+.ms-stat__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.ms-stat__delta svg { width: 12px; height: 12px; }
+
+.ms-stat__delta--up,
+.ms-stat__delta--up * { color: var(--color-success) !important; }
+
+.ms-stat__delta--down,
+.ms-stat__delta--down * { color: var(--color-danger) !important; }
+
+.ms-stat__delta--flat,
+.ms-stat__delta--flat * { color: var(--color-text-muted) !important; }
+
+.ms-stat__spark { margin-top: auto; }
+.ms-stat__spark svg { display: block; width: 100%; height: 28px; }
+
+/* ---------- Skeleton (placeholder de carregamento) ----------
+   O pulso anima entre os dois tokens de superfície já existentes
+   (nunca uma cor nova) — funciona nos dois temas de graça. */
+.ms-skeleton {
+  display: block;
+  width: 100%;
+  height: 1em;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  animation: ms-skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+.ms-skeleton--text { height: 0.9em; border-radius: var(--radius-pill); }
+
+.ms-skeleton--circle {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+}
+
+@keyframes ms-skeleton-pulse {
+  0%, 100% { background-color: var(--color-surface); }
+  50%      { background-color: var(--color-surface-hover); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-skeleton { animation: none; background: var(--color-surface-hover); }
+}
+
+/* ---------- Tabela (esquema CRUD) ----------
+   Primeira coluna sempre a badge de status, última sempre as ações
+   (editar/excluir) — estrutural, não configurável, pra toda tabela
+   do sistema nascer consistente. `overflow-x: auto` no wrapper cobre
+   telas estreitas sem quebrar o layout. */
+.ms-table-wrap {
+  overflow-x: auto;
+  border: var(--border-width) solid var(--color-border-surface);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+}
+
+.ms-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.ms-table th {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ms-table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+  vertical-align: middle;
+}
+
+.ms-table tbody tr:last-child td { border-bottom: none; }
+.ms-table tbody tr:hover { background: var(--color-surface-hover); }
+
+.ms-table__th--end, .ms-table td.ms-table__td--end { text-align: right; }
+.ms-table__th--center, .ms-table td.ms-table__td--center { text-align: center; }
+
+.ms-table__status-head, .ms-table td.ms-table__status,
+.ms-table__actions-head, .ms-table td.ms-table__actions {
+  width: 1%;
+}
+
+/* Cabeçalho ordenável: parece texto até o hover, pra não anunciar
+   "botão" visualmente onde a coluna nem é clicável. */
+.ms-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.ms-table__sort:hover { color: var(--color-text); }
+.ms-table__sort svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+.ms-table__actions-row {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+
+.ms-table__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background var(--transition-slow), color var(--transition-slow), border-color var(--transition-slow);
+}
+
+.ms-table__action:hover { background: var(--color-surface-hover); color: var(--color-text); }
+.ms-table__action--danger:hover { color: var(--color-danger); border-color: var(--color-danger); }
+.ms-table__action svg { width: 16px; height: 16px; }
+
+.ms-table__empty {
+  padding: var(--space-6);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ---------- Marquee (scroll horizontal infinito) ----------
+   Duas cópias idênticas do conteúdo lado a lado (track) — a
+   animação desliza exatamente metade da largura da track, então a
+   segunda cópia encaixa sem costura onde a primeira começou. Só CSS:
+   nada de requestAnimationFrame, nada de timer, nada de JS medindo
+   largura. */
+.ms-marquee {
+  overflow: hidden;
+  width: 100%;
+}
+
+.ms-marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: ms-marquee-scroll var(--ms-marquee-duration, 40s) var(--motion-deriva-ease) infinite;
+}
+
+.ms-marquee__track--reverse { animation-direction: reverse; }
+
+@keyframes ms-marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Cada grupo carrega, além do gap entre os itens, um respiro à
+   direita do mesmo tamanho — assim as duas cópias (grupo real +
+   grupo aria-hidden) têm exatamente a mesma largura, e -50% da track
+   sempre cai no início da segunda cópia. */
+.ms-marquee__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--ms-marquee-gap, var(--space-5));
+  padding-right: var(--ms-marquee-gap, var(--space-5));
+}
+
+.ms-marquee--gap-sm { --ms-marquee-gap: var(--space-4); }
+.ms-marquee--gap-md { --ms-marquee-gap: var(--space-5); }
+.ms-marquee--gap-lg { --ms-marquee-gap: var(--space-6); }
+
+.ms-marquee--slow   { --ms-marquee-duration: 60s; }
+.ms-marquee--normal { --ms-marquee-duration: 40s; }
+.ms-marquee--fast   { --ms-marquee-duration: 20s; }
+
+.ms-marquee--pause-on-hover:hover .ms-marquee__track {
+  animation-play-state: paused;
+}
+
+/* Máscara nas laterais — tokens de espaçamento, não um valor solto. */
+.ms-marquee--fade {
+  -webkit-mask-image: linear-gradient(
+    to right, transparent, black var(--space-7), black calc(100% - var(--space-7)), transparent
+  );
+  mask-image: linear-gradient(
+    to right, transparent, black var(--space-7), black calc(100% - var(--space-7)), transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-marquee__track { animation: none; }
+  /* Sem animação, mostrar as duas cópias lado a lado ficaria
+     redundante (mesmo conteúdo, duas vezes, parado) — some a cópia
+     decorativa e sobra uma linha estática normal. */
+  .ms-marquee__group[aria-hidden] { display: none; }
+}
+
+/* ---------- Rodapé ---------- */
+.ms-footer {
+  padding: var(--space-4);
+  text-align: center;
+  font-size: var(--text-sm);
+}
+
+.ms-footer a {
+  text-decoration: none;
+  font-weight: var(--font-weight-medium);
+  transition: color var(--transition-slow);
+}
+
+.ms-footer a:hover { color: var(--color-accent-text) !important; }
+
+.ms-footer .ms-flash { color: var(--color-highlight) !important; }

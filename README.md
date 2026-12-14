@@ -6,6 +6,8 @@ Aplicação web para criar telas, consultar o tutorial e configurar a integraç�
 
 ## Uso
 
+- **Soundworks:** crie e ouça motores no navegador. Para gerar bancos, prepare AC Audio SDK 1.9 na pasta do jogo e FMOD Studio 1.08.12 (download oficial com login); no Linux, use Wine e o prefixo descrito no guia. Links de preparação ficam em Instalação e atualizações e em Aplicar som. FMOD/SDK não são incluídos no instalador.
+
 - **Criar telas e consultar o tutorial:** abra o site. Não precisa do conector. Exportar uma tela sem conexão baixa o ZIP no navegador.
 - **Instalar no Assetto Corsa:** baixe o pacote do seu sistema no site, extraia o ZIP completo e execute Instalar Caetech.cmd (Windows) ou `sh instalar-caetech.sh` em um terminal (Linux). O instalador inclui Runtime, conector e Node portátil, pede a pasta do jogo, registra a conexão e abre o site no navegador padrão. CSP 0.2.8+ já instalado é pré-requisito.
 - **Nas próximas visitas:** use Conectar ao Assetto no site e confirme a abertura do aplicativo. Não precisa executar um ativador separado.
