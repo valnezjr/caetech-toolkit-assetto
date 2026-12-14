@@ -2,6 +2,7 @@
 
 ## 14/12/2026 — Publicação de telas, ajustes e telemetria
 
+- Commit da distribuição: 548bb08; publicação de 14/12/2026.
 - Base publicada: d5807dd, de 13/12/2026. Reúne as três atualizações abaixo.
 - Site, conector de protocolo 4 e instaladores Windows/Linux recompilados; Runtime atualizado no canal separado e nos instaladores.
 - Validação: 69 testes aprovados, SHA-256 dos pacotes, catálogo vazio e referências do site conferidos. Validações anteriores de navegador descritas abaixo; sem novo teste em pista ou instalação nativa Windows.
