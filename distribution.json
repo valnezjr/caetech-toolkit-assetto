@@ -1,28 +1,29 @@
 {
-  "builtAt": "2026-12-13T22:10:27.740Z",
-  "connector": "downloads/caetech-conector-996b9c8982d2.zip",
-  "connectorDownload": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-conector-996b9c8982d2.zip",
-  "connectorSha256": "996b9c8982d27daee0633d0e78b7e71c06f6f36bc5c25ce961f73b2287a879b8",
+  "builtAt": "2026-12-14T06:26:20.169Z",
+  "connector": "downloads/caetech-conector-358930d2d343.zip",
+  "connectorDownload": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-conector-358930d2d343.zip",
+  "connectorSha256": "358930d2d343eee43baa0fd995af1fb5a58822ffefbbf5364322859732f99469",
   "connectorPackage": {
-    "url": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-conector-996b9c8982d2.zip",
-    "size": 6296159,
-    "sha256": "996b9c8982d27daee0633d0e78b7e71c06f6f36bc5c25ce961f73b2287a879b8",
+    "url": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-conector-358930d2d343.zip",
+    "size": 6328161,
+    "sha256": "358930d2d343eee43baa0fd995af1fb5a58822ffefbbf5364322859732f99469",
     "files": {
-      "src/app.cjs": "9ba6a831c642918313f14f7af93d6a2261c0a9e54d8e85da4b1785f336015562",
-      "src/launch.cjs": "1d60260b6af1401bd1afd1869b9fb6d815bb61e308e044f6527d5afb50d5f930",
+      "src/app.cjs": "ba6e60e3365ead0492fe91feb5e176a7ea870aefa547f75110eb3a1bc85d2923",
+      "src/launch.cjs": "10e0e9229a532dea61ccd568d032f8ba232b907d2a36a8ac6b464baa4f35b9f4",
       "ui/MOTHERSHIP-LICENSE": "23134c3c2cd72d7a6133a687cfa7d59677305973d8067baaca3cf03b40573415",
       "ui/browser-installer.js": "17d330c3ef5b5130eae2ceab3b7c4388689d6dd1921f1aceb412de454af810b2",
       "ui/browser-preparation.js": "dbd2a14cea66c485d4faa3327b6039f62a40705ebe891440ee7e27107a9ccc30",
+      "ui/car-fixes.js": "8105c5165329088b3dfcbc1f3dc27e232045b50cf1e3fd7814a0ff79f88e7faa",
       "ui/connection.js": "938511567964405239fa98d0575e60fe3cd77b9de3fce80fc7ed805804700d51",
       "ui/ds-tokens.css": "dce6e201b44ba64e3789da99cf3b5dbfecd869b42fa3bb07ba57bd97303b633a",
-      "ui/editor-integration.js": "29d53f488a5e92cc58a9ad97755481acb6c1d8223bbef5219c09bfd0e9be4ef9",
+      "ui/editor-integration.js": "d82d4356876cfd0a9491f5de60dfc4534f0e7dd2914e9b2917b5638e336da94a",
       "ui/feedback.js": "4c8d59803b1bc0c5e2132f08c08f281604bbb60ab4659e68d59b7c662f51f195",
-      "ui/index.html": "947ca41d7849f2819d7775c8aa6469e01ca4293cf1066f97ad73157760ad1c4d",
+      "ui/index.html": "b63702098cc97f1e1705069fb1dbef53313c94011e21a044ba0610d9ff5163f6",
       "ui/setup.js": "57e09f2ee7ab22afb046fd696fccf307d6ef20531691e53faaa00bf302989063",
-      "ui/toolkit.css": "25513ad5307704fa041c16ca76330f74f33cb09d1308185d3d4ef00efabfa5ca",
+      "ui/toolkit.css": "c7f30411ead1d196b141c13e0d2c5ddce18dfc7ee5b7184d6d7c141c5c488928",
       "ui/tutorial.js": "30ff26bcb850159b0393fc76d7a1b38fde78ac028fd7e2faa49671119bb73bd3",
       "runtime/bridge.js": "ac823aeff81f00da37c7cfa3e5e014238ed5b4e10e6fb49c45a4f3ef1785751e",
-      "runtime/display.lua": "ed66c66f8c8565e2439f9cd5cb0984fb37d4b179e8bfc1d7fea43a47352bd4ff",
+      "runtime/display.lua": "f88109d197727fa6c78230f36c196b129e2368d97396fe8d5d9377608dc75305",
       "runtime/display.lua.before-message-channel": "b3cfeeecfb537c44c1cef67b10363fe9077ad9f6d8181b433e91ba71256c5898",
       "runtime/fan.js": "3662ef2ec699edc6dd9921511006e91ecc0f5fed4decf8852176de02dbcac070",
       "runtime/input-bridge/CaetechControls.lua": "f8e6eb8ede6b9da9a5a3dd83de4f25f8894f92e9aea5662199210dd2409172f7",
@@ -259,5 +260,5 @@
       "LEIA-ME.txt": "47a42508b0ed2902871f1b00a84c8cbae5c602f3a0e98e0b8b7698a7c17e62d4"
     }
   },
-  "files": 200
+  "files": 201
 }
