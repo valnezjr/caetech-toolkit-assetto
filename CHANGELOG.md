@@ -1,5 +1,15 @@
 # Histórico
 
+## 15/12/2026 — Sincronização do Studio e conector
+
+- Base anterior publicada: 2e0f76e; registro 1440c67. Commit desta atualização: a6385ab; publicação em 15/12/2026.
+- **Inicialização:** conector aberto só é reutilizado se protocolo e versão do núcleo de áudio coincidirem com os instalados; processo antigo é encerrado pela rota autenticada antes de iniciar o novo. A versão anunciada é capturada ao iniciar o processo.
+- **Geração:** site consulta a versão do renderizador antes de iniciar; diferenças mostram as versões do Studio e conector, com orientação de atualização/reinício. Conector também recusa incompatibilidade antes de criar worker/arquivos. Removida a orientação genérica de apenas salvar o projeto quando o problema é entre componentes.
+- **Cache:** módulos, workers e worklet web usam a mesma revisão nos URLs, calculada a partir da distribuição Soundworks, evitando mistura entre módulos antigos e novos.
+- **Distribuição:** site, conector e instaladores completos Windows/Linux recompilados. Núcleo mantém studio-research-11; nenhuma migração destrutiva de projetos.
+- **Validação:** 152 testes aprovados; regressões de versões iguais/diferentes, conector antigo e recusa antes do worker. Chromium confirmou uma revisão única para módulos/worklet, persistência e áudio iniciado sem erro. SHA-256 e conector interno dos dois instaladores conferidos. Sem compilação FMOD nativa Windows ou teste no Assetto.
+- **Atualização:** fechar o conector antigo, executar o novo instalador e recarregar o site. Salvar projeto não substitui a atualização do conector. Permissões EPERM do Windows permanecem uma questão local.
+
 ## 15/12/2026 — Efeitos do Soundworks e preparação do ID
 
 - Base anterior publicada: 96cbae1; registro c051b67. Commit desta atualização: 2e0f76e; publicação em 15/12/2026.
