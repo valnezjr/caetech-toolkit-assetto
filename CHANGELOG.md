@@ -1,5 +1,15 @@
 # Histórico
 
+## 15/12/2026 — Efeitos do Soundworks e preparação do ID
+
+- Base anterior publicada: 96cbae1; registro c051b67. Commit desta atualização: 2e0f76e; publicação em 15/12/2026.
+- **Efeitos:** ajustes simples de tom/sopro do compressor, intensidade do assobio mecânico do supercharger, tom/duração da blowoff, tom/cauda/frequência dos estalos e tom da wastegate. Persistem em projetos, JSON, undo/A-B e renderização pelo núcleo compartilhado.
+- **Supercharger:** ordens tonais ligadas ao eixo e à polia, harmônicos com redução antes de Nyquist e perfis distintos de Roots, parafuso e centrífugo. Sem alegação de equivalência a gravações reais; avaliação auditiva pendente. Núcleo studio-research-11; reabrir e salvar projetos antigos antes de exportar.
+- **Preparação do carro:** ID incompatível é mostrado antes de gerar, com atalho para Ajustes do carro. Mesmo com conector anterior, a interface impede a tentativa incompatível.
+- **Instalação/restauração:** Soundworks pode ser instalado após reparo/normalização de áudio, preservando backups separados e conferindo arquivos do reparo. Restaurar primeiro Soundworks e depois o reparo; alterações externas continuam protegidas. A normalização permanece uma ação explícita e renomeia a pasta do carro.
+- **Distribuição:** site, conector e instaladores Windows/Linux recompilados; instalar conector atualizado para a correção dos backups. FMOD/SDK e CSP seguem os requisitos existentes.
+- **Validação:** 150 testes aprovados. Testes novos verificam efeito dos controles sem mudar pressão, duração/frequência, ordens ligadas à polia, estabilidade em 48/96/192 kHz, persistência/importação antiga e ciclo normalizar → instalar → restaurar. Chromium: nove controles, persistência/reabertura, supercharger, reprodução iniciada sem erro e 390 px sem overflow. SHA-256 e pareamento dos dois instaladores conferidos. Sem audição pelo agente, compilação FMOD nativa Windows ou teste no Assetto. Bloqueios do Windows (EPERM) ao renomear pastas ainda exigem liberar o acesso local; esta atualização não elimina esse impedimento.
+
 ## 15/12/2026 — Mais espaço para o Soundworks
 
 - Base anterior publicada: 0cd5fd5; registro b9be7b7. Commit desta atualização: 96cbae1; publicação em 15/12/2026.
