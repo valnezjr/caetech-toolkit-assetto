@@ -2,7 +2,7 @@
 
 ## 14/12/2026 — Correção do instalador com Soundworks
 
-- Base publicada: 5165c2d (distribuição 5c5b846). Commit desta correção: identificado no histórico Git desta entrada.
+- Base publicada: 5165c2d (distribuição 5c5b846). Commit da correção: 4fa87f2; publicação de 14/12/2026.
 - **Instalação:** pasta soundworks/ aceita na validação do pacote; resolve “Arquivo não permitido: soundworks/index.html”. Instaladores completos Windows/Linux, conector e preparação pelo navegador recompilados.
 - **Compatibilidade:** preservadas verificações de caminhos, SHA-256, limites, backup e restauração. Runtime permanece no canal existente.
 - **Validação:** 144 testes aprovados; checksums e manifestos dos dois instaladores conferidos. Instalador Linux compilado concluiu instalação em pasta temporária com CSP simulado. Sem execução nativa no Windows ou no Assetto.
