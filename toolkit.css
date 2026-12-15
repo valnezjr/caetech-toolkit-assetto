@@ -409,3 +409,13 @@ body.sidebar-collapsed>.app-nav svg{flex-shrink:0;margin:0}
 }
 @media(prefers-reduced-motion:reduce){body,body:is([data-panel=criador],[data-panel=soundworks]),body>.app-nav,body>.app-nav button.ms-button,body>.app-nav .sidebar-item-label,body>.app-nav .sidebar-toggle-label,body>.app-nav .workflow-group-label{transition:none!important}}
 @media(max-width:900px){.sidebar-toggle{display:none!important}}
+
+/* Keep connection controls on one compact row while working in the Studio. */
+body[data-panel=soundworks]>#connection-bar:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:5px 12px;min-height:40px;overflow:auto}
+body[data-panel=soundworks] #connection-bar>.ms-badge{flex:none}
+body[data-panel=soundworks] #connection-bar>button.ms-button{margin:0;padding:5px 9px;font-size:11px;min-height:28px}
+body[data-panel=soundworks] #connection-status{margin:0;font-size:11px;flex:1 1 240px}
+body[data-panel=soundworks]:is([data-connection-state=disconnected],[data-connection-state=connected]) #connection-status{display:none}
+body[data-panel=soundworks] #connection-bar>details{margin:0;font-size:11px}
+body[data-panel=soundworks] #connection-bar>details[open]{flex-basis:100%}
+body[data-panel=soundworks] #connection-recovery{flex-basis:100%;margin-top:0;padding-top:6px}
