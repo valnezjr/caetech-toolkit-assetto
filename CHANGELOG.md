@@ -1,5 +1,14 @@
 # Histórico
 
+## 15/12/2026 — Reinstalação após atualização automática do Runtime
+
+- Base anterior publicada: a6385ab; registro b9c358c. Commit desta atualização: 7ef3af5; publicação em 15/12/2026.
+- **Correção:** para arquivos do Runtime, preparação usa o recibo atual de installation.json antes do registro histórico de preparação. Atualização legítima pelo conector, inclusive mudança do token local, não é mais confundida com edição externa ao reinstalar.
+- **Proteção:** conteúdo que difere do recibo vigente e do pacote de destino continua bloqueado. Backups preservam os bytes anteriores; recibo de Runtime não autoriza mudanças no conector.
+- **Distribuição:** preparação web, conector e instaladores completos Windows/Linux recompilados; Runtime mantém seu canal e pacote existentes.
+- **Validação:** 153 testes aprovados. Regressão reproduzida com a regra antiga e aprovada com a nova; testadas mudança de token entre instalação, atualização e reinstalação, backup e recusa de alteração externa. SHA-256 e conector interno dos dois instaladores conferidos. Sem acesso ao PC do Manarim, execução nativa Windows ou teste no Assetto.
+- **Atualização:** baixar o novo instalador; não apagar o Lua nem os registros de instalação para contornar o bloqueio. Alterações realmente externas continuam exigindo investigação e preservação.
+
 ## 15/12/2026 — Sincronização do Studio e conector
 
 - Base anterior publicada: 2e0f76e; registro 1440c67. Commit desta atualização: a6385ab; publicação em 15/12/2026.

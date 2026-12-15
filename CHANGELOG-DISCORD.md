@@ -1,11 +1,10 @@
-# Caetech Toolkit — Correção de versões — 15/12/2026
+# Caetech Toolkit — Reinstalação — 15/12/2026
 
-- Corrigida a reutilização de conector antigo após instalar uma atualização do Soundworks.
-- Studio, módulos e worklet carregam a mesma revisão para evitar mistura de cache.
-- A geração identifica versões diferentes antes de começar e informa qual conector está respondendo.
-- A mensagem deixou de mandar apenas salvar o projeto quando é necessário atualizar/reiniciar o conector.
+- Corrigido o bloqueio “Arquivo alterado fora do Toolkit” após uma atualização legítima do Runtime pelo conector.
+- O instalador passa a conferir o registro mais recente do Runtime.
+- Edições externas continuam protegidas e os backups são preservados.
 
-**Como atualizar:** encerre o conector antigo, baixe o novo instalador e execute com Assetto e Content Manager fechados. Depois recarregue o site com Ctrl+F5 e conecte novamente.
+**Como atualizar:** baixe o novo instalador, extraia todo o ZIP e execute `Instalar Caetech.cmd` com o jogo fechado. Não apague `CaetechControls.lua` nem os registros para contornar o erro.
 
-152 testes aprovados e reprodução no Chromium conferida. Sem novo teste no Assetto ou compilação nativa Windows. Bloqueios EPERM do Windows ainda precisam ser resolvidos localmente.
+153 testes aprovados, incluindo reprodução do bloqueio e reinstalação com token atualizado. Sem execução nativa Windows ou teste no PC do Manarim.
 https://valnezjr.github.io/caetech-toolkit-assetto/
