@@ -1,12 +1,12 @@
 {
-  "builtAt": "2026-12-14T23:00:25.828Z",
-  "connector": "downloads/caetech-conector-f03879b25248.zip",
-  "connectorDownload": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-conector-f03879b25248.zip",
-  "connectorSha256": "f03879b25248abb06d08b436694852fc32d782fcd8231c50aeefb86b6212e48e",
+  "builtAt": "2026-12-15T02:42:05.862Z",
+  "connector": "downloads/caetech-conector-b7e7c8ad86e3.zip",
+  "connectorDownload": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-conector-b7e7c8ad86e3.zip",
+  "connectorSha256": "b7e7c8ad86e37a4b4897df64839a1beae5f48e108e661c705b8e0ceca19861c2",
   "connectorPackage": {
-    "url": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-conector-f03879b25248.zip",
-    "size": 6863589,
-    "sha256": "f03879b25248abb06d08b436694852fc32d782fcd8231c50aeefb86b6212e48e",
+    "url": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-conector-b7e7c8ad86e3.zip",
+    "size": 6863600,
+    "sha256": "b7e7c8ad86e37a4b4897df64839a1beae5f48e108e661c705b8e0ceca19861c2",
     "files": {
       "src/app.cjs": "b58180b6d81982030c9141c1482388bdc737cebe92f9c7aed268480490e44e94",
       "soundworks/index.html": "bb486e707aba49d7b155da1136285fd6c721f450e6efc735d8de5e956721e07a",
@@ -49,7 +49,7 @@
       "src/launch.cjs": "10e0e9229a532dea61ccd568d032f8ba232b907d2a36a8ac6b464baa4f35b9f4",
       "ui/MOTHERSHIP-LICENSE": "23134c3c2cd72d7a6133a687cfa7d59677305973d8067baaca3cf03b40573415",
       "ui/browser-installer.js": "17d330c3ef5b5130eae2ceab3b7c4388689d6dd1921f1aceb412de454af810b2",
-      "ui/browser-preparation.js": "dbd2a14cea66c485d4faa3327b6039f62a40705ebe891440ee7e27107a9ccc30",
+      "ui/browser-preparation.js": "25a0c4bef602d2361f301735951fbc6bae50f8965c030d7e766dc336cadbc833",
       "ui/car-fixes.js": "8105c5165329088b3dfcbc1f3dc27e232045b50cf1e3fd7814a0ff79f88e7faa",
       "ui/connection.js": "938511567964405239fa98d0575e60fe3cd77b9de3fce80fc7ed805804700d51",
       "ui/ds-tokens.css": "dce6e201b44ba64e3789da99cf3b5dbfecd869b42fa3bb07ba57bd97303b633a",
