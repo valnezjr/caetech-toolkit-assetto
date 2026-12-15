@@ -1,12 +1,12 @@
 {
-  "builtAt": "2026-12-15T02:42:05.862Z",
-  "connector": "downloads/caetech-conector-b7e7c8ad86e3.zip",
-  "connectorDownload": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-conector-b7e7c8ad86e3.zip",
-  "connectorSha256": "b7e7c8ad86e37a4b4897df64839a1beae5f48e108e661c705b8e0ceca19861c2",
+  "builtAt": "2026-12-15T03:30:20.041Z",
+  "connector": "downloads/caetech-conector-242e3f33b75c.zip",
+  "connectorDownload": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-conector-242e3f33b75c.zip",
+  "connectorSha256": "242e3f33b75c136192f38ab33ef450d95579031d1e510ed6824e7398b3f0e241",
   "connectorPackage": {
-    "url": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-conector-b7e7c8ad86e3.zip",
-    "size": 6863600,
-    "sha256": "b7e7c8ad86e37a4b4897df64839a1beae5f48e108e661c705b8e0ceca19861c2",
+    "url": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-conector-242e3f33b75c.zip",
+    "size": 6864063,
+    "sha256": "242e3f33b75c136192f38ab33ef450d95579031d1e510ed6824e7398b3f0e241",
     "files": {
       "src/app.cjs": "b58180b6d81982030c9141c1482388bdc737cebe92f9c7aed268480490e44e94",
       "soundworks/index.html": "bb486e707aba49d7b155da1136285fd6c721f450e6efc735d8de5e956721e07a",
@@ -293,7 +293,7 @@
       "catalog/vehicles/common/ps_screens/sounds/ps_park_rear.wav": "019593c377ec4f6ea0de6619154ced7e27304d5d131cfc6fb46de3335fd88e10",
       "catalog/vehicles/common/ps_screens/sounds/ps_park_rear_loop.wav": "72f134e55276be8d5579eafaf3a02f707c693cc7f48f8b395b8761902fa73d07",
       "catalog/vehicles/common/ps_screens/screens.json": "389b767e18f14d764218d466004e702b6f6cb14e31d150dc711854224893138c",
-      "iniciar-conector.cmd": "8509faa1f0925bc77f11b9c68f1ffdb47d1b05ade08e69df145142e8306aec56",
+      "iniciar-conector.cmd": "3113732ed6cf2e6e35033cde2ef5c62db4467923646ec9f354b835e761e5bccf",
       "iniciar-conector.sh": "a6cf9eb45fab8617583ef4ae5bd362182847f1238300da870df4b4cf4d20c1f8",
       "LEIA-ME.txt": "47a42508b0ed2902871f1b00a84c8cbae5c602f3a0e98e0b8b7698a7c17e62d4"
     }
