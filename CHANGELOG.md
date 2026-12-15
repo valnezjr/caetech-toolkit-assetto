@@ -1,5 +1,13 @@
 # Histórico
 
+## 15/12/2026 — Orientação ao abrir o conector sem Node
+
+- Base anterior publicada: 4fa87f2; registro posterior 743d7e1. Commit desta atualização: 0cd5fd5; publicação em 15/12/2026.
+- **Correção:** inicializador Windows procura primeiro o Node portátil; se não houver Node disponível, explica como obter e executar o instalador completo em vez do erro genérico de comando não reconhecido.
+- **Instalação:** LEIA-ME orienta a não extrair os ZIPs internos de payload. Instaladores completos já incluíam Node; conteúdo do print corresponde ao conector separado.
+- **Compatibilidade:** preservado uso do Node do sistema no conector manual; Windows/Linux x64, backup e restauração mantidos.
+- **Validação:** nove testes de instalação, inicialização e conexão aprovados; pacotes recompilados, SHA-256, presença do executável portátil e inicializador interno conferidos. Sem execução nativa no Windows ou teste no Assetto.
+
 ## 14/12/2026 — Correção do instalador com Soundworks
 
 - Base publicada: 5165c2d (distribuição 5c5b846). Commit da correção: 4fa87f2; publicação de 14/12/2026.
