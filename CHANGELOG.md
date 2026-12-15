@@ -1,5 +1,13 @@
 # Histórico
 
+## 15/12/2026 — Mais espaço para o Soundworks
+
+- Base anterior publicada: 0cd5fd5; registro b9be7b7. Commit desta atualização: 96cbae1; publicação em 15/12/2026.
+- **Interface:** conexão compactada em uma faixa de 40 px no desktop, com ajuda e recuperação acessíveis; mensagens de andamento e erro continuam visíveis.
+- **Soundworks:** requisitos e preparação movidos para o painel Aplicar no carro, liberando espaço para o Studio.
+- **Compatibilidade:** ajustes restritos ao Soundworks; ações de instalação e conexão preservadas. Site, conector e instaladores recompilados.
+- **Validação:** Chromium em 1440×900: Studio com 728 px de altura e preparação acessível ao abrir o painel; em 390×844, sem overflow horizontal. Sem teste no Assetto.
+
 ## 15/12/2026 — Orientação ao abrir o conector sem Node
 
 - Base anterior publicada: 4fa87f2; registro posterior 743d7e1. Commit desta atualização: 0cd5fd5; publicação em 15/12/2026.
