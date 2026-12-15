@@ -1,10 +1,10 @@
-# Caetech Toolkit — Reinstalação — 15/12/2026
+# Caetech Toolkit — Reinstalação do Runtime — 15/12/2026
 
-- Corrigido o bloqueio “Arquivo alterado fora do Toolkit” após uma atualização legítima do Runtime pelo conector.
-- O instalador passa a conferir o registro mais recente do Runtime.
-- Edições externas continuam protegidas e os backups são preservados.
+- Corrigido o bloqueio ao reinstalar quando o Lua é o arquivo original oficial, mas o registro espera a cópia com token local.
+- O instalador reconhece o original pelo SHA-256 do pacote verificado e guarda backup antes de personalizar.
+- Alterações externas continuam protegidas; não apague o Lua nem os registros.
 
-**Como atualizar:** baixe o novo instalador, extraia todo o ZIP e execute `Instalar Caetech.cmd` com o jogo fechado. Não apague `CaetechControls.lua` nem os registros para contornar o erro.
+**Atualização:** baixe novamente pelo botão Instalar no Assetto Corsa no site e extraia o ZIP inteiro. Execute com o jogo fechado.
 
-153 testes aprovados, incluindo reprodução do bloqueio e reinstalação com token atualizado. Sem execução nativa Windows ou teste no PC do Manarim.
+153 testes aprovados. Sem teste no PC do Manarim ou execução nativa Windows. A investigação do alerta do Defender permanece pendente; esta atualização não constitui liberação de segurança.
 https://valnezjr.github.io/caetech-toolkit-assetto/

@@ -1,5 +1,14 @@
 # Histórico
 
+## 15/12/2026 — Reinstalação do Runtime original sem token
+
+- Base anterior publicada: 7ef3af5; registro fb6a816. Commit desta atualização: f1da432; publicação em 15/12/2026.
+- **Diagnóstico:** hash informado pelo usuário para CaetechControls.lua coincide exatamente com o arquivo original do manifesto oficial do Runtime, enquanto o recibo esperava a cópia personalizada com token local.
+- **Correção:** preparação aceita também os bytes originais do pacote de Runtime baixado e verificado, permitindo personalizar o token com backup mesmo quando o recibo descreve uma cópia anterior. Nenhuma dispensa genérica de verificação: arquivos diferentes do recibo e das versões oficiais verificadas permanecem protegidos.
+- **Distribuição:** preparação web, conector e instaladores completos Windows/Linux recompilados; download continua centralizado no GitHub Pages. Canal do Runtime preservado.
+- **Validação:** 153 testes aprovados, com regressão cobrindo troca de token, recibo antigo, arquivo original sem token, backup dos bytes originais e recusa de edição externa. Checksums e conector interno dos instaladores conferidos. Sem acesso ao PC do Manarim ou execução nativa Windows.
+- **Limites:** esta correção não resolve nem classifica o alerta do Defender; análise de segurança continua pendente. Não é necessário apagar o Lua ou os recibos para resolver o caso reproduzido.
+
 ## 15/12/2026 — Reinstalação após atualização automática do Runtime
 
 - Base anterior publicada: a6385ab; registro b9c358c. Commit desta atualização: 7ef3af5; publicação em 15/12/2026.
