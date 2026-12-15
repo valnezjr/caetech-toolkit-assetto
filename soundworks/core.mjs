@@ -8,7 +8,7 @@ import {Limiter,limiterConfig} from './limiter.mjs';
 import {Mixer} from './mixer.mjs';
 import {exhaustGeometry,checkBends} from './exhaust.mjs';
 import {migrateDefinition,architectures,turboTypes,cycleDegrees,sweptVolume} from './definition.mjs';
-export const VERSION = 'studio-research-10';
+export const VERSION = 'studio-research-11';
 export const reference = Object.freeze({schemaVersion:1, cylinders:5, boreMm:83, strokeMm:92,
   compression:9.5, idle:850, redline:7500, firingOrder:[1,2,4,5,3],
   runnerLengths:[0.42,0.47,0.53,0.49,0.44], runnerDiameter:0.038,

@@ -6,7 +6,7 @@ import {mountLibrary} from './library-ui.mjs';
 import {mountProduction,workerJob} from './production-ui.mjs';
 import {mountCalibration} from './calibration-ui.mjs';
 import {defaultTone} from './tone.mjs';
-import {defaultSound} from './sound-design.mjs';
+import {defaultSound,effectDefaults} from './sound-design.mjs';
 import {eventHz,migrateDefinition} from './definition.mjs';
 import {drawEngine,drawResponse} from './visual.mjs';
 import {mountPedals} from './pedals-ui.mjs';
@@ -15,13 +15,16 @@ let library=null,production=null,studioHandle,mixerState=cleanMixer(),previewBal
 const format=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
 let activeDefinition=migrateDefinition(reference),pedalMode=false,pedalControl={mode:'manual',throttle:0},reliefStyle='vented',wastegateStyle='internal',flutterStyle='off';
 let context,node,gain,analyser,buffer,frame,worker,persistTimer,starting=false,animateEngine=()=>{};
-function soundOptions(){return {turbo:+$('turbo').value/100,relief:+$('relief').value/100,backfire:+$('backfire').value/100,reliefStyle,wastegateStyle,wastegate:+$('wastegate').value/100,wastegateThreshold:+$('wastegate-threshold').value,flutterStyle,flutter:+$('flutter').value/100,flutterRate:+$('flutter-rate').value/100};}
+const effectId=key=>key.replace(/[A-Z]/g,c=>'-'+c.toLowerCase());
+function effectOptions(){return Object.fromEntries(Object.keys(effectDefaults).map(key=>[key,+$(effectId(key)).value/100]));}
+function soundOptions(){return {...effectOptions(),turbo:+$('turbo').value/100,relief:+$('relief').value/100,backfire:+$('backfire').value/100,reliefStyle,wastegateStyle,wastegate:+$('wastegate').value/100,wastegateThreshold:+$('wastegate-threshold').value,flutterStyle,flutter:+$('flutter').value/100,flutterRate:+$('flutter-rate').value/100};}
 function toneOptions(){return Object.fromEntries(Object.keys(defaultTone).map(key=>[key,+$('tune-'+key).value]));}
 function mixerOptions(){for(const id of channelIds)mixerState[id].gainDb=+$('mix-'+id).value;return structuredClone(mixerState);}
 function getConfig(){return structuredClone({kind:'caetech-soundworks',version:1,coreVersion:VERSION,definition:activeDefinition,sound:soundOptions(),tone:toneOptions(),mixer:mixerOptions(),render:{rpm:+rpm.value,load:+load.value/100,seconds:3,releaseAt:$('export-release').checked?1.5:null}});}
 function update(){
   for(const id of channelIds){$('mix-'+id+'-value').value=(+$('mix-'+id).value>0?'+':'')+format.format(+$('mix-'+id).value)+' dB';for(const attr of ['mute','solo'])document.querySelector('[data-'+attr+'="'+id+'"]').setAttribute('aria-pressed',String(mixerState[id][attr]));}
   for(const key of ['turbo','relief','backfire'])$(key+'-label').value=$(key).value+'%';
+  for(const [key,value]of Object.entries(effectOptions())){$(effectId(key)+'-value').value=key.endsWith('Tone')?(value===0?'Neutro':Math.round(Math.abs(value)*100)+'% '+(value<0?'grave':'agudo')):Math.round(value*100)+'%';}
   const tone=toneOptions();for(const [key,value]of Object.entries(tone)){
     $('tune-'+key+'-value').value=key==='gainDb'?(value>0?'+':'')+format.format(value)+' dB':(key==='tone'||key==='presence')?value===0?'Neutro':Math.round(Math.abs(value)*100)+'% '+(key==='tone'?(value<0?'grave':'agudo'):(value<0?'recuado':'presente')):key==='variation'?(value===0?'Original':'+'+Math.round(value*100)+'%'):Math.round(value*100)+'%';
     const dial=$('dial-'+key),input=$('tune-'+key);if(dial){const fraction=(value-Number(input.min))/(Number(input.max)-Number(input.min));dial.style.setProperty('--sweep',fraction*270+'deg');dial.style.setProperty('--turn',(-135+fraction*270)+'deg');}
@@ -30,8 +33,12 @@ function update(){
   if(!context||context.state!=='running'){$('rpm-value').value=format.format(+rpm.value);$('hz-value').value=format.format(eventHz(activeDefinition,+rpm.value));}
   node?.port.postMessage({rpm:+rpm.value,load:+load.value/100,sound:soundOptions(),tone,mixer:mixerOptions()});
   if(gain)gain.gain.setTargetAtTime(+volume.value/100*8,context.currentTime,0.025);
+  const blower=activeDefinition.turboType.startsWith('super_');$('supercharger-sound-controls').hidden=!blower;
+  for(const key of ['turboTone','turboAir','reliefTone','reliefDuration'])$(effectId(key)).disabled=activeDefinition.turboType==='none';
+  $('supercharger-whine').disabled=!blower;
   const hardware=activeDefinition.turboType!=='none'&&!activeDefinition.turboType.startsWith('super_');
   for(const b of document.querySelectorAll('[data-wastegate-style]')){b.setAttribute('aria-pressed',String(b.dataset.wastegateStyle===wastegateStyle));b.disabled=!hardware;}for(const b of document.querySelectorAll('[data-flutter-style]')){b.setAttribute('aria-pressed',String(b.dataset.flutterStyle===flutterStyle));b.disabled=!hardware;}
+  $('wastegate-tone').disabled=!hardware;
   $('wastegate').disabled=$('wastegate-threshold').disabled=!hardware;$('flutter').disabled=$('flutter-rate').disabled=!hardware||flutterStyle==='off';$('wastegate-label').value=$('wastegate').value+'%';$('wastegate-threshold-value').value=Number($('wastegate-threshold').value).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' bar';$('flutter-label').value=$('flutter').value+'%';$('flutter-rate-value').value=Math.round(8+18*Number($('flutter-rate').value)/100)+' pulsos/s';$('turbo-hardware-note').textContent=hardware?'Wastegate atua sob carga. Blowoff e flutter aparecem ao soltar com pressão acumulada.':'Wastegate e flutter deste painel exigem turbo. O supercharger usa o alívio da admissão.';
   for(const b of document.querySelectorAll('[data-relief-style]')){b.disabled=activeDefinition.turboType==='none';b.setAttribute('aria-pressed',String(b.dataset.reliefStyle===reliefStyle));}
   const releaseActive=(reliefStyle!=='none'&&+$('relief').value>0)||(hardware&&flutterStyle!=='off'&&+$('flutter').value>0);
@@ -45,6 +52,7 @@ function applyDefinition(definition,sound,render,tone,mixer){
   $('compressor-title').textContent=definition.turboType.startsWith('super_')?'Supercharger':'Turbo';document.querySelector('[data-audition="turbo"]').textContent=definition.turboType.startsWith('super_')?'Ouvir supercharger isolado · 4,5 s':'Ouvir turbo isolado · 4,5 s';
   activeDefinition=definition;rpm.min=definition.idle;rpm.max=definition.redline;rpm.value=Math.max(definition.idle,Math.min(definition.redline,+rpm.value));
   $('turbo').disabled=$('relief').disabled=definition.turboType==='none';
+  if(sound)for(const [key,value]of Object.entries(effectDefaults))$(effectId(key)).value=(Number.isFinite(sound[key])?sound[key]:value)*100;
   if(sound){for(const key of ['turbo','relief','backfire'])if(Number.isFinite(sound[key]))$(key).value=Math.max(0,Math.min(100,sound[key]*100));reliefStyle=['vented','recirculated','dual','none'].includes(sound.reliefStyle)?sound.reliefStyle:defaultSound.reliefStyle;wastegateStyle=['internal','external_recirc','external_open'].includes(sound.wastegateStyle)?sound.wastegateStyle:defaultSound.wastegateStyle;flutterStyle=['off','short','long'].includes(sound.flutterStyle)?sound.flutterStyle:defaultSound.flutterStyle;for(const [key,id,scale]of [['wastegate','wastegate',100],['wastegateThreshold','wastegate-threshold',1],['flutter','flutter',100],['flutterRate','flutter-rate',100]])$(id).value=(Number.isFinite(sound[key])?sound[key]:defaultSound[key])*scale;}
   if(tone)for(const key of ['organic','burble'])if(!Number.isFinite(tone[key]))$('tune-'+key).value=0;
   if(tone)for(const key of Object.keys(defaultTone))if(Number.isFinite(tone[key]))$('tune-'+key).value=tone[key];
@@ -55,7 +63,7 @@ function applyDefinition(definition,sound,render,tone,mixer){
   for(const b of document.querySelectorAll('[data-relief-style]'))b.setAttribute('aria-pressed',String(b.dataset.reliefStyle===reliefStyle));
   update();
 }
-for(const input of [rpm,load,volume,$('turbo'),$('relief'),$('backfire'),$('wastegate'),$('wastegate-threshold'),$('flutter'),$('flutter-rate'),...Object.keys(defaultTone).map(key=>$('tune-'+key))])input.addEventListener('input',update);
+for(const input of [...Object.keys(effectDefaults).map(key=>$(effectId(key))),rpm,load,volume,$('turbo'),$('relief'),$('backfire'),$('wastegate'),$('wastegate-threshold'),$('flutter'),$('flutter-rate'),...Object.keys(defaultTone).map(key=>$('tune-'+key))])input.addEventListener('input',update);
 for(const id of channelIds)$('mix-'+id).addEventListener('input',update);
 for(const attr of ['mute','solo'])for(const button of document.querySelectorAll('[data-'+attr+']'))button.addEventListener('click',()=>{const id=button.dataset[attr];mixerState[id][attr]=!mixerState[id][attr];update();});
 $('mixer-reset').addEventListener('click',()=>{mixerState=cleanMixer();for(const id of channelIds)$('mix-'+id).value=0;update();});
