@@ -1,4 +1,4 @@
-import {sweptVolume,cycleDegrees} from './definition.mjs';
+import {sweptVolume,cycleDegrees} from './definition.mjs?v=4c1d9f87301b';
 export function engineMetrics(d,rpm=3000){const volume=sweptVolume(d),rotary=d.architecture==='wankel';return {litres:volume/1000,perSourceCm3:volume/d.cylinders,strokeBore:rotary?null:d.strokeMm/d.boreMm,meanPistonSpeed:rotary?null:2*d.strokeMm/1000*rpm/60,eventHz:rpm*d.cylinders*6/cycleDegrees(d),intervalDegrees:cycleDegrees(d)/d.cylinders,sourceScale:Math.sqrt((volume/d.cylinders)/(Math.PI/4*83**2*92/1000))*(d.compression/9.5)**0.3};}
 export const controlHelp=Object.freeze({
   'bore':'Aumenta o diâmetro do cilindro. A cilindrada sobe ao quadrado do diâmetro; no áudio, muda a escala da fonte e a radiação.',

@@ -1,7 +1,7 @@
-import {routeFromDefinition,exhaustGeometry} from './exhaust.mjs';
-import {mountBezier} from './bezier-ui.mjs';
-import {routeCubics} from './bezier.mjs';
-import {drawExhaust} from './visual.mjs';
+import {routeFromDefinition,exhaustGeometry} from './exhaust.mjs?v=4c1d9f87301b';
+import {mountBezier} from './bezier-ui.mjs?v=4c1d9f87301b';
+import {routeCubics} from './bezier.mjs?v=4c1d9f87301b';
+import {drawExhaust} from './visual.mjs?v=4c1d9f87301b';
 export function mountRoute(getDraft,onChange){
   const $=id=>document.getElementById(id);let route=[{type:'straight',lengthM:1.8}],invalid=null;
   const editor=mountBezier($('exhaust-bezier'),(paths,error)=>{route=paths.map(points=>({type:'bezier',points}));rows();redraw(false);if(error){invalid=error.message;$('route-status').textContent=error.message;onChange();}},{maxLength:20,label:'Escape'});

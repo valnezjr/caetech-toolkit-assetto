@@ -1,10 +1,10 @@
-import {mountHeader} from './header-ui.mjs';
-import {drawDimensions,drawCadence} from './visual.mjs';
-import {mountRoute} from './route-ui.mjs';
-import {engineMetrics} from './engineering.mjs';
-import {exhaustGeometry} from './exhaust.mjs';
-import {reference,validate,displacementCm3,VERSION} from './core.mjs';
-import {migrateDefinition,geometryRunners,cycleDegrees,eventHz,applyCadence,cadenceGroups} from './definition.mjs';
+import {mountHeader} from './header-ui.mjs?v=4c1d9f87301b';
+import {drawDimensions,drawCadence} from './visual.mjs?v=4c1d9f87301b';
+import {mountRoute} from './route-ui.mjs?v=4c1d9f87301b';
+import {engineMetrics} from './engineering.mjs?v=4c1d9f87301b';
+import {exhaustGeometry} from './exhaust.mjs?v=4c1d9f87301b';
+import {reference,validate,displacementCm3,VERSION} from './core.mjs?v=4c1d9f87301b';
+import {migrateDefinition,geometryRunners,cycleDegrees,eventHz,applyCadence,cadenceGroups} from './definition.mjs?v=4c1d9f87301b';
 const sequence=n=>Array.from({length:n},(_,i)=>i+1);
 export function preset(name){
   const d=migrateDefinition(reference);if(name==='i5')return d;

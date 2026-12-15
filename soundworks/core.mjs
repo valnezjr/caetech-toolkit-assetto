@@ -1,13 +1,13 @@
 // Original research prototype. SI units except explicitly named fields.
-import {SoundDesign} from './sound-design.mjs';
-import {Tone} from './tone.mjs';
-import {CombustionTexture} from './combustion-texture.mjs';
-import {BankNetwork} from './bank-network.mjs';
-import {pathLength} from './bezier.mjs';
-import {Limiter,limiterConfig} from './limiter.mjs';
-import {Mixer} from './mixer.mjs';
-import {exhaustGeometry,checkBends} from './exhaust.mjs';
-import {migrateDefinition,architectures,turboTypes,cycleDegrees,sweptVolume} from './definition.mjs';
+import {SoundDesign} from './sound-design.mjs?v=4c1d9f87301b';
+import {Tone} from './tone.mjs?v=4c1d9f87301b';
+import {CombustionTexture} from './combustion-texture.mjs?v=4c1d9f87301b';
+import {BankNetwork} from './bank-network.mjs?v=4c1d9f87301b';
+import {pathLength} from './bezier.mjs?v=4c1d9f87301b';
+import {Limiter,limiterConfig} from './limiter.mjs?v=4c1d9f87301b';
+import {Mixer} from './mixer.mjs?v=4c1d9f87301b';
+import {exhaustGeometry,checkBends} from './exhaust.mjs?v=4c1d9f87301b';
+import {migrateDefinition,architectures,turboTypes,cycleDegrees,sweptVolume} from './definition.mjs?v=4c1d9f87301b';
 export const VERSION = 'studio-research-11';
 export const reference = Object.freeze({schemaVersion:1, cylinders:5, boreMm:83, strokeMm:92,
   compression:9.5, idle:850, redline:7500, firingOrder:[1,2,4,5,3],
