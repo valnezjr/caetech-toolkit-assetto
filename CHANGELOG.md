@@ -2,7 +2,7 @@
 
 ## 16/12/2026 — Edição do corte de giro no Soundworks
 
-- Base publicada: f1da432, registro b3f3c1a (15/12/2026). Esta entrega publica os controles de corte; refino dos motores em V segue local.
+- Base anterior publicada: f1da432, registro b3f3c1a (15/12/2026). Commit publicado: c9905f6, em 16/12/2026; GitHub Actions concluído e controles/manifesto conferidos no Pages. Refino dos motores em V segue local.
 - Corte: cadência de 0–30 Hz, profundidade, irregularidade e retorno gradual de até 200 ms. Ajustes entram no preview, projetos/JSON e render offline; estalos continuam independentes.
 - Compatibilidade: projetos antigos preservam o comportamento; cadência zero mantém supressão contínua. Núcleo studio-research-12; site, conector e instaladores Windows/Linux atualizados juntos. Backend e Runtime anteriormente publicados preservados.
 - Validação: 160 testes aprovados; DOM simulado e render determinístico, sem avaliação auditiva, visual ou teste no jogo. Conferidos hashes, arquivos do conector e payloads dos instaladores.
