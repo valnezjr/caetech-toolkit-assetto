@@ -1,14 +1,14 @@
 // Original research prototype. SI units except explicitly named fields.
-import {SoundDesign} from './sound-design.mjs?v=4c1d9f87301b';
-import {Tone} from './tone.mjs?v=4c1d9f87301b';
-import {CombustionTexture} from './combustion-texture.mjs?v=4c1d9f87301b';
-import {BankNetwork} from './bank-network.mjs?v=4c1d9f87301b';
-import {pathLength} from './bezier.mjs?v=4c1d9f87301b';
-import {Limiter,limiterConfig} from './limiter.mjs?v=4c1d9f87301b';
-import {Mixer} from './mixer.mjs?v=4c1d9f87301b';
-import {exhaustGeometry,checkBends} from './exhaust.mjs?v=4c1d9f87301b';
-import {migrateDefinition,architectures,turboTypes,cycleDegrees,sweptVolume} from './definition.mjs?v=4c1d9f87301b';
-export const VERSION = 'studio-research-11';
+import {SoundDesign} from './sound-design.mjs?v=748db03ddaff';
+import {Tone} from './tone.mjs?v=748db03ddaff';
+import {CombustionTexture} from './combustion-texture.mjs?v=748db03ddaff';
+import {BankNetwork} from './bank-network.mjs?v=748db03ddaff';
+import {pathLength} from './bezier.mjs?v=748db03ddaff';
+import {Limiter,limiterConfig} from './limiter.mjs?v=748db03ddaff';
+import {Mixer} from './mixer.mjs?v=748db03ddaff';
+import {exhaustGeometry,checkBends} from './exhaust.mjs?v=748db03ddaff';
+import {migrateDefinition,architectures,turboTypes,cycleDegrees,sweptVolume} from './definition.mjs?v=748db03ddaff';
+export const VERSION = 'studio-research-12';
 export const reference = Object.freeze({schemaVersion:1, cylinders:5, boreMm:83, strokeMm:92,
   compression:9.5, idle:850, redline:7500, firingOrder:[1,2,4,5,3],
   runnerLengths:[0.42,0.47,0.53,0.49,0.44], runnerDiameter:0.038,

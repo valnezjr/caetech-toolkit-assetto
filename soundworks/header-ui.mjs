@@ -1,5 +1,5 @@
-import {mountBezier} from './bezier-ui.mjs?v=4c1d9f87301b';
-import {pathLength,straightCubic} from './bezier.mjs?v=4c1d9f87301b';
+import {mountBezier} from './bezier-ui.mjs?v=748db03ddaff';
+import {pathLength,straightCubic} from './bezier.mjs?v=748db03ddaff';
 export function mountHeader(onChange){
   const $=id=>document.getElementById(id);let paths=[],selected=0,invalid=null;
   const editor=mountBezier($('header-bezier'),(p,error)=>{paths[selected]=p;invalid=error?.message||null;buttons();onChange();},{maxLength:3,label:'Primário do coletor'});

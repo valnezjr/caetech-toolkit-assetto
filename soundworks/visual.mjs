@@ -1,7 +1,7 @@
-import {cycleDegrees,cadenceGroups} from './definition.mjs?v=4c1d9f87301b';
-import {toneResponse} from './tone.mjs?v=4c1d9f87301b';
-import {exhaustGeometry} from './exhaust.mjs?v=4c1d9f87301b';
-import {cubicPoint} from './bezier.mjs?v=4c1d9f87301b';
+import {cycleDegrees,cadenceGroups} from './definition.mjs?v=748db03ddaff';
+import {toneResponse} from './tone.mjs?v=748db03ddaff';
+import {exhaustGeometry} from './exhaust.mjs?v=748db03ddaff';
+import {cubicPoint} from './bezier.mjs?v=748db03ddaff';
 const ns='http://www.w3.org/2000/svg';
 function painter(svg){return (tag,attrs,text)=>{const e=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;svg.append(e);return e;};}
 export function drawEngine(d){const svg=document.getElementById('engine-visual');svg.replaceChildren();const add=painter(svg),nodes=[],two=['v','flat'].includes(d.architecture),rows=two?d.cylinders/2:d.cylinders;add('title',{},'Fontes e caminhos esquemáticos até o escape, sem escala');const split=d.exhaustTopology&&d.exhaustTopology!=='shared',dual=d.exhaustTopology==='dual-bank';if(!split)add('path',{d:'M350 92H445',class:'engine-path'});else for(let b=0;b<2;b++){const y=52+b*80;add('path',{d:dual?`M350 ${y}H445`:`M350 ${y}Q380 ${y} 393 92H445`,class:'engine-path'});add('text',{x:355,y:y-10,class:'engine-number'},b===0?'A':'B');}add('rect',{x:410,y:dual?40:80,width:24,height:24,rx:8,class:'engine-cell'});if(dual)add('rect',{x:410,y:120,width:24,height:24,rx:8,class:'engine-cell'});

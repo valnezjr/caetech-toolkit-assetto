@@ -1,4 +1,4 @@
-import {checkCubics,pathMetrics,pathLength,cubicPoint,straightCubic} from './bezier.mjs?v=4c1d9f87301b';
+import {checkCubics,pathMetrics,pathLength,cubicPoint,straightCubic} from './bezier.mjs?v=748db03ddaff';
 const ns='http://www.w3.org/2000/svg',clone=x=>structuredClone(x);
 export function mountBezier(container,onChange,{maxLength=20,label='Percurso'}={}){
   let path=[straightCubic(1)],selection=[0,1],drag=null,view=null,selectedCircle=null;const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};

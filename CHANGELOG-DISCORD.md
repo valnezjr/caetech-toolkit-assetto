@@ -1,10 +1,12 @@
-# Caetech Toolkit — Reinstalação do Runtime — 15/12/2026
+# Caetech Soundworks — Corte de giro — 16/12/2026
 
-- Corrigido o bloqueio ao reinstalar quando o Lua é o arquivo original oficial, mas o registro espera a cópia com token local.
-- O instalador reconhece o original pelo SHA-256 do pacote verificado e guarda backup antes de personalizar.
-- Alterações externas continuam protegidas; não apague o Lua nem os registros.
+- Cadência ajustável para criar um corte mais pulsante.
+- Profundidade para controlar a intensidade das interrupções.
+- Irregularidade para variar o ritmo dos cortes.
+- Retorno seco ou gradual, independente dos estalos.
+- Ajustes preservados no projeto e usados no preview e na renderização.
 
-**Atualização:** baixe novamente pelo botão Instalar no Assetto Corsa no site e extraia o ZIP inteiro. Execute com o jogo fechado.
+Projetos anteriores mantêm o comportamento original. Cadência em zero mantém o corte contínuo. Ao atualizar, reinicie o conector e recarregue o Studio para usar o mesmo núcleo.
 
-153 testes aprovados. Sem teste no PC do Manarim ou execução nativa Windows. A investigação do alerta do Defender permanece pendente; esta atualização não constitui liberação de segurança.
+Publicado em 16/12/2026. Avaliação auditiva e testes em jogos pendentes; sons base ainda em refinamento.
 https://valnezjr.github.io/caetech-toolkit-assetto/

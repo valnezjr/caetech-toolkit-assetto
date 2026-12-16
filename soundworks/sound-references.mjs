@@ -1,8 +1,8 @@
-import {preset} from './studio.mjs?v=4c1d9f87301b';
-import {VERSION,validate} from './core.mjs?v=4c1d9f87301b';
-import {defaultTone} from './tone.mjs?v=4c1d9f87301b';
-import {defaultSound} from './sound-design.mjs?v=4c1d9f87301b';
-import {cleanMixer} from './mixer.mjs?v=4c1d9f87301b';
+import {preset} from './studio.mjs?v=748db03ddaff';
+import {VERSION,validate} from './core.mjs?v=748db03ddaff';
+import {defaultTone} from './tone.mjs?v=748db03ddaff';
+import {defaultSound} from './sound-design.mjs?v=748db03ddaff';
+import {cleanMixer} from './mixer.mjs?v=748db03ddaff';
 
 // Original synthesis settings. No audio from the source video is included.
 export function astonV8Reference(){
