@@ -2,7 +2,7 @@
 
 ## 17/12/2026 — Soundworks revisado integrado ao Toolkit
 
-- Base anterior publicada: c9905f6, registro b82e812 (16/12/2026). Núcleo studio-research-34. Commit desta entrega: em preparação.
+- Base anterior publicada: c9905f6, registro b82e812 (16/12/2026). Núcleo studio-research-34. Commit da entrega: 0bcc1f3; distribuição de 17/12/2026.
 - Motores e som: fontes revisadas passam a ser as bases do editor; famílias V, VR, W, Flat, Wankel, gasolina 2T e diesel têm os tratamentos desenvolvidos na bancada. Construção manual reúne as funções documentadas do Automation/MotoMod sem impor seu catálogo. Admissão própria com sete perfis, filtro, dutos, plenum/ITB e percurso variável; escape por perfis e componentes. V/virabrequim, sequência e intervalos têm identificação própria. Revisão da gasolina 2T e partida ainda dependem da avaliação auditiva do usuário.
 - Interface: etapas na timeline com motor central persistente, flat dark do DS, escolhas ilustradas, esquema VR intercalado/cabeçote comum, START/STOP por pressão sustentada e som de partida usando a definição ativa. Gamepad/pedal, controles condicionais e mixer continuam separados por função.
 - Tutorial: Primeiro som com seis passos e Tour completo com 14; instruções curtas, exercícios, dicas, retorno ao ponto salvo e atalho Mostrar na tela. O guia não muda parâmetros nem inicia áudio. Toolkit e tutorial geral abrem o guia integrado diretamente; deixam claro o que funciona sem conector e o que exige preparação para o Assetto.
