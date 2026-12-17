@@ -1,5 +1,15 @@
 # Histórico
 
+## 17/12/2026 — Soundworks revisado integrado ao Toolkit
+
+- Base anterior publicada: c9905f6, registro b82e812 (16/12/2026). Núcleo studio-research-34. Commit desta entrega: em preparação.
+- Motores e som: fontes revisadas passam a ser as bases do editor; famílias V, VR, W, Flat, Wankel, gasolina 2T e diesel têm os tratamentos desenvolvidos na bancada. Construção manual reúne as funções documentadas do Automation/MotoMod sem impor seu catálogo. Admissão própria com sete perfis, filtro, dutos, plenum/ITB e percurso variável; escape por perfis e componentes. V/virabrequim, sequência e intervalos têm identificação própria. Revisão da gasolina 2T e partida ainda dependem da avaliação auditiva do usuário.
+- Interface: etapas na timeline com motor central persistente, flat dark do DS, escolhas ilustradas, esquema VR intercalado/cabeçote comum, START/STOP por pressão sustentada e som de partida usando a definição ativa. Gamepad/pedal, controles condicionais e mixer continuam separados por função.
+- Tutorial: Primeiro som com seis passos e Tour completo com 14; instruções curtas, exercícios, dicas, retorno ao ponto salvo e atalho Mostrar na tela. O guia não muda parâmetros nem inicia áudio. Toolkit e tutorial geral abrem o guia integrado diretamente; deixam claro o que funciona sem conector e o que exige preparação para o Assetto.
+- Integração/distribuição: módulos atuais incluídos na bancada embutida, site, conector e instaladores Linux/Windows. Cache da página do Studio, estilos e módulos usa identificador da mesma entrega. Corrigida coluna implícita do conteúdo em tela pequena; removida barra vazia do Studio integrado no desktop. Runtime mantém seu canal e pacote anteriores.
+- Compatibilidade: projetos antigos conservam sua fonte; biblioteca local pertence ao navegador/origem, com JSON para portabilidade. A geração do banco exige Studio e conector no mesmo núcleo. Para aplicar no carro, use o instalador atualizado, encerre o conector antigo, reconecte e recarregue a página. A partida é da bancada e não entra automaticamente nos WAVs contínuos.
+- Validação: 222 testes aprovados. Chromium verificou tour completo sem alterar motor, atalhos do Toolkit, comunicação com iframe, partida integrada, uso sem conexão e tela de 390 px. Checksums e módulos do conector/payloads dos instaladores conferidos. Sem novo teste no jogo, no Windows nativo ou de equivalência auditiva calibrada.
+
 ## 16/12/2026 — Edição do corte de giro no Soundworks
 
 - Base anterior publicada: f1da432, registro b3f3c1a (15/12/2026). Commit publicado: c9905f6, em 16/12/2026; GitHub Actions concluído e controles/manifesto conferidos no Pages. Refino dos motores em V segue local.

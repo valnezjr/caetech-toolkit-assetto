@@ -14,4 +14,23 @@ export function throttle(pad,m){
   if(!Number.isFinite(raw))return 0;const value=clamp((raw-m.released)/(m.pressed-m.released));return clamp((value-0.025)/0.95);
 }
 // Simple unloaded test bench response, not a calibrated engine torque model.
-export function freeRev(rpm,pedal,dt,idle=850,redline=7500){return Math.max(idle,Math.min(redline,rpm+(clamp(pedal)*(redline-idle)*1.384-(rpm-idle)*1.25)*Math.min(0.05,Math.max(0,dt))));}
+export function freeRev(rpm,pedal,dt,idle=850,redline=7500,definition=null){
+ const step=Math.min(.05,Math.max(0,dt)),inertia=definition?.benchInertia??(definition?.fuel==='diesel'?1.6:1);
+ if(definition?.fuel!=='diesel')return Math.max(idle,Math.min(redline,rpm+(clamp(pedal)*(redline-idle)*1.384-(rpm-idle)*1.25)*step/inertia));
+ // Neutral bench model only: fuel command, coarse torque envelope and governor.
+ const limit=definition.redline??redline,span=limit-idle,speed=Math.max(0,(rpm-idle)/span),command=clamp(pedal)**.85,torque=1.6*(.72+.28*(1-Math.min(1,Math.abs(speed-.4)/.6))),requested=clamp(pedal)**.9,governor=clamp((requested-speed)/.08);
+ return Math.max(idle,Math.min(redline,rpm+(command*span*torque*governor-(rpm-idle)*.55)*step/inertia));
+}
+
+// W3C standard layout only: lower front triggers, left=6 and right=7.
+export function standardTriggerMapping(pad,side='right'){
+ const index=side==='right'?7:side==='left'?6:-1;
+ if(!pad||pad.connected===false||pad.mapping!=='standard'||index<0||!Number.isFinite(pad.buttons?.[index]?.value))throw Error('Este controle não informa gatilhos padrão. Use a calibração de botão/eixo.');
+ return {version:1,device:pad.id,kind:'button',index,released:0,pressed:1};
+}
+
+export function benchLoad(rpm,pedal,definition){
+ const command=clamp(pedal);if(definition?.automation?.enabled)return command;if(definition?.fuel!=='diesel')return .12+.88*command;
+ const span=definition.redline-definition.idle,speed=(rpm-definition.idle)/span,governor=clamp((command**.9-speed)/.08);
+ return .12+.88*command*governor;
+}

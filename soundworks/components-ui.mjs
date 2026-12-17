@@ -1,0 +1,29 @@
+import {componentSettings,constructComponents,componentCompatibility,normalizeComponents} from './components.mjs?v=663cf26b1cc8';
+import {automationParameters,automationIdle,rotorCapacity} from './automation.mjs?v=663cf26b1cc8';
+export const componentFields=['head','valves','blockMaterial','headMaterial','crankMaterial','cam','springs','balance','vvt','vvl','vvlCam','vvlRpm','fuelSystem','cat','muffler1','muffler2','bypass','autoIdle','rotorR','rotorE','rotorB'];
+const numbers=new Set(['valves','cam','springs','balance','vvlCam','vvlRpm','headerSize','rotorR','rotorE','rotorB','intakeNoise','exhaustNoise']),bools=new Set(['vvl','bypass','autoIdle','useResults']);
+export function mountComponents({readBase,apply,error}){
+ const $=id=>document.getElementById(id);let committed={},base,hasSettings=false,timer;
+ const equal=(a,b)=>componentFields.every(k=>a[k]===b[k]);
+ const status=text=>{for(const e of document.querySelectorAll('[data-automation-status]'))e.textContent=text;};
+ function draft(){const a={...committed,enabled:true,ecosystem:'manual'};for(const k of componentFields){const e=$('auto-'+k);a[k]=bools.has(k)?e.checked:numbers.has(k)?Number(e.value):e.value;}return a;}
+ function state(d){const c=componentCompatibility(d);for(const e of document.querySelectorAll('[data-automation-block]'))e.hidden=false;$('auto-rotor-dimensions').hidden=!c.rotary;
+ const normalized=normalizeComponents(d,draft());for(const k of ['head','valves','cam','springs','vvt','vvl','fuelSystem','autoIdle','headMaterial']){const e=$('auto-'+k);if(bools.has(k))e.checked=normalized[k];else e.value=String(normalized[k]);}
+ $('auto-head').disabled=c.ports||c.uniflow;$('auto-valves').disabled=c.ports;$('auto-cam').disabled=$('auto-springs').disabled=c.ports;$('auto-headMaterial').disabled=c.rotary;$('auto-autoIdle').disabled=!c.autoIdle;
+ const a=draft();$('auto-cam').max=$('auto-vvlCam').max=2;for(const k of ['vvlCam','vvlRpm'])$('auto-'+k).disabled=!a.vvl||c.ports||c.uniflow;$('auto-vvt').disabled=$('auto-vvl').disabled=c.ports||c.uniflow;
+ for(const e of document.querySelectorAll('#auto-fuelSystem option'))e.disabled=c.diesel&&!['mechanical','direct'].includes(e.value);
+ for(const e of document.querySelectorAll('#auto-head option'))e.disabled=e.value==='ports'&&!c.ports;
+ for(const e of document.querySelectorAll('#auto-valves option'))e.disabled=c.ports?e.value!=='1':c.uniflow?!['2','4'].includes(e.value):e.value==='1';
+ for(const e of document.querySelectorAll('#auto-vvt option'))e.disabled=a.head==='ohv'&&e.value==='intake';
+ const note=$('component-compatibility');if(note)note.textContent=c.rotary?'Wankel: janelas, sem comando, molas ou válvulas convencionais. A peça rotativa usa eixo excêntrico.':c.uniflow?'Diesel 2T: modelo uniflow, com janelas de admissão, válvulas de escape e necessidade de ar de lavagem. Configure o soprador em Sobrealimentação; comando descreve o escape. Lavagem não é simulada fisicamente.':c.ports?'Gasolina 2T: modelo por janelas, sem trem de válvulas. Palhetas, disco rotativo e válvula de escape variável ainda não são modelados.':c.diesel?'Diesel 4T: válvulas e comando convencionais; injeção mecânica ou direta. Câmara indireta e common rail ainda não são distinguídos.':'Gasolina 4T: válvulas, comando, VVT/VVL e alimentação. Layouts experimentais permanecem livres.';
+ for(const k of numbers){const out=$('auto-'+k+'-value');if(out)out.value=Number($('auto-'+k).value).toLocaleString('pt-BR',{maximumFractionDigits:3});}
+ }
+
+ function render(d){base=d;state(d);const a=draft(),p=automationParameters({...d,components:a,automation:undefined},Math.max(d.idle,3000),.5);$('auto-parameters').textContent=(componentCompatibility(d).ports?'Sem comando/VVT/VVL neste modelo. ':componentCompatibility(d).uniflow?'Válvulas de escape; VVT/VVL não modelados. ':'Comando e VVL atuam na síntese. ')+(a.useResults?'Referência de ruído informada.':'Ruído estimado das peças.')+' Turbo continua separado. Fórmulas de referência: documentação Automation/MotoMod.';$('auto-idle-result').textContent='Lenta de referência: '+Math.round(automationIdle(d,a))+' RPM. Só é aplicada ao marcar o cálculo automático.';$('auto-rotor-result').textContent=rotorCapacity(a.rotorR,a.rotorE,a.rotorB).toFixed(1)+' cm³ por rotor.';}
+ function preview(){clearTimeout(timer);try{base=readBase();state(base);const a=draft();constructComponents(base,a);for(const b of document.querySelectorAll('[data-automation-apply]'))b.disabled=false;render(base);const dirty=!equal(a,committed);status(dirty?($('engineering-live').checked?'Atualizando componentes e som…':'Alterações pendentes · use Ouvir esta configuração.'):'Componentes aplicados.');if(dirty&&$('engineering-live').checked)timer=setTimeout(commit,180);}catch(e){status(e.message);error(e.message);for(const b of document.querySelectorAll('[data-automation-apply]'))b.disabled=true;}}
+ function takeDraft(){clearTimeout(timer);const a=draft();return equal(a,committed)?null:constructComponents(readBase(),a);}
+ function commit(){clearTimeout(timer);try{const d=constructComponents(readBase(),draft());apply(d);status('Componentes aplicados ao motor.');}catch(e){status(e.message);error(e.message);}}
+ function fill(d){clearTimeout(timer);base=d;hasSettings=!!(d.components||d.automation?.enabled);committed=componentSettings(d);for(const k of componentFields){const e=$('auto-'+k);if(bools.has(k))e.checked=!!committed[k];else e.value=String(committed[k]);}state(d);}
+ for(const k of componentFields){$('auto-'+k).addEventListener('input',preview);$('auto-'+k).addEventListener('change',preview);}for(const b of document.querySelectorAll('[data-automation-apply]'))b.addEventListener('click',commit);$('engineering-live').addEventListener('change',preview);
+ return {fill,render,takeDraft,read:()=>hasSettings?normalizeComponents(base,committed):undefined,sync:d=>{base=d;state(d);$('idle').disabled=!!d.components?.autoIdle;}};
+}

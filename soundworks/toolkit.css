@@ -419,3 +419,6 @@ body[data-panel=soundworks]:is([data-connection-state=disconnected],[data-connec
 body[data-panel=soundworks] #connection-bar>details{margin:0;font-size:11px}
 body[data-panel=soundworks] #connection-bar>details[open]{flex-basis:100%}
 body[data-panel=soundworks] #connection-recovery{flex-basis:100%;margin-top:0;padding-top:6px}
+
+/* Match the desktop main's ID specificity in the Studio's one-column mobile shell. */
+@media(max-width:900px){body[data-panel=soundworks]>#workspace{grid-column:1}body[data-panel=soundworks] .toolkit-header{width:100%;min-width:0}body[data-panel=soundworks] .studio-surface{min-width:0}}

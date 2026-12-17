@@ -1,4 +1,4 @@
-export const defaultTone=Object.freeze({gainDb:0,tone:0,body:0,muffle:0,roughness:0,resonance:0.5,presence:0,variation:0,organic:0,burble:0});
+export const defaultTone=Object.freeze({gainDb:0,openness:0,tone:0,body:0,muffle:0,roughness:0,resonance:0.5,presence:0,variation:0,organic:0,burble:0});
 const keys=Object.keys(defaultTone);
 // Small-signal response of the actual split-band filters, excluding limiter/source/network.
 export function toneResponse(options,rate,hz){
