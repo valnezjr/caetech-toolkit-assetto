@@ -2,12 +2,12 @@
 
 ## 17/12/2026 — Laboratório: primeiras reconstruções por onboard
 
-- Base pública preservada: 26fcac1. Experimento restrito à branch soundworks-audio-lab, núcleo studio-research-35 inalterado. Commit do laboratório: em preparação; não é atualização do Pages principal.
+- Base pública preservada: 26fcac1. Experimento restrito à branch soundworks-audio-lab, núcleo studio-research-35 inalterado. Commit do laboratório: 0ebda8e, em 17/12/2026; não é atualização do Pages principal.
 - Referências: onboards do Audi RS3 2019 e Corvette Z06 LS7 2007 (Tedward, captura anunciada como binaural) e Ferrari F12berlinetta (AutoTopNL). Dimensões nominais documentadas; geometria de admissão/escape e comandos são aproximações. Ordem F140 FC não verificada, sequência V12 do editor mantida explicitamente como hipótese.
 - Reconstruções: três configurações iniciais e três ajustadas, seis WAVs próprios PCM24 mono/48 kHz de oito segundos. Fixtures com características espectrais agregadas e script reproduzível usando apenas controles existentes; 32 candidatos amplos e 24 locais por motor. Dois pontos usados no ajuste e um reservado na mesma gravação.
 - Resultados: distância espectral normalizada no ponto reservado RS3 2,82→3,68 dB, Z06 3,68→1,87 dB e F12 11,97→4,81 dB. Não são percentuais de fidelidade nem aprovação auditiva. RS3 piorou fora dos pontos ajustados; dutos/controles atingiram limites da busca. F12 tem vento/rodagem relevantes e não permite atribuir toda a diferença ao motor.
 - Compatibilidade/licença: nenhum áudio ou vídeo externo incluído no repositório, nos WAVs ou presets. Referências usadas temporariamente em análise local; só links, dados técnicos e características numéricas agregadas acompanham o laboratório. Projetos e bases padrão preservados.
-- Validação e limites: seis WAVs conferidos; configurações válidas; núcleo existente aprovado. RPM inferido por ordens e plausibilidade visual, sem telemetria sincronizada; carga assumida. Pontos curtos, mesma gravação e espectro por bandas não validam transientes, identidade perceptiva ou acústica da cabine. Sem teste novo no jogo.
+- Validação e limites: seis WAVs conferidos; configurações válidas; núcleo existente aprovado; os 12 WAVs/JSONs foram reproduzidos byte a byte em segunda execução. RPM inferido por ordens e plausibilidade visual, sem telemetria sincronizada; carga assumida. Pontos curtos, mesma gravação e espectro por bandas não validam transientes, identidade perceptiva ou acústica da cabine. Sem teste novo no jogo.
 
 ## 17/12/2026 — Changelog na página do Toolkit
 
