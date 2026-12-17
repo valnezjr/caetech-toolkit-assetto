@@ -1,0 +1,1002 @@
+{
+  "schema": 1,
+  "coreVersion": "studio-research-35",
+  "method": "Short-window normalized spectral-envelope fitting. Gain-invariant; NOT a realism score, acoustic calibration or listening approval.",
+  "centers": [
+    125,
+    180,
+    250,
+    350,
+    500,
+    700,
+    1000,
+    1400,
+    2000,
+    2800,
+    4000,
+    5600
+  ],
+  "featureWindowFrames": 8192,
+  "sampleRate": 48000,
+  "mediaPolicy": "YouTube media used temporarily for local analysis only. No reference audio/video is included in this folder or in presets.",
+  "cases": [
+    {
+      "id": "rs3",
+      "config": {
+        "kind": "caetech-soundworks",
+        "version": 1,
+        "coreVersion": "studio-research-35",
+        "name": "Audi RS3 2019 · 2.5 TFSI · LAB",
+        "definition": {
+          "schemaVersion": 2,
+          "cylinders": 5,
+          "boreMm": 82.5,
+          "strokeMm": 92.8,
+          "compression": 10,
+          "idle": 800,
+          "redline": 6900,
+          "firingOrder": [
+            1,
+            2,
+            4,
+            5,
+            3
+          ],
+          "runnerLengths": [
+            0.5995,
+            0.5141125,
+            0.428725,
+            0.3433375,
+            0.25795
+          ],
+          "runnerDiameter": 0.03482244804858042,
+          "exhaustLength": 1.8,
+          "exhaustDiameter": 0.0762,
+          "exhaustKelvin": 750,
+          "seed": 25,
+          "master": 0.32,
+          "intake": {
+            "enabled": true,
+            "profile": "standard-mid",
+            "manifold": "single",
+            "filter": "panel",
+            "runnerLength": 0.35,
+            "shortLength": 0.16,
+            "runnerDiameter": 0.045,
+            "plenumVolume": 3,
+            "resonance": 0.45,
+            "airAmount": 0.35,
+            "filterDamping": 0.5,
+            "variable": false,
+            "switchRpm": 4500
+          },
+          "components": {
+            "enabled": true,
+            "ecosystem": "manual",
+            "layout": "inline",
+            "count": 5,
+            "fuel": "gasoline",
+            "head": "dohc",
+            "valves": 4,
+            "blockMaterial": "aluLight",
+            "headMaterial": "AluStandard",
+            "crankMaterial": "forged",
+            "flatPlane": false,
+            "cam": 0.4,
+            "springs": 0.5,
+            "balance": 0.5,
+            "vvt": "none",
+            "vvl": false,
+            "vvlCam": 0.7,
+            "vvlRpm": 5000,
+            "fuelSystem": "direct",
+            "throttles": "single",
+            "intake": "standard-mid",
+            "intakeSize": 0.5,
+            "header": "turbo-cast",
+            "headerSize": 0.5,
+            "cat": "three",
+            "muffler1": "straight",
+            "muffler2": "none",
+            "exhaustCount": 1,
+            "bypass": false,
+            "diameterIndex": 19,
+            "autoIdle": false,
+            "rotorR": 105,
+            "rotorE": 15,
+            "rotorB": 80,
+            "useResults": false,
+            "intakeNoise": 45,
+            "exhaustNoise": 60,
+            "reference": "automation-documentation"
+          },
+          "crankshaftProfile": "custom",
+          "fuel": "gasoline",
+          "dieselClatter": 0.7,
+          "benchInertia": 1,
+          "strokes": 4,
+          "wNarrowAngle": 15,
+          "architecture": "inline",
+          "bankAngle": 0,
+          "cylinderNumbering": "alternating",
+          "sourceCharacter": "line",
+          "exhaustProfile": "cast",
+          "runnerBaseLength": 0.22,
+          "runnerEqualization": 0.1,
+          "eventAngles": [
+            0,
+            144,
+            288,
+            432,
+            576
+          ],
+          "rotorVolumeCm3": 654,
+          "pulseWidthDegrees": 75.6,
+          "muffler": 0,
+          "turboType": "single",
+          "turboSize": 1,
+          "superchargerRatio": 2,
+          "superchargerBoostBar": 0.6,
+          "collectorLength": 0.12,
+          "collectorDiameter": 0.06073498156407297,
+          "exhaustTopology": "shared",
+          "bankBalance": 0,
+          "bankMap": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "bankLengths": [
+            0.45,
+            0.55
+          ],
+          "bankDiameters": [
+            0.055,
+            0.055
+          ],
+          "limiter": {
+            "method": "off",
+            "style": "hard",
+            "bandRpm": 250,
+            "hysteresisRpm": 180,
+            "holdMs": 25,
+            "cadenceHz": 0,
+            "depth": 1,
+            "irregularity": 0,
+            "returnMs": 0
+          },
+          "exhaustBends": []
+        },
+        "sound": {
+          "turbo": 0.35,
+          "relief": 0.5,
+          "backfire": 0,
+          "reliefStyle": "vented",
+          "dieselReleaseStyle": "chuff",
+          "wastegateStyle": "internal",
+          "wastegate": 0,
+          "wastegateThreshold": 0.15,
+          "flutterStyle": "off",
+          "flutter": 0,
+          "flutterRate": 0.5,
+          "turboTone": 0,
+          "turboAir": 0.5,
+          "superchargerWhine": 0.7,
+          "reliefTone": 0,
+          "reliefDuration": 0.5,
+          "backfireTone": 0,
+          "backfireDuration": 0.5,
+          "backfireRate": 0.5,
+          "wastegateTone": 0
+        },
+        "tone": {
+          "gainDb": 5,
+          "openness": 0.55,
+          "tone": 0.12,
+          "body": 0,
+          "muffle": 0,
+          "roughness": 0,
+          "resonance": 0.3,
+          "presence": 0.3,
+          "variation": 0,
+          "organic": 0.7,
+          "burble": 0
+        },
+        "mixer": {
+          "exhaust": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          },
+          "intake": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          },
+          "turbo": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          },
+          "relief": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          },
+          "backfire": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          },
+          "mechanical": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          }
+        },
+        "render": {
+          "rpm": 2220,
+          "load": 0.75,
+          "seconds": 3,
+          "releaseAt": null
+        },
+        "lab": {
+          "status": "experimental-reconstruction-not-calibrated",
+          "reference": "https://www.youtube.com/watch?v=aeRRfDs0sWw",
+          "assumptions": [
+            "Specifications describe the 8V 2.5 TFSI family; individual vehicle condition/modifications not independently certified.",
+            "Limiter 6900 RPM follows the video description; not ECU telemetry.",
+            "Firing order supported by Audi documentation; pipe dimensions, cam and filter are estimates."
+          ]
+        }
+      },
+      "reference": {
+        "url": "https://www.youtube.com/watch?v=aeRRfDs0sWw",
+        "points": [
+          {
+            "time": 392.2,
+            "rpm": 2050,
+            "load": 0.65,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "referenceFeatures": [
+              -44.787901094295954,
+              -51.296934515308834,
+              -53.981846002031936,
+              -61.01549190159113,
+              -66.83006508889947,
+              -72.9253830810943,
+              -78.5690062727876,
+              -80.9319238820442,
+              -85.10294574384443,
+              -89.646862710225,
+              -94.34168543945431,
+              -100.24226816172089
+            ]
+          },
+          {
+            "time": 394,
+            "rpm": 2220,
+            "load": 0.75,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "referenceFeatures": [
+              -31.073253934783672,
+              -31.02255081883703,
+              -31.561626198840386,
+              -38.56265719060181,
+              -51.42961153875835,
+              -55.22588033658696,
+              -62.70106964641841,
+              -68.83258578564799,
+              -76.45379793622466,
+              -79.23161601981627,
+              -83.65088629978547,
+              -89.37376766257094
+            ]
+          },
+          {
+            "time": 396,
+            "rpm": 3300,
+            "load": 0.8,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "holdout",
+            "referenceFeatures": [
+              -25.336622354056626,
+              -27.13428411166134,
+              -32.615543506979954,
+              -34.282571050635035,
+              -45.01052918500924,
+              -47.37220657540214,
+              -51.76818788163261,
+              -56.97391456272041,
+              -64.31838723678132,
+              -69.06607157758366,
+              -75.24856375066747,
+              -84.90343458745633
+            ]
+          }
+        ],
+        "specSources": [
+          "https://www.australiancar.reviews/_pdfs/Audi_RS3Sedan_8VS_TechnicalData_201706.pdf",
+          "https://www.audi.com/en/high-performance-redefined-audi-rs-3-sportback-and-rs-3-sedan-14310/download"
+        ],
+        "notes": [
+          "Specifications describe the 8V 2.5 TFSI family; individual vehicle condition/modifications not independently certified.",
+          "Limiter 6900 RPM follows the video description; not ECU telemetry.",
+          "Firing order supported by Audi documentation; pipe dimensions, cam and filter are estimates."
+        ]
+      }
+    },
+    {
+      "id": "z06",
+      "config": {
+        "kind": "caetech-soundworks",
+        "version": 1,
+        "coreVersion": "studio-research-35",
+        "name": "Corvette Z06 2007 · LS7 7.0 V8 · LAB",
+        "definition": {
+          "schemaVersion": 2,
+          "cylinders": 8,
+          "boreMm": 104.8,
+          "strokeMm": 101.6,
+          "compression": 11,
+          "idle": 750,
+          "redline": 7000,
+          "firingOrder": [
+            1,
+            8,
+            7,
+            2,
+            6,
+            5,
+            4,
+            3
+          ],
+          "runnerLengths": [
+            0.6767834051219843,
+            0.6893834051219844,
+            0.595692459979793,
+            0.608292459979793,
+            0.5199910095182958,
+            0.5325910095182957,
+            0.4762119911562653,
+            0.4888119911562653
+          ],
+          "runnerDiameter": 0.050309693529764436,
+          "exhaustLength": 1.8,
+          "exhaustDiameter": 0.0762,
+          "exhaustKelvin": 750,
+          "seed": 25,
+          "master": 0.32,
+          "intake": {
+            "enabled": true,
+            "profile": "performance-mid",
+            "manifold": "single",
+            "filter": "cone",
+            "runnerLength": 0.28,
+            "shortLength": 0.16,
+            "runnerDiameter": 0.05,
+            "plenumVolume": 2.8,
+            "resonance": 0.6,
+            "airAmount": 0.55,
+            "filterDamping": 0.25,
+            "variable": false,
+            "switchRpm": 4500
+          },
+          "components": {
+            "enabled": true,
+            "ecosystem": "manual",
+            "layout": "v",
+            "count": 8,
+            "fuel": "gasoline",
+            "head": "ohv",
+            "valves": 2,
+            "blockMaterial": "aluLight",
+            "headMaterial": "AluStandard",
+            "crankMaterial": "forged",
+            "flatPlane": false,
+            "cam": 0.4,
+            "springs": 0.5,
+            "balance": 0.5,
+            "vvt": "none",
+            "vvl": false,
+            "vvlCam": 0.7,
+            "vvlRpm": 5000,
+            "fuelSystem": "multi",
+            "throttles": "single",
+            "intake": "standard-mid",
+            "intakeSize": 0.5,
+            "header": "tube",
+            "headerSize": 0.5,
+            "cat": "three",
+            "muffler1": "straight",
+            "muffler2": "none",
+            "exhaustCount": 2,
+            "bypass": false,
+            "diameterIndex": 19,
+            "autoIdle": false,
+            "rotorR": 105,
+            "rotorE": 15,
+            "rotorB": 80,
+            "useResults": false,
+            "intakeNoise": 45,
+            "exhaustNoise": 60,
+            "reference": "automation-documentation"
+          },
+          "crankshaftProfile": "custom",
+          "fuel": "gasoline",
+          "dieselClatter": 0.7,
+          "benchInertia": 1,
+          "strokes": 4,
+          "wNarrowAngle": 15,
+          "architecture": "v",
+          "bankAngle": 90,
+          "cylinderNumbering": "alternating",
+          "sourceCharacter": "standard",
+          "exhaustProfile": "tubular-short",
+          "runnerBaseLength": 0.3,
+          "runnerEqualization": 0.3,
+          "eventAngles": [
+            0,
+            90,
+            180,
+            270,
+            360,
+            450,
+            540,
+            630
+          ],
+          "rotorVolumeCm3": 654,
+          "pulseWidthDegrees": 75.6,
+          "muffler": 0,
+          "turboType": "none",
+          "turboSize": 1,
+          "superchargerRatio": 2,
+          "superchargerBoostBar": 0.6,
+          "collectorLength": 0.18,
+          "collectorDiameter": 0.07848312190643253,
+          "exhaustTopology": "dual-bank",
+          "bankBalance": -0.5,
+          "bankMap": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "bankLengths": [
+            0.45,
+            0.55
+          ],
+          "bankDiameters": [
+            0.055,
+            0.055
+          ],
+          "limiter": {
+            "method": "off",
+            "style": "hard",
+            "bandRpm": 250,
+            "hysteresisRpm": 180,
+            "holdMs": 25,
+            "cadenceHz": 0,
+            "depth": 1,
+            "irregularity": 0,
+            "returnMs": 0
+          },
+          "exhaustBends": []
+        },
+        "sound": {
+          "turbo": 0,
+          "relief": 0,
+          "backfire": 0,
+          "reliefStyle": "vented",
+          "dieselReleaseStyle": "chuff",
+          "wastegateStyle": "internal",
+          "wastegate": 0,
+          "wastegateThreshold": 0.15,
+          "flutterStyle": "off",
+          "flutter": 0,
+          "flutterRate": 0.5,
+          "turboTone": 0,
+          "turboAir": 0.5,
+          "superchargerWhine": 0.7,
+          "reliefTone": 0,
+          "reliefDuration": 0.5,
+          "backfireTone": 0,
+          "backfireDuration": 0.5,
+          "backfireRate": 0.5,
+          "wastegateTone": 0
+        },
+        "tone": {
+          "gainDb": 5,
+          "openness": 0.55,
+          "tone": 0.25,
+          "body": 0,
+          "muffle": 0,
+          "roughness": 0,
+          "resonance": 0.5,
+          "presence": 0.4,
+          "variation": 0,
+          "organic": 0.7,
+          "burble": 0
+        },
+        "mixer": {
+          "exhaust": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          },
+          "intake": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          },
+          "turbo": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          },
+          "relief": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          },
+          "backfire": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          },
+          "mechanical": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          }
+        },
+        "render": {
+          "rpm": 3540,
+          "load": 0.15,
+          "seconds": 3,
+          "releaseAt": null
+        },
+        "lab": {
+          "status": "experimental-reconstruction-not-calibrated",
+          "reference": "https://www.youtube.com/watch?v=9anzLW4oGBY",
+          "assumptions": [
+            "LS7 nominal dimensions use the Chevrolet Performance catalogue; rounded dimensions produce a slightly different displacement.",
+            "Firing order uses GM alternating-bank numbering.",
+            "Pipe dimensions, cam, intake filtering and cabin transfer are not measured."
+          ]
+        }
+      },
+      "reference": {
+        "url": "https://www.youtube.com/watch?v=9anzLW4oGBY",
+        "points": [
+          {
+            "time": 753,
+            "rpm": 3500,
+            "load": 0.35,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "referenceFeatures": [
+              -30.946823606699514,
+              -29.89822804358843,
+              -33.578677156041,
+              -44.255498619195706,
+              -47.24377827042719,
+              -47.74683943540694,
+              -51.61922901060385,
+              -61.9112750782724,
+              -68.85483194652734,
+              -74.96928346197073,
+              -82.66004006542806,
+              -90.28869516711927
+            ]
+          },
+          {
+            "time": 756,
+            "rpm": 3540,
+            "load": 0.15,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "referenceFeatures": [
+              -33.50768198461085,
+              -37.05594161441115,
+              -40.709805702901974,
+              -47.872168793290044,
+              -52.80188195795803,
+              -54.83741125271513,
+              -56.653017125712715,
+              -61.08661841871103,
+              -69.25847273697492,
+              -75.40982289541547,
+              -84.76529886109492,
+              -92.954226956117
+            ]
+          },
+          {
+            "time": 758,
+            "rpm": 3300,
+            "load": 0.12,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "holdout",
+            "referenceFeatures": [
+              -35.67175953899194,
+              -39.374901185001214,
+              -41.392491950719126,
+              -47.220720344285276,
+              -53.046331745055994,
+              -55.416138638967794,
+              -57.80131251055572,
+              -62.84194643762099,
+              -70.87404396037167,
+              -76.82228740453971,
+              -87.13736838180535,
+              -96.17819550426161
+            ]
+          }
+        ],
+        "specSources": [
+          "https://media.gm.com/content/dam/Media/images/US/Events/AutoShows/2013/SEMA/PerfParts/PerfPartsCatalog/ChevroletPerfPartsCatalog.pdf",
+          "https://en.wikipedia.org/wiki/General_Motors_LS-based_small-block_engine"
+        ],
+        "notes": [
+          "LS7 nominal dimensions use the Chevrolet Performance catalogue; rounded dimensions produce a slightly different displacement.",
+          "Firing order uses GM alternating-bank numbering.",
+          "Pipe dimensions, cam, intake filtering and cabin transfer are not measured."
+        ]
+      }
+    },
+    {
+      "id": "f12",
+      "config": {
+        "kind": "caetech-soundworks",
+        "version": 1,
+        "coreVersion": "studio-research-35",
+        "name": "Ferrari F12berlinetta · F140 FC 6.3 V12 · LAB",
+        "definition": {
+          "schemaVersion": 2,
+          "cylinders": 12,
+          "boreMm": 94,
+          "strokeMm": 75.2,
+          "compression": 13.5,
+          "idle": 900,
+          "redline": 8700,
+          "firingOrder": [
+            1,
+            7,
+            5,
+            11,
+            3,
+            9,
+            6,
+            12,
+            2,
+            8,
+            4,
+            10
+          ],
+          "runnerLengths": [
+            1.212332066403833,
+            1.212332066403833,
+            1.212332066403833,
+            1.212332066403833,
+            1.212332066403833,
+            1.212332066403833,
+            1.212332066403833,
+            1.212332066403833,
+            1.212332066403833,
+            1.212332066403833,
+            1.212332066403833,
+            1.212332066403833
+          ],
+          "runnerDiameter": 0.04348088066113761,
+          "exhaustLength": 1.8,
+          "exhaustDiameter": 0.0762,
+          "exhaustKelvin": 750,
+          "seed": 25,
+          "master": 0.32,
+          "intake": {
+            "enabled": true,
+            "profile": "performance-high",
+            "manifold": "dual",
+            "filter": "cone",
+            "runnerLength": 0.17,
+            "shortLength": 0.16,
+            "runnerDiameter": 0.055,
+            "plenumVolume": 2,
+            "resonance": 0.65,
+            "airAmount": 0.65,
+            "filterDamping": 0.15,
+            "variable": false,
+            "switchRpm": 4500
+          },
+          "components": {
+            "enabled": true,
+            "ecosystem": "manual",
+            "layout": "v",
+            "count": 12,
+            "fuel": "gasoline",
+            "head": "dohc",
+            "valves": 4,
+            "blockMaterial": "aluLight",
+            "headMaterial": "AluStandard",
+            "crankMaterial": "forged",
+            "flatPlane": false,
+            "cam": 0.4,
+            "springs": 0.5,
+            "balance": 0.5,
+            "vvt": "none",
+            "vvl": false,
+            "vvlCam": 0.7,
+            "vvlRpm": 5000,
+            "fuelSystem": "direct",
+            "throttles": "single",
+            "intake": "standard-mid",
+            "intakeSize": 0.5,
+            "header": "race",
+            "headerSize": 0.5,
+            "cat": "three",
+            "muffler1": "straight",
+            "muffler2": "none",
+            "exhaustCount": 1,
+            "bypass": false,
+            "diameterIndex": 19,
+            "autoIdle": false,
+            "rotorR": 105,
+            "rotorE": 15,
+            "rotorB": 80,
+            "useResults": false,
+            "intakeNoise": 45,
+            "exhaustNoise": 60,
+            "reference": "automation-documentation"
+          },
+          "crankshaftProfile": "custom",
+          "fuel": "gasoline",
+          "dieselClatter": 0.7,
+          "benchInertia": 1,
+          "strokes": 4,
+          "wNarrowAngle": 15,
+          "architecture": "v",
+          "bankAngle": 65,
+          "cylinderNumbering": "sequential-banks",
+          "sourceCharacter": "multi",
+          "exhaustProfile": "race",
+          "runnerBaseLength": 0.65,
+          "runnerEqualization": 1,
+          "eventAngles": [
+            0,
+            60,
+            120,
+            180,
+            240,
+            300,
+            360,
+            420,
+            480,
+            540,
+            600,
+            660
+          ],
+          "rotorVolumeCm3": 654,
+          "pulseWidthDegrees": 55,
+          "muffler": 0,
+          "turboType": "none",
+          "turboSize": 1,
+          "superchargerRatio": 2,
+          "superchargerBoostBar": 0.6,
+          "collectorLength": 0.32,
+          "collectorDiameter": 0.08307465752557609,
+          "exhaustTopology": "merged-banks",
+          "bankBalance": 0,
+          "bankMap": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "bankLengths": [
+            0.45,
+            0.55
+          ],
+          "bankDiameters": [
+            0.055,
+            0.055
+          ],
+          "limiter": {
+            "method": "off",
+            "style": "hard",
+            "bandRpm": 250,
+            "hysteresisRpm": 180,
+            "holdMs": 25,
+            "cadenceHz": 0,
+            "depth": 1,
+            "irregularity": 0,
+            "returnMs": 0
+          },
+          "exhaustBends": []
+        },
+        "sound": {
+          "turbo": 0,
+          "relief": 0,
+          "backfire": 0,
+          "reliefStyle": "vented",
+          "dieselReleaseStyle": "chuff",
+          "wastegateStyle": "internal",
+          "wastegate": 0,
+          "wastegateThreshold": 0.15,
+          "flutterStyle": "off",
+          "flutter": 0,
+          "flutterRate": 0.5,
+          "turboTone": 0,
+          "turboAir": 0.5,
+          "superchargerWhine": 0.7,
+          "reliefTone": 0,
+          "reliefDuration": 0.5,
+          "backfireTone": 0,
+          "backfireDuration": 0.5,
+          "backfireRate": 0.5,
+          "wastegateTone": 0
+        },
+        "tone": {
+          "gainDb": 5,
+          "openness": 0.55,
+          "tone": 0.12,
+          "body": 0,
+          "muffle": 0,
+          "roughness": 0,
+          "resonance": 0.35,
+          "presence": 0.3,
+          "variation": 0,
+          "organic": 0.85,
+          "burble": 0
+        },
+        "mixer": {
+          "exhaust": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          },
+          "intake": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          },
+          "turbo": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          },
+          "relief": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          },
+          "backfire": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          },
+          "mechanical": {
+            "gainDb": 0,
+            "mute": false,
+            "solo": false
+          }
+        },
+        "render": {
+          "rpm": 8050,
+          "load": 0.95,
+          "seconds": 3,
+          "releaseAt": null
+        },
+        "lab": {
+          "status": "experimental-reconstruction-not-calibrated",
+          "reference": "https://www.youtube.com/watch?v=6RYity5dRcs",
+          "assumptions": [
+            "Bore, stroke, compression, 65-degree banks and 8700 RPM limit verified in owner manual.",
+            "F140 FC firing order was not verified: existing editor V12 sequence retained as an explicit approximation.",
+            "High-speed cabin reference has strong wind/road contamination; no claim of microphone calibration."
+          ]
+        }
+      },
+      "reference": {
+        "url": "https://www.youtube.com/watch?v=6RYity5dRcs",
+        "points": [
+          {
+            "time": 40.2,
+            "rpm": 7600,
+            "load": 0.95,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "referenceFeatures": [
+              -26.754447415593674,
+              -27.07197197058197,
+              -24.96947970960754,
+              -28.420691078340006,
+              -37.904224885142135,
+              -40.17189405266882,
+              -44.54666581857651,
+              -47.67024392129297,
+              -58.08065292365746,
+              -67.32562828204516,
+              -74.43912251985392,
+              -80.05855088934712
+            ]
+          },
+          {
+            "time": 42,
+            "rpm": 8050,
+            "load": 0.95,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "referenceFeatures": [
+              -31.703210172761448,
+              -32.64546975875028,
+              -35.68671269095573,
+              -31.754237175525862,
+              -33.193636107842515,
+              -40.608085129356304,
+              -44.640024207241694,
+              -48.825716982071654,
+              -54.30970496161591,
+              -65.9415514062896,
+              -72.5664390571272,
+              -78.4938508569469
+            ]
+          },
+          {
+            "time": 46,
+            "rpm": 7820,
+            "load": 0.95,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "holdout",
+            "referenceFeatures": [
+              -21.25627589388929,
+              -22.855135131440658,
+              -28.143344591778444,
+              -28.199180249693608,
+              -31.33520386560912,
+              -39.569222743600314,
+              -42.18755106904557,
+              -49.0343812680677,
+              -56.76652117672255,
+              -66.21595142472518,
+              -72.09700891184175,
+              -77.45829160182163
+            ]
+          }
+        ],
+        "specSources": [
+          "https://di-uploads-development.s3.us-east-1.amazonaws.com/ferrarioffortlauderdale/uploads/2020/05/f12berlinetta.pdf"
+        ],
+        "notes": [
+          "Bore, stroke, compression, 65-degree banks and 8700 RPM limit verified in owner manual.",
+          "F140 FC firing order was not verified: existing editor V12 sequence retained as an explicit approximation.",
+          "High-speed cabin reference has strong wind/road contamination; no claim of microphone calibration."
+        ]
+      }
+    }
+  ]
+}

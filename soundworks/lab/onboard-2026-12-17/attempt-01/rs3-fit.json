@@ -1,0 +1,231 @@
+{
+  "kind": "caetech-soundworks",
+  "version": 1,
+  "coreVersion": "studio-research-35",
+  "name": "Audi RS3 2019 · 2.5 TFSI · ajuste experimental LAB",
+  "definition": {
+    "schemaVersion": 2,
+    "cylinders": 5,
+    "boreMm": 82.5,
+    "strokeMm": 92.8,
+    "compression": 10,
+    "idle": 800,
+    "redline": 6900,
+    "firingOrder": [
+      1,
+      2,
+      4,
+      5,
+      3
+    ],
+    "runnerLengths": [
+      0.5749405532408092,
+      0.4895530532408092,
+      0.4041655532408092,
+      0.3187780532408092,
+      0.2333905532408092
+    ],
+    "runnerDiameter": 0.03482244804858042,
+    "exhaustLength": 1.2412791688790876,
+    "exhaustDiameter": 0.0762,
+    "exhaustKelvin": 750,
+    "seed": 25,
+    "master": 0.32,
+    "intake": {
+      "enabled": true,
+      "profile": "custom",
+      "manifold": "single",
+      "filter": "panel",
+      "runnerLength": 0.22267367622919892,
+      "shortLength": 0.12056605832867479,
+      "runnerDiameter": 0.045,
+      "plenumVolume": 2.975456850484373,
+      "resonance": 0.1,
+      "airAmount": 0.35,
+      "filterDamping": 0.5,
+      "variable": false,
+      "switchRpm": 4500
+    },
+    "components": {
+      "enabled": true,
+      "ecosystem": "manual",
+      "layout": "inline",
+      "count": 5,
+      "fuel": "gasoline",
+      "head": "dohc",
+      "valves": 4,
+      "blockMaterial": "aluLight",
+      "headMaterial": "AluStandard",
+      "crankMaterial": "forged",
+      "flatPlane": false,
+      "cam": 0.4,
+      "springs": 0.5,
+      "balance": 0.5,
+      "vvt": "none",
+      "vvl": false,
+      "vvlCam": 0.7,
+      "vvlRpm": 5000,
+      "fuelSystem": "direct",
+      "throttles": "single",
+      "intake": "standard-mid",
+      "intakeSize": 0.5,
+      "header": "turbo-cast",
+      "headerSize": 0.5,
+      "cat": "three",
+      "muffler1": "straight",
+      "muffler2": "none",
+      "exhaustCount": 1,
+      "bypass": false,
+      "diameterIndex": 19,
+      "autoIdle": false,
+      "rotorR": 105,
+      "rotorE": 15,
+      "rotorB": 80,
+      "useResults": false,
+      "intakeNoise": 45,
+      "exhaustNoise": 60,
+      "reference": "automation-documentation"
+    },
+    "crankshaftProfile": "custom",
+    "fuel": "gasoline",
+    "dieselClatter": 0.7,
+    "benchInertia": 1,
+    "strokes": 4,
+    "wNarrowAngle": 15,
+    "architecture": "inline",
+    "bankAngle": 0,
+    "cylinderNumbering": "alternating",
+    "sourceCharacter": "line",
+    "exhaustProfile": "custom",
+    "runnerBaseLength": 0.19544055324080922,
+    "runnerEqualization": 0.1,
+    "eventAngles": [
+      0,
+      144,
+      288,
+      432,
+      576
+    ],
+    "rotorVolumeCm3": 654,
+    "pulseWidthDegrees": 45,
+    "muffler": 0,
+    "turboType": "single",
+    "turboSize": 1,
+    "superchargerRatio": 2,
+    "superchargerBoostBar": 0.6,
+    "collectorLength": 0.12,
+    "collectorDiameter": 0.06073498156407297,
+    "exhaustTopology": "shared",
+    "bankBalance": 0,
+    "bankMap": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "bankLengths": [
+      0.45,
+      0.55
+    ],
+    "bankDiameters": [
+      0.055,
+      0.055
+    ],
+    "limiter": {
+      "method": "off",
+      "style": "hard",
+      "bandRpm": 250,
+      "hysteresisRpm": 180,
+      "holdMs": 25,
+      "cadenceHz": 0,
+      "depth": 1,
+      "irregularity": 0,
+      "returnMs": 0
+    },
+    "exhaustBends": []
+  },
+  "sound": {
+    "turbo": 0.35,
+    "relief": 0.5,
+    "backfire": 0,
+    "reliefStyle": "vented",
+    "dieselReleaseStyle": "chuff",
+    "wastegateStyle": "internal",
+    "wastegate": 0,
+    "wastegateThreshold": 0.15,
+    "flutterStyle": "off",
+    "flutter": 0,
+    "flutterRate": 0.5,
+    "turboTone": 0,
+    "turboAir": 0.5,
+    "superchargerWhine": 0.7,
+    "reliefTone": 0,
+    "reliefDuration": 0.5,
+    "backfireTone": 0,
+    "backfireDuration": 0.5,
+    "backfireRate": 0.5,
+    "wastegateTone": 0
+  },
+  "tone": {
+    "gainDb": 5,
+    "openness": 0.557232647051569,
+    "tone": 0.8,
+    "body": 0.4513315956480801,
+    "muffle": 0.2444544738793047,
+    "roughness": 0,
+    "resonance": 0.31004385529435236,
+    "presence": -0.7893823113292456,
+    "variation": 0,
+    "organic": 0.35,
+    "burble": 0
+  },
+  "mixer": {
+    "exhaust": {
+      "gainDb": 0,
+      "mute": false,
+      "solo": false
+    },
+    "intake": {
+      "gainDb": -3.3948547143398176,
+      "mute": false,
+      "solo": false
+    },
+    "turbo": {
+      "gainDb": 0,
+      "mute": false,
+      "solo": false
+    },
+    "relief": {
+      "gainDb": 0,
+      "mute": false,
+      "solo": false
+    },
+    "backfire": {
+      "gainDb": 0,
+      "mute": false,
+      "solo": false
+    },
+    "mechanical": {
+      "gainDb": 0,
+      "mute": false,
+      "solo": false
+    }
+  },
+  "render": {
+    "rpm": 2220,
+    "load": 0.75,
+    "seconds": 3,
+    "releaseAt": null
+  },
+  "lab": {
+    "status": "experimental-reconstruction-not-calibrated",
+    "reference": "https://www.youtube.com/watch?v=aeRRfDs0sWw",
+    "assumptions": [
+      "Specifications describe the 8V 2.5 TFSI family; individual vehicle condition/modifications not independently certified.",
+      "Limiter 6900 RPM follows the video description; not ECU telemetry.",
+      "Firing order supported by Audi documentation; pipe dimensions, cam and filter are estimates."
+    ],
+    "fit": "bounded spectral-shape search with existing controls; not a physical calibration"
+  }
+}

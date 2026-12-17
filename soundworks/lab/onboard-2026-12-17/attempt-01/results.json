@@ -1,0 +1,908 @@
+{
+  "schema": 1,
+  "coreVersion": "studio-research-35",
+  "status": "experimental-measurements-not-listening-approval",
+  "method": "Short-window normalized spectral-envelope fitting. Gain-invariant; NOT a realism score, acoustic calibration or listening approval.",
+  "referenceMediaIncluded": false,
+  "heldOutPointCountPerEngine": 1,
+  "search": {
+    "seed": "0x19f12abc",
+    "coarseCandidates": 32,
+    "localCandidates": 24
+  },
+  "limitations": [
+    "RPM inferred from audio orders with visual plausibility checks, not synchronized telemetry.",
+    "Load assumed; no measured throttle or torque.",
+    "Cabin, binaural microphones, wind, road and codec are mixed in references.",
+    "Overlapping broad frequency bands are not independent, LUFS, harmonic order tracking or a fidelity percentage.",
+    "Validation point is from the same recording; no independent-recording validation.",
+    "Timing and firing-order uncertainty are retained in each case notes.",
+    "Only existing controls are changed; no cabin convolution, sample reuse or DSP fixes."
+  ],
+  "cases": [
+    {
+      "id": "rs3",
+      "reference": {
+        "url": "https://www.youtube.com/watch?v=aeRRfDs0sWw",
+        "points": [
+          {
+            "time": 392.2,
+            "rpm": 2050,
+            "load": 0.65,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "referenceFeatures": [
+              -44.787901094295954,
+              -51.296934515308834,
+              -53.981846002031936,
+              -61.01549190159113,
+              -66.83006508889947,
+              -72.9253830810943,
+              -78.5690062727876,
+              -80.9319238820442,
+              -85.10294574384443,
+              -89.646862710225,
+              -94.34168543945431,
+              -100.24226816172089
+            ]
+          },
+          {
+            "time": 394,
+            "rpm": 2220,
+            "load": 0.75,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "referenceFeatures": [
+              -31.073253934783672,
+              -31.02255081883703,
+              -31.561626198840386,
+              -38.56265719060181,
+              -51.42961153875835,
+              -55.22588033658696,
+              -62.70106964641841,
+              -68.83258578564799,
+              -76.45379793622466,
+              -79.23161601981627,
+              -83.65088629978547,
+              -89.37376766257094
+            ]
+          },
+          {
+            "time": 396,
+            "rpm": 3300,
+            "load": 0.8,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "holdout",
+            "referenceFeatures": [
+              -25.336622354056626,
+              -27.13428411166134,
+              -32.615543506979954,
+              -34.282571050635035,
+              -45.01052918500924,
+              -47.37220657540214,
+              -51.76818788163261,
+              -56.97391456272041,
+              -64.31838723678132,
+              -69.06607157758366,
+              -75.24856375066747,
+              -84.90343458745633
+            ]
+          }
+        ],
+        "specSources": [
+          "https://www.australiancar.reviews/_pdfs/Audi_RS3Sedan_8VS_TechnicalData_201706.pdf",
+          "https://www.audi.com/en/high-performance-redefined-audi-rs-3-sportback-and-rs-3-sedan-14310/download"
+        ],
+        "notes": [
+          "Specifications describe the 8V 2.5 TFSI family; individual vehicle condition/modifications not independently certified.",
+          "Limiter 6900 RPM follows the video description; not ECU telemetry.",
+          "Firing order supported by Audi documentation; pipe dimensions, cam and filter are estimates."
+        ]
+      },
+      "baselineTrain": {
+        "score": 4.829212825467199,
+        "measurements": [
+          {
+            "time": 392.2,
+            "rpm": 2050,
+            "load": 0.65,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "distanceDb": 4.275299917387707,
+            "features": [
+              -54.27650564564687,
+              -55.72533316566667,
+              -63.15108897944786,
+              -64.15696289579508,
+              -68.34839160166565,
+              -71.22988717740473,
+              -75.71249669543684,
+              -80.47786443391594,
+              -87.61287086062859,
+              -94.58403033783073,
+              -103.42714841919141,
+              -111.88997089929276
+            ],
+            "peak": 0.01978537985201734,
+            "rms": 0.006833396113002235,
+            "limitedFraction": 0
+          },
+          {
+            "time": 394,
+            "rpm": 2220,
+            "load": 0.75,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "distanceDb": 5.3831257335466915,
+            "features": [
+              -56.239479537641216,
+              -56.56873998859475,
+              -56.94387618701755,
+              -62.4053685342632,
+              -66.24245145762562,
+              -69.78833702738815,
+              -73.70211415871233,
+              -78.15857137764064,
+              -84.31889971301513,
+              -91.38129712073373,
+              -101.16081332584892,
+              -109.1553433370226
+            ],
+            "peak": 0.02050215885033288,
+            "rms": 0.006567926394726974,
+            "limitedFraction": 0
+          }
+        ]
+      },
+      "optimizedTrain": {
+        "score": 2.9226078363467884,
+        "measurements": [
+          {
+            "time": 392.2,
+            "rpm": 2050,
+            "load": 0.65,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "distanceDb": 2.190220801802863,
+            "features": [
+              -54.43991978935456,
+              -55.551846250692094,
+              -59.96526617077993,
+              -62.34622281487978,
+              -72.80484007955198,
+              -80.2256266220683,
+              -83.99533017667565,
+              -87.2017639430565,
+              -91.27209862012079,
+              -95.94833471043873,
+              -104.43919899067163,
+              -112.04982910049877
+            ],
+            "peak": 0.022605125352543935,
+            "rms": 0.00875832028136708,
+            "limitedFraction": 0
+          },
+          {
+            "time": 394,
+            "rpm": 2220,
+            "load": 0.75,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "distanceDb": 3.654994870890714,
+            "features": [
+              -51.55679219958493,
+              -53.921623119560095,
+              -54.3614970960663,
+              -61.25429892278283,
+              -68.265298185082,
+              -78.78487456479878,
+              -82.54735060086759,
+              -85.537255592076,
+              -88.85900938629725,
+              -93.62360402707853,
+              -101.75746703017253,
+              -109.67559438654345
+            ],
+            "peak": 0.025626765809033104,
+            "rms": 0.009404622462838918,
+            "limitedFraction": 0
+          }
+        ]
+      },
+      "baselineTest": {
+        "score": 2.824935287874064,
+        "measurements": [
+          {
+            "time": 396,
+            "rpm": 3300,
+            "load": 0.8,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "holdout",
+            "distanceDb": 2.824935287874064,
+            "features": [
+              -52.72655644039474,
+              -53.81479096557945,
+              -57.25787213767618,
+              -58.231718129159134,
+              -63.32950556437021,
+              -66.60034718860501,
+              -71.03729770998008,
+              -75.14683506365903,
+              -79.78531711384423,
+              -85.8746492417352,
+              -94.88146409581208,
+              -103.46123691318499
+            ],
+            "peak": 0.01836713375672958,
+            "rms": 0.007836911000098175,
+            "limitedFraction": 0
+          }
+        ]
+      },
+      "optimizedTest": {
+        "score": 3.6785528800681053,
+        "measurements": [
+          {
+            "time": 396,
+            "rpm": 3300,
+            "load": 0.8,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "holdout",
+            "distanceDb": 3.6785528800681053,
+            "features": [
+              -56.40624826800847,
+              -56.813245030551045,
+              -57.09105142420951,
+              -57.28071198356062,
+              -62.112407275943625,
+              -70.02212183009848,
+              -80.249968657302,
+              -83.71566677522786,
+              -85.9885434669371,
+              -89.96315587554872,
+              -96.7137358533704,
+              -103.68889804115813
+            ],
+            "peak": 0.017483639183815458,
+            "rms": 0.0066500010921335465,
+            "limitedFraction": 0
+          }
+        ]
+      },
+      "audition": {
+        "seconds": 8,
+        "sampleRate": 48000,
+        "bits": 24,
+        "commonGainForBoth": 6.4,
+        "gainNote": "Same monitor-style gain for baseline and fit; not reference loudness matching. Not included in imported JSON.",
+        "trajectory": "0-.7s idle; .7-5.2s rise to 90% redline at assumed load .85; 5.2-8s coast at .12. Illustrative, not reference telemetry."
+      },
+      "interpretation": "Lower training spectral error but higher held-out error. Do not promote the fit as an improvement. Lower pulse-width and organic bounds, upper tone bound reached."
+    },
+    {
+      "id": "z06",
+      "reference": {
+        "url": "https://www.youtube.com/watch?v=9anzLW4oGBY",
+        "points": [
+          {
+            "time": 753,
+            "rpm": 3500,
+            "load": 0.35,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "referenceFeatures": [
+              -30.946823606699514,
+              -29.89822804358843,
+              -33.578677156041,
+              -44.255498619195706,
+              -47.24377827042719,
+              -47.74683943540694,
+              -51.61922901060385,
+              -61.9112750782724,
+              -68.85483194652734,
+              -74.96928346197073,
+              -82.66004006542806,
+              -90.28869516711927
+            ]
+          },
+          {
+            "time": 756,
+            "rpm": 3540,
+            "load": 0.15,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "referenceFeatures": [
+              -33.50768198461085,
+              -37.05594161441115,
+              -40.709805702901974,
+              -47.872168793290044,
+              -52.80188195795803,
+              -54.83741125271513,
+              -56.653017125712715,
+              -61.08661841871103,
+              -69.25847273697492,
+              -75.40982289541547,
+              -84.76529886109492,
+              -92.954226956117
+            ]
+          },
+          {
+            "time": 758,
+            "rpm": 3300,
+            "load": 0.12,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "holdout",
+            "referenceFeatures": [
+              -35.67175953899194,
+              -39.374901185001214,
+              -41.392491950719126,
+              -47.220720344285276,
+              -53.046331745055994,
+              -55.416138638967794,
+              -57.80131251055572,
+              -62.84194643762099,
+              -70.87404396037167,
+              -76.82228740453971,
+              -87.13736838180535,
+              -96.17819550426161
+            ]
+          }
+        ],
+        "specSources": [
+          "https://media.gm.com/content/dam/Media/images/US/Events/AutoShows/2013/SEMA/PerfParts/PerfPartsCatalog/ChevroletPerfPartsCatalog.pdf",
+          "https://en.wikipedia.org/wiki/General_Motors_LS-based_small-block_engine"
+        ],
+        "notes": [
+          "LS7 nominal dimensions use the Chevrolet Performance catalogue; rounded dimensions produce a slightly different displacement.",
+          "Firing order uses GM alternating-bank numbering.",
+          "Pipe dimensions, cam, intake filtering and cabin transfer are not measured."
+        ]
+      },
+      "baselineTrain": {
+        "score": 4.587075960964538,
+        "measurements": [
+          {
+            "time": 753,
+            "rpm": 3500,
+            "load": 0.35,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "distanceDb": 5.551709333292973,
+            "features": [
+              -63.766493000784614,
+              -58.07765376128775,
+              -59.18776758692975,
+              -61.25241505546938,
+              -62.460631032227816,
+              -67.21586511032986,
+              -69.82063091356046,
+              -73.28107240612002,
+              -78.07637213780748,
+              -84.71863733778989,
+              -92.44954880888288,
+              -101.5238004517108
+            ],
+            "peak": 0.02031669235354804,
+            "rms": 0.00602401023045619,
+            "limitedFraction": 0
+          },
+          {
+            "time": 756,
+            "rpm": 3540,
+            "load": 0.15,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "distanceDb": 3.6224425886361025,
+            "features": [
+              -67.91084327591551,
+              -62.57294239253427,
+              -62.685331608377,
+              -64.81883602461595,
+              -66.7975480278004,
+              -70.35456571402563,
+              -72.9156644890658,
+              -76.67151617312126,
+              -82.98598919004365,
+              -89.34568626556108,
+              -97.28705709391369,
+              -106.2926936138477
+            ],
+            "peak": 0.014413752153089722,
+            "rms": 0.003738765111904265,
+            "limitedFraction": 0
+          }
+        ]
+      },
+      "optimizedTrain": {
+        "score": 2.1193558865050623,
+        "measurements": [
+          {
+            "time": 753,
+            "rpm": 3500,
+            "load": 0.35,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "distanceDb": 2.7622301627747015,
+            "features": [
+              -54.96544304729325,
+              -52.78365462381859,
+              -56.17289800269468,
+              -64.94983947623322,
+              -65.38325353761003,
+              -70.93169673370915,
+              -75.20683611453586,
+              -78.47326558764232,
+              -85.57533382461321,
+              -93.08062646407542,
+              -100.86498521772327,
+              -109.73255610902527
+            ],
+            "peak": 0.0146243782732177,
+            "rms": 0.007623266005452594,
+            "limitedFraction": 0
+          },
+          {
+            "time": 756,
+            "rpm": 3540,
+            "load": 0.15,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "distanceDb": 1.476481610235423,
+            "features": [
+              -59.19607301027411,
+              -57.46471980067297,
+              -61.04356308427985,
+              -69.66039330061253,
+              -70.6249950131135,
+              -76.48303211859172,
+              -78.90837834277407,
+              -82.43394862800133,
+              -88.77323494037093,
+              -96.12877173137663,
+              -104.8606461757409,
+              -114.93010605035244
+            ],
+            "peak": 0.009294692412478957,
+            "rms": 0.004437252928962539,
+            "limitedFraction": 0
+          }
+        ]
+      },
+      "baselineTest": {
+        "score": 3.6833706398710278,
+        "measurements": [
+          {
+            "time": 758,
+            "rpm": 3300,
+            "load": 0.12,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "holdout",
+            "distanceDb": 3.6833706398710278,
+            "features": [
+              -67.65732189131312,
+              -60.211783904874274,
+              -61.956218756572035,
+              -67.83270171149556,
+              -67.79475496056223,
+              -71.20167357490021,
+              -74.63825752298644,
+              -78.46498988829292,
+              -83.47622937977823,
+              -90.26262383498013,
+              -97.84264513357331,
+              -106.66274884315999
+            ],
+            "peak": 0.013601613341038585,
+            "rms": 0.003682490635302187,
+            "limitedFraction": 0
+          }
+        ]
+      },
+      "optimizedTest": {
+        "score": 1.868460931507054,
+        "measurements": [
+          {
+            "time": 758,
+            "rpm": 3300,
+            "load": 0.12,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "holdout",
+            "distanceDb": 1.868460931507054,
+            "features": [
+              -62.26181286075387,
+              -58.50731686011795,
+              -61.28653135442185,
+              -73.55056383979868,
+              -72.43478212135155,
+              -74.79033451290304,
+              -78.65794662243536,
+              -83.31230844166703,
+              -90.68600414757228,
+              -96.85751075518135,
+              -106.47475694594897,
+              -115.98937800351472
+            ],
+            "peak": 0.010065665360651774,
+            "rms": 0.00403889000188443,
+            "limitedFraction": 0
+          }
+        ]
+      },
+      "audition": {
+        "seconds": 8,
+        "sampleRate": 48000,
+        "bits": 24,
+        "commonGainForBoth": 6.4,
+        "gainNote": "Same monitor-style gain for baseline and fit; not reference loudness matching. Not included in imported JSON.",
+        "trajectory": "0-.7s idle; .7-5.2s rise to 90% redline at assumed load .85; 5.2-8s coast at .12. Illustrative, not reference telemetry."
+      },
+      "interpretation": "Both training and held-out spectral error lower. Long runner-length upper bound reached; may compensate cabin/microphone rather than actual hardware. Not listening-approved."
+    },
+    {
+      "id": "f12",
+      "reference": {
+        "url": "https://www.youtube.com/watch?v=6RYity5dRcs",
+        "points": [
+          {
+            "time": 40.2,
+            "rpm": 7600,
+            "load": 0.95,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "referenceFeatures": [
+              -26.754447415593674,
+              -27.07197197058197,
+              -24.96947970960754,
+              -28.420691078340006,
+              -37.904224885142135,
+              -40.17189405266882,
+              -44.54666581857651,
+              -47.67024392129297,
+              -58.08065292365746,
+              -67.32562828204516,
+              -74.43912251985392,
+              -80.05855088934712
+            ]
+          },
+          {
+            "time": 42,
+            "rpm": 8050,
+            "load": 0.95,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "referenceFeatures": [
+              -31.703210172761448,
+              -32.64546975875028,
+              -35.68671269095573,
+              -31.754237175525862,
+              -33.193636107842515,
+              -40.608085129356304,
+              -44.640024207241694,
+              -48.825716982071654,
+              -54.30970496161591,
+              -65.9415514062896,
+              -72.5664390571272,
+              -78.4938508569469
+            ]
+          },
+          {
+            "time": 46,
+            "rpm": 7820,
+            "load": 0.95,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "holdout",
+            "referenceFeatures": [
+              -21.25627589388929,
+              -22.855135131440658,
+              -28.143344591778444,
+              -28.199180249693608,
+              -31.33520386560912,
+              -39.569222743600314,
+              -42.18755106904557,
+              -49.0343812680677,
+              -56.76652117672255,
+              -66.21595142472518,
+              -72.09700891184175,
+              -77.45829160182163
+            ]
+          }
+        ],
+        "specSources": [
+          "https://di-uploads-development.s3.us-east-1.amazonaws.com/ferrarioffortlauderdale/uploads/2020/05/f12berlinetta.pdf"
+        ],
+        "notes": [
+          "Bore, stroke, compression, 65-degree banks and 8700 RPM limit verified in owner manual.",
+          "F140 FC firing order was not verified: existing editor V12 sequence retained as an explicit approximation.",
+          "High-speed cabin reference has strong wind/road contamination; no claim of microphone calibration."
+        ]
+      },
+      "baselineTrain": {
+        "score": 10.85104103850625,
+        "measurements": [
+          {
+            "time": 40.2,
+            "rpm": 7600,
+            "load": 0.95,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "distanceDb": 11.844662189632553,
+            "features": [
+              -74.53656799609233,
+              -66.33034551051382,
+              -66.20861749199477,
+              -62.82706989675066,
+              -63.38016017113024,
+              -57.85265244378019,
+              -56.55697111732919,
+              -60.34422192952534,
+              -67.52426846032849,
+              -70.14736346646805,
+              -76.4279785316023,
+              -83.15860350251344
+            ],
+            "peak": 0.030632303613253545,
+            "rms": 0.010777529062305074,
+            "limitedFraction": 0
+          },
+          {
+            "time": 42,
+            "rpm": 8050,
+            "load": 0.95,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "distanceDb": 9.857419887379944,
+            "features": [
+              -79.09795099839468,
+              -69.53034000222044,
+              -69.22496634194859,
+              -53.03403790575868,
+              -54.51613282845088,
+              -52.38195643837612,
+              -53.612663581180115,
+              -64.7929808800771,
+              -64.8115430263106,
+              -66.60489106086696,
+              -76.8957560962461,
+              -80.70029013551574
+            ],
+            "peak": 0.04590784650023213,
+            "rms": 0.01681921827450714,
+            "limitedFraction": 0
+          }
+        ]
+      },
+      "optimizedTrain": {
+        "score": 5.238147206312586,
+        "measurements": [
+          {
+            "time": 40.2,
+            "rpm": 7600,
+            "load": 0.95,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "distanceDb": 6.416582679037402,
+            "features": [
+              -59.67492040268118,
+              -58.24623239895686,
+              -58.89081197286956,
+              -56.016128924116515,
+              -57.793502928585255,
+              -55.59810822008761,
+              -56.707576668623716,
+              -63.91877084191974,
+              -68.93008590505494,
+              -79.97212176246549,
+              -86.76868236207446,
+              -96.55754323895606
+            ],
+            "peak": 0.038162199417875395,
+            "rms": 0.012518028236439485,
+            "limitedFraction": 0
+          },
+          {
+            "time": 42,
+            "rpm": 8050,
+            "load": 0.95,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "train",
+            "distanceDb": 4.059711733587771,
+            "features": [
+              -62.974890637247576,
+              -57.82765458404665,
+              -56.85686707325783,
+              -48.87426070731334,
+              -50.62869397091198,
+              -54.968007043433865,
+              -56.311352549099695,
+              -68.03828251284096,
+              -73.78205660893157,
+              -76.55954791764354,
+              -87.97578597771835,
+              -94.76397554704266
+            ],
+            "peak": 0.04658680889733341,
+            "rms": 0.017773581916843847,
+            "limitedFraction": 0
+          }
+        ]
+      },
+      "baselineTest": {
+        "score": 11.97248951895563,
+        "measurements": [
+          {
+            "time": 46,
+            "rpm": 7820,
+            "load": 0.95,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "holdout",
+            "distanceDb": 11.97248951895563,
+            "features": [
+              -74.98181881640657,
+              -67.97012147232164,
+              -67.96455563456884,
+              -56.929700582033874,
+              -58.44358071403605,
+              -58.2396667848719,
+              -55.13846160925037,
+              -57.189718679147944,
+              -64.33623387374963,
+              -71.42454056465125,
+              -75.41682010203401,
+              -83.40833524514544
+            ],
+            "peak": 0.031002397601146245,
+            "rms": 0.013867759702046283,
+            "limitedFraction": 0
+          }
+        ]
+      },
+      "optimizedTest": {
+        "score": 4.811590325000914,
+        "measurements": [
+          {
+            "time": 46,
+            "rpm": 7820,
+            "load": 0.95,
+            "rpmStatus": "acoustic-order-estimate; not synchronized telemetry",
+            "loadStatus": "assumed; not measured",
+            "role": "holdout",
+            "distanceDb": 4.811590325000914,
+            "features": [
+              -57.234550092691194,
+              -56.029510311639655,
+              -58.43258641446104,
+              -50.76812337401237,
+              -52.42059337087991,
+              -57.00681413987862,
+              -57.57776682938233,
+              -64.55517553454536,
+              -73.72420117887158,
+              -81.14332071493061,
+              -88.63072024678317,
+              -94.7067530742413
+            ],
+            "peak": 0.038789183218977764,
+            "rms": 0.014722084353581844,
+            "limitedFraction": 0
+          }
+        ]
+      },
+      "audition": {
+        "seconds": 8,
+        "sampleRate": 48000,
+        "bits": 24,
+        "commonGainForBoth": 6.4,
+        "gainNote": "Same monitor-style gain for baseline and fit; not reference loudness matching. Not included in imported JSON.",
+        "trajectory": "0-.7s idle; .7-5.2s rise to 90% redline at assumed load .85; 5.2-8s coast at .12. Illustrative, not reference telemetry."
+      },
+      "interpretation": "Spectral error lower, but reference is wind-contaminated and exact F140 firing order unverified. No conclusion of engine fidelity."
+    }
+  ],
+  "generatedFiles": [
+    {
+      "name": "f12-baseline.json",
+      "sha256": "8491bdb81ca7014a07affef2bbb6365bdb4754f949d13ec8405ad2dcedd95d7e"
+    },
+    {
+      "name": "f12-baseline.wav",
+      "sha256": "c2bcc85b4d1460c7581f9cdfc406e768cf309c96f2b88776abb1561189f05346"
+    },
+    {
+      "name": "f12-fit.json",
+      "sha256": "bac971d717ad2013c60e821801da48b1eddedab9c4cdef402394a2f680698d53"
+    },
+    {
+      "name": "f12-fit.wav",
+      "sha256": "ccb8faf4ca4a91d6fce82c18fe3f68b615f95b3b248e309698d69180ab1f4681"
+    },
+    {
+      "name": "rs3-baseline.json",
+      "sha256": "9fc7b5b8320fea9f49cf99a7efbce3deb007e9614addd75f219a05ca29512438"
+    },
+    {
+      "name": "rs3-baseline.wav",
+      "sha256": "0bf2e554972d84f2ed890e79f6b98d3bbdffb2bc452a13d51ab3d0490cab8cfb"
+    },
+    {
+      "name": "rs3-fit.json",
+      "sha256": "6329035ac1ef0e5435d732f35d5b971d6bdf72726a4378a96b4c2f46feb125c0"
+    },
+    {
+      "name": "rs3-fit.wav",
+      "sha256": "48fa621f5e18cd39de1ece43057093f1150b716ee4be7b35f8681dd06205f5ea"
+    },
+    {
+      "name": "z06-baseline.json",
+      "sha256": "fe29ae7616b6e3e50610efd619ecc34a89b55a2f6b55ad6b879229c5a0d0b465"
+    },
+    {
+      "name": "z06-baseline.wav",
+      "sha256": "f8148d5d9d4f65ffe80c09e988b5a9645957c2eb9a872132a71b837507a058ef"
+    },
+    {
+      "name": "z06-fit.json",
+      "sha256": "8107315a17f469aacca1b07ac3057100930647cb5291f3a4527680f51d30c1ab"
+    },
+    {
+      "name": "z06-fit.wav",
+      "sha256": "9a8d8e5f6723a107a533f2126c04923c6c2f3defcf1ed593ed8c2bd728f0307c"
+    }
+  ],
+  "referenceScreening": {
+    "f12": {
+      "excludedVideoWindowsSeconds": [
+        [
+          20,
+          35
+        ],
+        [
+          368,
+          380
+        ]
+      ],
+      "excludedReason": "Exterior shots confirmed visually; not onboard.",
+      "tachPlausibilityOnlySeconds": [
+        126
+      ],
+      "fittedWindowWarning": "40-46s onboard contains substantial wind/road energy. Exploratory target, unsuitable for absolute engine fidelity ranking."
+    },
+    "rs3": {
+      "speechScreening": "English automatic captions used only to avoid annotated speech intervals; not a guarantee of speech absence.",
+      "tachPlausibilityOnlySeconds": [
+        394
+      ]
+    },
+    "z06": {
+      "speechScreening": "English automatic captions; 752.2-763.8s selected as a speech-gap candidate.",
+      "tachPlausibilityOnlySeconds": [
+        756
+      ]
+    }
+  }
+}

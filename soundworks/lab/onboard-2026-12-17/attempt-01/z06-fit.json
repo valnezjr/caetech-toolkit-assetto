@@ -1,0 +1,243 @@
+{
+  "kind": "caetech-soundworks",
+  "version": 1,
+  "coreVersion": "studio-research-35",
+  "name": "Corvette Z06 2007 · LS7 7.0 V8 · ajuste experimental LAB",
+  "definition": {
+    "schemaVersion": 2,
+    "cylinders": 8,
+    "boreMm": 104.8,
+    "strokeMm": 101.6,
+    "compression": 11,
+    "idle": 750,
+    "redline": 7000,
+    "firingOrder": [
+      1,
+      8,
+      7,
+      2,
+      6,
+      5,
+      4,
+      3
+    ],
+    "runnerLengths": [
+      1.1767834051219845,
+      1.1893834051219845,
+      1.095692459979793,
+      1.108292459979793,
+      1.0199910095182958,
+      1.0325910095182957,
+      0.9762119911562654,
+      0.9888119911562654
+    ],
+    "runnerDiameter": 0.050309693529764436,
+    "exhaustLength": 2.8088188069933095,
+    "exhaustDiameter": 0.0762,
+    "exhaustKelvin": 750,
+    "seed": 25,
+    "master": 0.32,
+    "intake": {
+      "enabled": true,
+      "profile": "custom",
+      "manifold": "single",
+      "filter": "cone",
+      "runnerLength": 0.23600787470937887,
+      "shortLength": 0.16,
+      "runnerDiameter": 0.05,
+      "plenumVolume": 4.291179663994978,
+      "resonance": 0.4243716494426596,
+      "airAmount": 0.55,
+      "filterDamping": 0.25,
+      "variable": false,
+      "switchRpm": 4500
+    },
+    "components": {
+      "enabled": true,
+      "ecosystem": "manual",
+      "layout": "v",
+      "count": 8,
+      "fuel": "gasoline",
+      "head": "ohv",
+      "valves": 2,
+      "blockMaterial": "aluLight",
+      "headMaterial": "AluStandard",
+      "crankMaterial": "forged",
+      "flatPlane": false,
+      "cam": 0.4,
+      "springs": 0.5,
+      "balance": 0.5,
+      "vvt": "none",
+      "vvl": false,
+      "vvlCam": 0.7,
+      "vvlRpm": 5000,
+      "fuelSystem": "multi",
+      "throttles": "single",
+      "intake": "standard-mid",
+      "intakeSize": 0.5,
+      "header": "tube",
+      "headerSize": 0.5,
+      "cat": "three",
+      "muffler1": "straight",
+      "muffler2": "none",
+      "exhaustCount": 2,
+      "bypass": false,
+      "diameterIndex": 19,
+      "autoIdle": false,
+      "rotorR": 105,
+      "rotorE": 15,
+      "rotorB": 80,
+      "useResults": false,
+      "intakeNoise": 45,
+      "exhaustNoise": 60,
+      "reference": "automation-documentation"
+    },
+    "crankshaftProfile": "custom",
+    "fuel": "gasoline",
+    "dieselClatter": 0.7,
+    "benchInertia": 1,
+    "strokes": 4,
+    "wNarrowAngle": 15,
+    "architecture": "v",
+    "bankAngle": 90,
+    "cylinderNumbering": "alternating",
+    "sourceCharacter": "standard",
+    "exhaustProfile": "custom",
+    "runnerBaseLength": 0.8,
+    "runnerEqualization": 0.3,
+    "eventAngles": [
+      0,
+      90,
+      180,
+      270,
+      360,
+      450,
+      540,
+      630
+    ],
+    "rotorVolumeCm3": 654,
+    "pulseWidthDegrees": 107.44996691945803,
+    "muffler": 0,
+    "turboType": "none",
+    "turboSize": 1,
+    "superchargerRatio": 2,
+    "superchargerBoostBar": 0.6,
+    "collectorLength": 0.18,
+    "collectorDiameter": 0.07848312190643253,
+    "exhaustTopology": "dual-bank",
+    "bankBalance": -0.5,
+    "bankMap": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "bankLengths": [
+      0.45,
+      0.55
+    ],
+    "bankDiameters": [
+      0.055,
+      0.055
+    ],
+    "limiter": {
+      "method": "off",
+      "style": "hard",
+      "bandRpm": 250,
+      "hysteresisRpm": 180,
+      "holdMs": 25,
+      "cadenceHz": 0,
+      "depth": 1,
+      "irregularity": 0,
+      "returnMs": 0
+    },
+    "exhaustBends": []
+  },
+  "sound": {
+    "turbo": 0,
+    "relief": 0,
+    "backfire": 0,
+    "reliefStyle": "vented",
+    "dieselReleaseStyle": "chuff",
+    "wastegateStyle": "internal",
+    "wastegate": 0,
+    "wastegateThreshold": 0.15,
+    "flutterStyle": "off",
+    "flutter": 0,
+    "flutterRate": 0.5,
+    "turboTone": 0,
+    "turboAir": 0.5,
+    "superchargerWhine": 0.7,
+    "reliefTone": 0,
+    "reliefDuration": 0.5,
+    "backfireTone": 0,
+    "backfireDuration": 0.5,
+    "backfireRate": 0.5,
+    "wastegateTone": 0
+  },
+  "tone": {
+    "gainDb": 5,
+    "openness": 0.6464896786259487,
+    "tone": -0.1078781653195619,
+    "body": 0,
+    "muffle": 0.23333561282255688,
+    "roughness": 0,
+    "resonance": 0.19785071833408438,
+    "presence": 0.43579441486625,
+    "variation": 0,
+    "organic": 0.5469153811386785,
+    "burble": 0
+  },
+  "mixer": {
+    "exhaust": {
+      "gainDb": 0,
+      "mute": false,
+      "solo": false
+    },
+    "intake": {
+      "gainDb": 0.08270404486983185,
+      "mute": false,
+      "solo": false
+    },
+    "turbo": {
+      "gainDb": 0,
+      "mute": false,
+      "solo": false
+    },
+    "relief": {
+      "gainDb": 0,
+      "mute": false,
+      "solo": false
+    },
+    "backfire": {
+      "gainDb": 0,
+      "mute": false,
+      "solo": false
+    },
+    "mechanical": {
+      "gainDb": 0,
+      "mute": false,
+      "solo": false
+    }
+  },
+  "render": {
+    "rpm": 3540,
+    "load": 0.15,
+    "seconds": 3,
+    "releaseAt": null
+  },
+  "lab": {
+    "status": "experimental-reconstruction-not-calibrated",
+    "reference": "https://www.youtube.com/watch?v=9anzLW4oGBY",
+    "assumptions": [
+      "LS7 nominal dimensions use the Chevrolet Performance catalogue; rounded dimensions produce a slightly different displacement.",
+      "Firing order uses GM alternating-bank numbering.",
+      "Pipe dimensions, cam, intake filtering and cabin transfer are not measured."
+    ],
+    "fit": "bounded spectral-shape search with existing controls; not a physical calibration"
+  }
+}
