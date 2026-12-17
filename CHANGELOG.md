@@ -1,5 +1,15 @@
 # Histórico
 
+## 17/12/2026 — CCC integrado com mais espaço
+
+- Referência publicada registrada anteriormente: 75de2df, distribuição de 17/12/2026. Entrega web em preparação.
+- Interface: CCC usa a mesma estrutura compacta do Soundworks, com cabeçalho reduzido, seletor de carro e navegação sempre acessíveis. Lateral inicia recolhida nas duas áreas de criação, com preferência de expansão própria, preservada entre elas; as demais áreas mantêm a preferência anterior. Aplicar tela ao carro retorna à instalação.
+- Correções: ponte deixa de ocultar o cabeçalho inteiro do CCC e preserva os seletores de Cluster/Multimídia e as ações. Margens e painéis laterais ficam menores; iframe usa a altura restante, sem o mínimo antigo de 620 px. Conexão usa barra compacta.
+- Navegação: Soundworks recebe ícone de motor; criador recebe mostrador com ponteiro.
+- Compatibilidade: publicação restrita à interface web do Toolkit e à ponte do editor incorporado. Conector, instaladores, projetos, exportação, DSP e Runtime mantidos nas versões já publicadas.
+- Validação: testes existentes de integração do editor aprovados; sintaxe do JavaScript e dos CSSs conferida com VM/esbuild. Limites: navegador indisponível nesta sessão; falta conferência visual e não houve teste no jogo.
+
+
 ## 17/12/2026 — Sugestões Caetech a partir dos JSONs do autor
 
 - Base anterior publicada: efbe174, registro 5e1134f. Núcleo studio-research-35 mantido; mudança de catálogo/interface. Commit da entrega: 75de2df; distribuição de 17/12/2026.

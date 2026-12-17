@@ -316,7 +316,7 @@ body:is([data-panel=criador],[data-panel=soundworks])>.app-nav button{font-size:
 body:is([data-panel=criador],[data-panel=soundworks])>.car-context{display:flex;flex:none;margin:0;padding:8px 20px;gap:12px;border-bottom:1px solid var(--color-border);font-size:12px;min-height:48px}
 body:is([data-panel=criador],[data-panel=soundworks])>.car-context select{max-width:460px;padding:7px 10px;font-size:12px}
 body:is([data-panel=criador],[data-panel=soundworks])>.car-context .car-filter{font-weight:400}
-body[data-panel=soundworks]>.car-context .car-filter,body[data-panel=soundworks] #car-filter-status{display:none}
+body:is([data-panel=criador],[data-panel=soundworks])>.car-context .car-filter,body:is([data-panel=criador],[data-panel=soundworks]) #car-filter-status{display:none}
 body:is([data-panel=criador],[data-panel=soundworks])>main{flex:1;min-height:0;display:flex;margin:0}
 body:is([data-panel=criador],[data-panel=soundworks]) .toolkit-panel:not([hidden]){flex:1;min-width:0;min-height:0;display:flex}
 body:is([data-panel=criador],[data-panel=soundworks])>#result{flex:none;max-height:64px;overflow:auto;margin:0;padding:6px 20px;border-radius:0;font-size:11px;background:var(--bg-base);border-top:1px solid var(--color-border)}
@@ -411,14 +411,20 @@ body.sidebar-collapsed>.app-nav svg{flex-shrink:0;margin:0}
 @media(max-width:900px){.sidebar-toggle{display:none!important}}
 
 /* Keep connection controls on one compact row while working in the Studio. */
-body[data-panel=soundworks]>#connection-bar:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:5px 12px;min-height:40px;overflow:auto}
-body[data-panel=soundworks] #connection-bar>.ms-badge{flex:none}
-body[data-panel=soundworks] #connection-bar>button.ms-button{margin:0;padding:5px 9px;font-size:11px;min-height:28px}
-body[data-panel=soundworks] #connection-status{margin:0;font-size:11px;flex:1 1 240px}
-body[data-panel=soundworks]:is([data-connection-state=disconnected],[data-connection-state=connected]) #connection-status{display:none}
-body[data-panel=soundworks] #connection-bar>details{margin:0;font-size:11px}
-body[data-panel=soundworks] #connection-bar>details[open]{flex-basis:100%}
-body[data-panel=soundworks] #connection-recovery{flex-basis:100%;margin-top:0;padding-top:6px}
+body:is([data-panel=criador],[data-panel=soundworks])>#connection-bar:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:5px 12px;min-height:40px;overflow:auto}
+body:is([data-panel=criador],[data-panel=soundworks]) #connection-bar>.ms-badge{flex:none}
+body:is([data-panel=criador],[data-panel=soundworks]) #connection-bar>button.ms-button{margin:0;padding:5px 9px;font-size:11px;min-height:28px}
+body:is([data-panel=criador],[data-panel=soundworks]) #connection-status{margin:0;font-size:11px;flex:1 1 240px}
+body:is([data-panel=criador],[data-panel=soundworks]):is([data-connection-state=disconnected],[data-connection-state=connected]) #connection-status{display:none}
+body:is([data-panel=criador],[data-panel=soundworks]) #connection-bar>details{margin:0;font-size:11px}
+body:is([data-panel=criador],[data-panel=soundworks]) #connection-bar>details[open]{flex-basis:100%}
+body:is([data-panel=criador],[data-panel=soundworks]) #connection-recovery{flex-basis:100%;margin-top:0;padding-top:6px}
 
 /* Match the desktop main's ID specificity in the Studio's one-column mobile shell. */
-@media(max-width:900px){body[data-panel=soundworks]>#workspace{grid-column:1}body[data-panel=soundworks] .toolkit-header{width:100%;min-width:0}body[data-panel=soundworks] .studio-surface{min-width:0}}
+@media(max-width:900px){body:is([data-panel=criador],[data-panel=soundworks])>#workspace{grid-column:1}body:is([data-panel=criador],[data-panel=soundworks]) .toolkit-header{width:100%;min-width:0}body:is([data-panel=criador],[data-panel=soundworks]) .studio-surface{min-width:0}}
+
+/* Embedded CCC fills the same compact shell as Soundworks. */
+body[data-panel=criador] #creator-frame{height:100%;min-height:0;flex:1 1 0}
+body[data-panel=criador] .workspace-title{flex:1;min-width:0}
+body[data-panel=criador] .creator-context{padding:0;background:none;min-width:0}
+@media(max-width:720px){body[data-panel=criador] .workspace-toolbar{flex-wrap:wrap}}
