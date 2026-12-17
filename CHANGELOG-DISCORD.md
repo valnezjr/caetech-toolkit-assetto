@@ -1,17 +1,16 @@
-# Toolkit — Criador de telas — 17/12/2026
+# Soundworks — 17/12/2026
 
-**Mais espaço para criar**
-- CCC segue o Soundworks: lateral recolhida, cabeçalho reduzido e controles do carro acessíveis.
-- Expanda a lateral pelo botão habitual; a escolha é lembrada nas duas áreas de criação.
-- Menos margens e painéis laterais menores para dar espaço ao canvas.
-- Seletores de Cluster e Multimídia preservados no editor integrado.
-- “Aplicar tela ao carro” retorna à instalação.
+**Mais fácil de começar e entender o motor**
+- Tutorial com apresentação central, fundo escurecido e botão de início em destaque.
+- Guia flutuante: veja o controle da etapa, recolha e retome de onde parou.
+- Opções de virabrequim nas arquiteturas de pistões, incluindo VR, W, boxer e 2T.
+- Paralelos 180°/270°, pinos individuais e V com pinos compartilhados; diagramas e explicações mais claros.
+- Projetos e sons aprovados preservados. A cadência muda ao selecionar outro perfil.
 
-**Navegação mais clara**
-- Soundworks com ícone de motor.
-- Criador de telas com mostrador e ponteiro.
+Referências cinemáticas: não representam cálculo de balanceamento ou projeto de fabricação. Wankel mantém eixo excêntrico.
 
-Sem alteração nos projetos, DSP ou Runtime. Testes de integração e sintaxe aprovados; conferência visual pendente.
+225 testes aprovados. Site, conector e instaladores atualizados; Runtime preservado. Sem teste novo no jogo.
 
-Atualização da interface web; conector e instaladores mantidos. Recarregue com Ctrl+F5.
 https://valnezjr.github.io/caetech-toolkit-assetto/
+
+Atualize com **Ctrl+F5**. Para uso local, atualize o conector pelo Toolkit.

@@ -1,5 +1,14 @@
 # Histórico
 
+## 17/12/2026 — Tutorial em destaque e opções de virabrequim
+
+- Base anterior publicada: 35eba9a (interface CCC) e 75de2df (Soundworks). Núcleo studio-research-35 mantido. Commit da entrega: em preparação.
+- Tutorial: apresentação central na primeira entrada, fundo escurecido e ação principal para começar. Guia flutuante com navegação fixa, destaque do controle, recolher e retomar na mesma etapa; acesso pelo Toolkit retoma o progresso. Sem áudio automático ou alteração do motor. Conferido também em tela de 390 px.
+- Mecânica: opções cinemáticas para todas as disposições de pistões aceitas, em 2T e 4T, nas duas numerações. Mantidos os perfis anteriores. Adicionados paralelo 180°/270°, referência regular com pinos individuais e V com pinos compartilhados; neste último a cadência depende do ângulo entre bancadas. Perfis incompatíveis são bloqueados. Rotativos conservam eixo excêntrico, sem virabrequim de pistões.
+- Didática: direções dos pinos por cilindro e ordem de combustão identificadas separadamente. Diagramas extensos usam várias linhas. Referências cinemáticas não calculam massas, contrapesos, balanceamento ou viabilidade de fabricação; nenhuma garantia de correspondência a um motor comercial.
+- Compatibilidade: projetos, sugestões Caetech e sons aprovados não são alterados automaticamente. Selecionar outro perfil pode mudar ordem e cadência. Site, Studio, conector e instaladores atualizados; Runtime preservado. Layout compacto do CCC preservado.
+- Validação: 225 testes aprovados, incluindo cobertura das contagens, arquiteturas, ciclos e numerações, incompatibilidades e diferença de áudio entre cadências. Núcleo aprovado em teste separado. Tutorial validado no Chromium em desktop, móvel e iframe; sem teste novo no jogo.
+
 ## 17/12/2026 — CCC integrado com mais espaço
 
 - Referência publicada registrada anteriormente: 75de2df, distribuição de 17/12/2026. Commit da entrega web: aa2988a; publicação de 17/12/2026.

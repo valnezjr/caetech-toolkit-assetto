@@ -1,9 +1,9 @@
-import {applyExhaustProfile} from './exhaust.mjs?v=5c00f7e03e73';
-import {preset} from './studio.mjs?v=5c00f7e03e73';
-import {VERSION,validate} from './core.mjs?v=5c00f7e03e73';
-import {defaultTone} from './tone.mjs?v=5c00f7e03e73';
-import {defaultSound} from './sound-design.mjs?v=5c00f7e03e73';
-import {cleanMixer} from './mixer.mjs?v=5c00f7e03e73';
+import {applyExhaustProfile} from './exhaust.mjs?v=dcb99c51d3c4';
+import {preset} from './studio.mjs?v=dcb99c51d3c4';
+import {VERSION,validate} from './core.mjs?v=dcb99c51d3c4';
+import {defaultTone} from './tone.mjs?v=dcb99c51d3c4';
+import {defaultSound} from './sound-design.mjs?v=dcb99c51d3c4';
+import {cleanMixer} from './mixer.mjs?v=dcb99c51d3c4';
 
 // Original synthesis settings. No audio from the source video is included.
 export function astonV8Reference(){

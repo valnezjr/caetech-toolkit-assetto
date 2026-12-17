@@ -1,4 +1,4 @@
-import {ProjectDB,History,copy,projectConfigKey} from './projects.mjs?v=5c00f7e03e73';
+import {ProjectDB,History,copy,projectConfigKey} from './projects.mjs?v=dcb99c51d3c4';
 export function mountLibrary({getConfig,applyConfig,measure,onBalance,beforeSave=()=>{}}){
   const $=id=>document.getElementById(id),db=new ProjectDB();let active=null,history=new History(getConfig()),restoring=false,timer,queue=Promise.resolve(),slots={a:null,b:null},levels=null,activeSlot=null,generation=0;
   const rememberActive=()=>{try{localStorage.setItem('soundworks-active-project',active?.id||'');}catch{}};

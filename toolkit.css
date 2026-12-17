@@ -428,3 +428,6 @@ body[data-panel=criador] #creator-frame{height:100%;min-height:0;flex:1 1 0}
 body[data-panel=criador] .workspace-title{flex:1;min-width:0}
 body[data-panel=criador] .creator-context{padding:0;background:none;min-width:0}
 @media(max-width:720px){body[data-panel=criador] .workspace-toolbar{flex-wrap:wrap}}
+
+/* Make the Studio guide an explicit primary entry point. */
+#sound-guide-open{background:var(--color-accent);color:var(--color-on-accent);border-color:var(--color-accent);font-weight:500}
