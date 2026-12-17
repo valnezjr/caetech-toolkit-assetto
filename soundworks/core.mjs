@@ -1,20 +1,20 @@
-import {OperatingModel} from './operating-model.mjs?v=6abd6a030ebd';
-import {ListeningPerspective} from './listening-perspective.mjs?v=6abd6a030ebd';
-import {validateComponents} from './components.mjs?v=6abd6a030ebd';
-import {validateIntake,IntakeVoice} from './intake.mjs?v=6abd6a030ebd';
-import {validateAutomation,AutomationVoice} from './automation.mjs?v=6abd6a030ebd';
-import {crankProfile,matchesCrank} from './crankshaft.mjs?v=6abd6a030ebd';
+import {OperatingModel} from './operating-model.mjs?v=79437b4f7605';
+import {ListeningPerspective} from './listening-perspective.mjs?v=79437b4f7605';
+import {validateComponents} from './components.mjs?v=79437b4f7605';
+import {validateIntake,IntakeVoice} from './intake.mjs?v=79437b4f7605';
+import {validateAutomation,AutomationVoice} from './automation.mjs?v=79437b4f7605';
+import {crankProfile,matchesCrank} from './crankshaft.mjs?v=79437b4f7605';
 // Original research prototype. SI units except explicitly named fields.
-import {SoundDesign} from './sound-design.mjs?v=6abd6a030ebd';
-import {Tone} from './tone.mjs?v=6abd6a030ebd';
-import {CombustionTexture,DieselPressure} from './combustion-texture.mjs?v=6abd6a030ebd';
-import {BankNetwork} from './bank-network.mjs?v=6abd6a030ebd';
-import {pathLength} from './bezier.mjs?v=6abd6a030ebd';
-import {Limiter,limiterConfig} from './limiter.mjs?v=6abd6a030ebd';
-import {Mixer,channelIds} from './mixer.mjs?v=6abd6a030ebd';
-import {exhaustGeometry,checkBends,exhaustProfiles} from './exhaust.mjs?v=6abd6a030ebd';
-import {migrateDefinition,architectures,turboTypes,cycleDegrees,sweptVolume} from './definition.mjs?v=6abd6a030ebd';
-export const VERSION = 'studio-research-36-lab2';
+import {SoundDesign} from './sound-design.mjs?v=79437b4f7605';
+import {Tone} from './tone.mjs?v=79437b4f7605';
+import {CombustionTexture,DieselPressure} from './combustion-texture.mjs?v=79437b4f7605';
+import {BankNetwork} from './bank-network.mjs?v=79437b4f7605';
+import {pathLength} from './bezier.mjs?v=79437b4f7605';
+import {Limiter,limiterConfig} from './limiter.mjs?v=79437b4f7605';
+import {Mixer,channelIds} from './mixer.mjs?v=79437b4f7605';
+import {exhaustGeometry,checkBends,exhaustProfiles} from './exhaust.mjs?v=79437b4f7605';
+import {migrateDefinition,architectures,turboTypes,cycleDegrees,sweptVolume} from './definition.mjs?v=79437b4f7605';
+export const VERSION = 'studio-research-36-lab3';
 export const reference = Object.freeze({schemaVersion:1, cylinders:5, boreMm:83, strokeMm:92,
   compression:9.5, idle:850, redline:7500, firingOrder:[1,2,4,5,3],
   runnerLengths:[0.42,0.47,0.53,0.49,0.44], runnerDiameter:0.038,
@@ -98,7 +98,7 @@ export class Engine {
       const pulseStart=this.operating?this.operating.start[i]:this.pulseStart,t=(phase-pulseStart+1)%1,width=this.pulseWidth*(1-0.4*this.tone.mix.roughness)*(this.operating?this.operating.width[i]:1);
       let pulse=t<width?Math.sin(Math.PI*t/width)**2*Math.exp(-t/(width*0.42857)):0;
       if(this.diesel)pulse=this.diesel.sample(i,t,width,this.load,this.tone.mix.organic)*(1+.18*this.tone.mix.burble*this.texture.bubble[i]);else if(this.automation||this.d.strokes===2||this.tone.mix.organic>0||this.tone.mix.burble>0)pulse=this.texture.pulse(i,phase,pulseStart,width,this.cycle,this.d.strokes===2?Math.max(.7,sourceOrganic):sourceOrganic,this.tone.mix.burble,pulse,this.rpm,this.d.idle,this.d.redline,this.load);
-      if(this.operating)pulse=this.operating.shape(pulse,t,width,this.texture.pressureScale);
+      if(this.operating)pulse=this.operating.shape(pulse,t,width,this.texture.pressureScale,i);
       if(this.diesel)mechanical+=this.diesel.mechanical(i);
       const inletPhase=(phase-(this.d.strokes===2?.12:.5)+1)%1;
       const inlet=this.operating?this.operating.inlet(phase):inletPhase<0.22?Math.sin(Math.PI*inletPhase/0.22)**2:0;

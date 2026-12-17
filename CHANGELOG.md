@@ -1,5 +1,13 @@
 # Histórico
 
+## 17/12/2026 — LAB: retomada progressiva da marcha lenta
+
+- Base: d2a468b, núcleo 36-lab2. Revisão: studio-research-36-lab3. Commit: em preparação. Somente laboratório.
+- Correção: removida a saída binária do corte em 16% da faixa idle–redline, que podia devolver a combustão perto de 1.900 RPM numa base com lenta de 850. A recuperação agora usa faixa relativa à marcha lenta, curva progressiva, histerese e suavização assimétrica; reacelerar continua recebendo resposta rápida.
+- Continuidade: mistura combustível/bombeamento suavizada por amostra, sem degraus de bloco. Estado de combustão e bombeamento fixado no início de cada evento por cilindro/rotor, evitando alterar a forma de um pulso em andamento. Detecção de desaceleração expressa em RPM/s, independente da taxa de amostragem.
+- Validação: 236 testes aprovados, incluindo regressões de recuperação independente da rotação máxima, retorno estabilizado e envelope por evento; teste obrigatório do núcleo aprovado. Traços antes/depois em oito bases/ciclos registrados em idle-return-validation.json. No I5 de referência, a recuperação de 2% começou perto de 1.213 RPM, antes perto de 1.912; são resultados do modelo, não calibração real.
+- Compatibilidade/limites: ganho, pedal, endereço da bancada e modo anterior preservados. Recarregar a aba atual com Ctrl+F5. Main, Pages e conector estáveis inalterados; avaliação auditiva pelo usuário ainda necessária.
+
 ## 17/12/2026 — LAB: ronco preservado na desaceleração
 
 - Base do laboratório: 05a1647, núcleo 36-lab1. Núcleo corrigido: studio-research-36-lab2. Commit: ac9a685, em 17/12/2026. Alteração restrita ao laboratório.

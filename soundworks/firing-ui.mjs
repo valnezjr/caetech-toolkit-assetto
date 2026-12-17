@@ -1,4 +1,4 @@
-import {availableCranks,crankProfile,applyCrank,crankOrders,firingSummary} from './crankshaft.mjs?v=6abd6a030ebd';
+import {availableCranks,crankProfile,applyCrank,crankOrders,firingSummary} from './crankshaft.mjs?v=79437b4f7605';
 export function mountFiring({read,apply,error}){
  const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
  const add=(root,tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;root.append(e);return e;};

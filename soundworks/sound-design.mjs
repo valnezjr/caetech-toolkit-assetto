@@ -1,4 +1,4 @@
-import {LoadTransition} from './operating-model.mjs?v=6abd6a030ebd';
+import {LoadTransition} from './operating-model.mjs?v=79437b4f7605';
 export const effectDefaults=Object.freeze({turboTone:0,turboAir:.5,superchargerWhine:.7,reliefTone:0,reliefDuration:.5,backfireTone:0,backfireDuration:.5,backfireRate:.5,wastegateTone:0});
 export const defaultSound=Object.freeze({turbo:0.5,relief:0.65,backfire:0,reliefStyle:'vented',dieselReleaseStyle:'chuff',wastegateStyle:'internal',wastegate:0,wastegateThreshold:0.15,flutterStyle:'off',flutter:0.65,flutterRate:0.5,...effectDefaults});
 const effectKeys=Object.keys(effectDefaults);

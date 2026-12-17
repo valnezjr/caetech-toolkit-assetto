@@ -1,11 +1,11 @@
-import {ListeningPerspective} from './listening-perspective.mjs?v=6abd6a030ebd';
-import {Engine,render,VERSION,validate} from './core.mjs?v=6abd6a030ebd';
-import {cycleDegrees} from './definition.mjs?v=6abd6a030ebd';
-import {wav24} from './wav.mjs?v=6abd6a030ebd';
-import {channelIds} from './mixer.mjs?v=6abd6a030ebd';
-import {makeZip} from './zip.mjs?v=6abd6a030ebd';
-import {freeRev,benchLoad} from './pedals.mjs?v=6abd6a030ebd';
-import {Tone} from './tone.mjs?v=6abd6a030ebd';
+import {ListeningPerspective} from './listening-perspective.mjs?v=79437b4f7605';
+import {Engine,render,VERSION,validate} from './core.mjs?v=79437b4f7605';
+import {cycleDegrees} from './definition.mjs?v=79437b4f7605';
+import {wav24} from './wav.mjs?v=79437b4f7605';
+import {channelIds} from './mixer.mjs?v=79437b4f7605';
+import {makeZip} from './zip.mjs?v=79437b4f7605';
+import {freeRev,benchLoad} from './pedals.mjs?v=79437b4f7605';
+import {Tone} from './tone.mjs?v=79437b4f7605';
 export function checkedConfig(c){if(!c||c.kind!=='caetech-soundworks'||c.version!==1)throw Error('Configuração desconhecida');validate(c.definition);if(c.coreVersion&&c.coreVersion!==VERSION)throw Error('Versões diferentes: projeto '+c.coreVersion+'; renderizador '+VERSION+'. Recarregue o Studio e, ao gerar para o Assetto, atualize e reinicie o conector local.');return c;}
 export function engineFor(c,rate=48000){checkedConfig(c);const e=new Engine(c.definition,rate);e.sound.configure(c.sound);e.tone.configure(c.tone);e.mixer.configure(c.mixer);return e;}
 export function compareLevels(a,b){checkedConfig(a);checkedConfig(b);const rpm=Math.min(3000,a.definition.redline,b.definition.redline),rms=c=>render({definition:c.definition,sound:c.sound,tone:c.tone,mixer:c.mixer,perspective:c.perspective,rpm,load:0.75,seconds:1}).metrics.rms,ra=rms(a),rb=rms(b),target=Math.min(ra,rb);if(ra<=1e-8||rb<=1e-8)throw Error('Uma captura está silenciosa; ajuste o mixer antes de igualar.');return {a:ra>1e-8?target/ra:1,b:rb>1e-8?target/rb:1,rmsA:ra,rmsB:rb,rpm,load:0.75,method:'RMS-reference-not-LUFS'};}
