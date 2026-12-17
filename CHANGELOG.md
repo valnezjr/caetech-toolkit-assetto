@@ -1,5 +1,13 @@
 # Histórico
 
+## 17/12/2026 — LAB: ronco preservado na desaceleração
+
+- Base do laboratório: 05a1647, núcleo 36-lab1. Núcleo corrigido: studio-research-36-lab2. Commit: em preparação. Alteração restrita ao laboratório.
+- Correção: o corte de combustível removia a fonte de combustão e deixava um pulso residual muito fraco; admissão/turbo dominavam a soltada. Fonte motorizada agora representa, de forma procedural, a abertura das válvulas/janelas e o bombeamento periódico de ar pela mesma rede de escape. Não reativa combustão nem adiciona estalos.
+- Consistência: corrigida também a cauda da fonte que escapava da atenuação de combustível fora da janela principal. Batida diesel acompanha a energia de combustão em vez de manter impactos completos durante o corte. Gasolina 2T sem corte mantém o resultado anterior; modo anterior/legacy preservado.
+- Validação: 234 testes aprovados, teste obrigatório do núcleo aprovado e regressões para pulso de bombeamento, ausência de combustão residual e desaceleração por pedal. Comparadas 26 bases antes/depois em trajetória de desaceleração, com efeitos silenciados para isolar as fontes. No I5, escape/admissão passou de −1,9 para +13 dB na janela medida; sem alteração do ganho global. Relatório overrun-validation.json preserva método e dados das duas revisões.
+- Compatibilidade/limites: endereço local e calibração do pedal mantidos. Recarregar a aba existente com Ctrl+F5 para atualizar módulos/worklet. Main, Pages principal e conector estável preservados. Avaliação auditiva e teste com pedal físico pendentes; não é medição de pressão real nem teste no jogo.
+
 ## 17/12/2026 — LAB: núcleo comum de giro, carga e escuta
 
 - Base da branch: f611e4f. Núcleo experimental studio-research-36-lab1; main, Pages principal, conector e instaladores estáveis não são atualizados. Commit do laboratório: bd89e90, em 17/12/2026.

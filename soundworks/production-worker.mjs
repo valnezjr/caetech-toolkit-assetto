@@ -1,8 +1,8 @@
-import {matrixPackage,compareLevels} from './render-tools.mjs?v=70c60ac78533';
-import {wav24} from './wav.mjs?v=70c60ac78533';
-import {makeZip} from './zip.mjs?v=70c60ac78533';
-import {render} from './core.mjs?v=70c60ac78533';
-import {spectrum} from './analysis.mjs?v=70c60ac78533';
+import {matrixPackage,compareLevels} from './render-tools.mjs?v=6abd6a030ebd';
+import {wav24} from './wav.mjs?v=6abd6a030ebd';
+import {makeZip} from './zip.mjs?v=6abd6a030ebd';
+import {render} from './core.mjs?v=6abd6a030ebd';
+import {spectrum} from './analysis.mjs?v=6abd6a030ebd';
 let cancelled=false,busy=false;
 self.onmessage=async({data})=>{if(data.type==='cancel'){cancelled=true;return;}if(busy){self.postMessage({error:'Renderizador ocupado'});return;}busy=true;cancelled=false;try{
   if(data.type==='probe'){const c=data.config,r=render({definition:c.definition,sound:c.sound,tone:c.tone,mixer:c.mixer,perspective:c.perspective,rpm:data.rpm,load:0.75,seconds:3}),analysis=spectrum(r.audio,48000),bytes=wav24(r.audio);self.postMessage({bytes,analysis},[bytes.buffer,analysis.bins.buffer]);}

@@ -1,20 +1,20 @@
-import {OperatingModel} from './operating-model.mjs?v=70c60ac78533';
-import {ListeningPerspective} from './listening-perspective.mjs?v=70c60ac78533';
-import {validateComponents} from './components.mjs?v=70c60ac78533';
-import {validateIntake,IntakeVoice} from './intake.mjs?v=70c60ac78533';
-import {validateAutomation,AutomationVoice} from './automation.mjs?v=70c60ac78533';
-import {crankProfile,matchesCrank} from './crankshaft.mjs?v=70c60ac78533';
+import {OperatingModel} from './operating-model.mjs?v=6abd6a030ebd';
+import {ListeningPerspective} from './listening-perspective.mjs?v=6abd6a030ebd';
+import {validateComponents} from './components.mjs?v=6abd6a030ebd';
+import {validateIntake,IntakeVoice} from './intake.mjs?v=6abd6a030ebd';
+import {validateAutomation,AutomationVoice} from './automation.mjs?v=6abd6a030ebd';
+import {crankProfile,matchesCrank} from './crankshaft.mjs?v=6abd6a030ebd';
 // Original research prototype. SI units except explicitly named fields.
-import {SoundDesign} from './sound-design.mjs?v=70c60ac78533';
-import {Tone} from './tone.mjs?v=70c60ac78533';
-import {CombustionTexture,DieselPressure} from './combustion-texture.mjs?v=70c60ac78533';
-import {BankNetwork} from './bank-network.mjs?v=70c60ac78533';
-import {pathLength} from './bezier.mjs?v=70c60ac78533';
-import {Limiter,limiterConfig} from './limiter.mjs?v=70c60ac78533';
-import {Mixer,channelIds} from './mixer.mjs?v=70c60ac78533';
-import {exhaustGeometry,checkBends,exhaustProfiles} from './exhaust.mjs?v=70c60ac78533';
-import {migrateDefinition,architectures,turboTypes,cycleDegrees,sweptVolume} from './definition.mjs?v=70c60ac78533';
-export const VERSION = 'studio-research-36-lab1';
+import {SoundDesign} from './sound-design.mjs?v=6abd6a030ebd';
+import {Tone} from './tone.mjs?v=6abd6a030ebd';
+import {CombustionTexture,DieselPressure} from './combustion-texture.mjs?v=6abd6a030ebd';
+import {BankNetwork} from './bank-network.mjs?v=6abd6a030ebd';
+import {pathLength} from './bezier.mjs?v=6abd6a030ebd';
+import {Limiter,limiterConfig} from './limiter.mjs?v=6abd6a030ebd';
+import {Mixer,channelIds} from './mixer.mjs?v=6abd6a030ebd';
+import {exhaustGeometry,checkBends,exhaustProfiles} from './exhaust.mjs?v=6abd6a030ebd';
+import {migrateDefinition,architectures,turboTypes,cycleDegrees,sweptVolume} from './definition.mjs?v=6abd6a030ebd';
+export const VERSION = 'studio-research-36-lab2';
 export const reference = Object.freeze({schemaVersion:1, cylinders:5, boreMm:83, strokeMm:92,
   compression:9.5, idle:850, redline:7500, firingOrder:[1,2,4,5,3],
   runnerLengths:[0.42,0.47,0.53,0.49,0.44], runnerDiameter:0.038,
@@ -93,7 +93,7 @@ export class Engine {
     let intake=0,mechanical=0;if(this.intakeVoice)this.intakeVoice.begin(this.rpm,this.load,this.automation?.parameters);
     for(let i=0;i<this.count;i++){
       const phase=(this.angle-this.offsets[i]+1)%1;
-      if(phase<this.lastPhase[i]){if(this.operating){this.operating.fire(i);this.variations[i]=1;}else{this.variations[i]=0.75*this.variations[i]+0.25*(1+(0.06+0.2*this.tone.mix.variation)*this.random());}this.firings++;if(this.automation){const a=this.automation.parameters,low=1-Math.min(1,(this.rpm-this.d.idle)/Math.max(1,this.d.redline-this.d.idle)),strength=(a.MildCam+.2*a.VeryCam+.2*Math.max(0,a.activeCam-this.automation.settings.cam))*low*(1-this.load)*(this.automation.settings.vvt==='none'?1:.7);this.autoCamVariation[i]=strength>0?.65*this.autoCamVariation[i]+.35*(1+strength*this.random()):1;}if(this.automation||this.d.strokes===2||this.tone.mix.organic>0||this.tone.mix.burble>0){this.texture.fire(i);if(this.operating){const amount=this.operating.parameters.irregularity;this.texture.timing[i]*=amount;this.texture.level[i]*=amount;}}this.allowed[i]=this.limiter.firingAllowed();if(this.diesel)this.diesel.fire(i,this.allowed[i],this.load,this.rpm/this.d.idle);if(this.limiter.ignitionCut&&!this.limiter.fuelCut&&this.load>0.4)this.sound.triggerCut(this.load);}this.lastPhase[i]=phase;
+      if(phase<this.lastPhase[i]){if(this.operating){this.operating.fire(i);this.variations[i]=1;}else{this.variations[i]=0.75*this.variations[i]+0.25*(1+(0.06+0.2*this.tone.mix.variation)*this.random());}this.firings++;if(this.automation){const a=this.automation.parameters,low=1-Math.min(1,(this.rpm-this.d.idle)/Math.max(1,this.d.redline-this.d.idle)),strength=(a.MildCam+.2*a.VeryCam+.2*Math.max(0,a.activeCam-this.automation.settings.cam))*low*(1-this.load)*(this.automation.settings.vvt==='none'?1:.7);this.autoCamVariation[i]=strength>0?.65*this.autoCamVariation[i]+.35*(1+strength*this.random()):1;}if(this.automation||this.d.strokes===2||this.tone.mix.organic>0||this.tone.mix.burble>0){this.texture.fire(i);if(this.operating){const amount=this.operating.parameters.irregularity;this.texture.timing[i]*=amount;this.texture.level[i]*=amount;}}this.allowed[i]=this.limiter.firingAllowed();if(this.diesel)this.diesel.fire(i,this.allowed[i]*(this.operating?.parameters.combustionGain??1),this.load,this.rpm/this.d.idle);if(this.limiter.ignitionCut&&!this.limiter.fuelCut&&this.load>0.4)this.sound.triggerCut(this.load);}this.lastPhase[i]=phase;
       // Smooth finite blowdown pulse starting 110 crank degrees after ignition.
       const pulseStart=this.operating?this.operating.start[i]:this.pulseStart,t=(phase-pulseStart+1)%1,width=this.pulseWidth*(1-0.4*this.tone.mix.roughness)*(this.operating?this.operating.width[i]:1);
       let pulse=t<width?Math.sin(Math.PI*t/width)**2*Math.exp(-t/(width*0.42857)):0;

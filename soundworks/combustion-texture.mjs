@@ -67,7 +67,7 @@ export class DieselPressure {
   this.rng=(seed^0x51ed270b)>>>0||1;this.level=new Float64Array(count).fill(1);this.fast=new Float64Array(count);this.slow=new Float64Array(count);this.a=1-Math.exp(-2*Math.PI*4800/rate);this.b=1-Math.exp(-2*Math.PI*1100/rate);
  }
  random(){let x=this.rng;x^=x<<13;x^=x>>>17;x^=x<<5;this.rng=x>>>0;return this.rng/4294967296*2-1;}
- fire(i,allowed=1,load=.7,speedRatio=1){this.level[i]=.65*this.level[i]+.35*(1+.18*this.random());if(allowed){const speed=Math.max(0,Math.min(1,(speedRatio-1)/2));this.speedBlend[i]=speed*speed*(3-2*speed);this.age[i]=-.0001-.00025*(this.clatterRandom()+1)/2;this.hit[i]=(.6+.4*load)*(1+.2*this.clatterRandom());}}
+ fire(i,allowed=1,load=.7,speedRatio=1){this.level[i]=.65*this.level[i]+.35*(1+.18*this.random());if(allowed){const speed=Math.max(0,Math.min(1,(speedRatio-1)/2));this.speedBlend[i]=speed*speed*(3-2*speed);this.age[i]=-.0001-.00025*(this.clatterRandom()+1)/2;this.hit[i]=allowed*(.6+.4*load)*(1+.2*this.clatterRandom());}}
  clatterRandom(){let x=this.clatterSeed;x^=x<<13;x^=x>>>17;x^=x<<5;this.clatterSeed=x>>>0;return this.clatterSeed/4294967296*2-1;}
  mechanical(i){
   this.age[i]+=1/this.rate;const age=this.age[i];let excitation=0;

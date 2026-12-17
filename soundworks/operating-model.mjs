@@ -1,4 +1,4 @@
-import {fuelSystems} from './automation.mjs?v=70c60ac78533';
+import {fuelSystems} from './automation.mjs?v=6abd6a030ebd';
 // Shared acoustic operating model. Nominal timing/flow relationships, not measured
 // cylinder pressure, a torque solver, or a claim of manufacturer valve timing.
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -20,5 +20,20 @@ export class OperatingModel {
  p.rpm=rpm;p.load=this.load;p.speed=this.speed;p.exhaustOpen=exhaustOpen;p.intakeOpen=intakeOpen;p.intakeDuration=intakeDuration;p.widthFactor=clamp(1+.14*(.75-this.load)+.1*(.4-this.speed)+.06*(this.cam-.4),.8,1.25);p.drive=.9*(charge/referenceCharge)**.8*breathing*(1+.13*Math.max(0,boost));p.irregularity=.35+.65*(1-this.speed)*(.4+.6*(1-this.load));return p;}
  fire(i){const p=this.parameters;this.common=.88*this.common+.12*this.random();this.level[i]=.72*this.level[i]+.28*(1+((.025+.1*(this.variation??0))*this.common+(.025+.1*(this.variation??0))*this.random())*p.irregularity);this.start[i]=(p.exhaustOpen+this.random()*.7*p.irregularity)/this.cycle;this.width[i]=p.widthFactor*(1+this.identity[i]);this.energy[i]=p.drive*this.level[i];}
  inlet(phase){const p=this.parameters,t=((phase-p.intakeOpen/this.cycle)%1+1)%1,w=p.intakeDuration/this.cycle;if(t>=w)return 0;const x=Math.sin(Math.PI*t/w);return x*x;}
- shape(pulse,t,width,scale){if(this.kind==='two-stroke'||this.kind==='uniflow')return pulse*(this.parameters.combustionGain??1);const u=t/width;if(u<0||u>=1.8)return pulse;const p=this.parameters,attack=.025+.035*(1-p.load),decay=(this.diesel?.36:this.kind==='rotary'?.44:.3)+.08*(1-p.load),front=1-Math.exp(-u/attack),window=(1-(u/1.8)**2)**2,release=.5*scale*front*front*Math.exp(-u/decay)*window;return (pulse*.75+release*.25)*(p.combustionGain??1)+Math.sin(2*Math.PI*u/1.8)*window*.012*(p.fuelCut??0);}
+ // A motored cylinder still exchanges gas through its valves/ports after fuel
+ // cut. Keep that periodic pressure source in the same exhaust network; never
+ // replace it with free-running noise or fake combustion/backfires.
+ pumping(t,width,scale){const p=this.parameters,cut=p.fuelCut??0;if(cut<=0)return 0;
+  const start=p.exhaustOpen,cycle=this.cycle,close=this.kind==='four-stroke'?360+30*this.cam:this.kind==='rotary'?220:250;
+  const delay=Math.max(0,(this.kind==='four-stroke'?180:start)-start)/cycle,duration=Math.max(width,(close-start)/cycle),v=(t-delay)/Math.max(width,duration-delay);
+  const swept=v>0&&v<1?Math.sin(Math.PI*v)**2:0,u=t/width;
+  let opening=0;if(u>=0&&u<1.8){const front=1-Math.exp(-u/.035),window=(1-(u/1.8)**2)**2;opening=front*front*Math.exp(-u/.22)*window;}
+  return cut*scale*(.18*swept-.22*opening);
+ }
+ shape(pulse,t,width,scale){const p=this.parameters,combustion=p.combustionGain??1,motored=this.pumping(t,width,scale);
+  if(this.kind==='two-stroke'||this.kind==='uniflow')return pulse*combustion+motored;
+  const u=t/width;if(u<0||u>=1.8)return pulse*combustion+motored;
+  const attack=.025+.035*(1-p.load),decay=(this.diesel?.36:this.kind==='rotary'?.44:.3)+.08*(1-p.load),front=1-Math.exp(-u/attack),window=(1-(u/1.8)**2)**2,release=.5*scale*front*front*Math.exp(-u/decay)*window;
+  return (pulse*.75+release*.25)*combustion+motored;
+ }
 }
