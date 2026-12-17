@@ -3,7 +3,7 @@
 ## 17/12/2026 — Afinação sem atalhos de teste
 
 - Base publicada: fcb5de2. Removidos os botões de teste Abrir ronco e Abertura anterior, além dos seus eventos. Abertura continua ajustável pelo dial existente.
-- Compatibilidade: sem alteração do processamento de áudio, valores padrão ou projetos salvos. Núcleo studio-research-35 mantido. Publicação em preparação. Validação: 225 testes aprovados, inicialização da UI e núcleo conferidos; hashes e conteúdo dos instaladores verificados.
+- Compatibilidade: sem alteração do processamento de áudio, valores padrão ou projetos salvos. Núcleo studio-research-35 mantido. Commit publicado: cb42570, em 17/12/2026. Validação: 225 testes aprovados, inicialização da UI e núcleo conferidos; hashes e conteúdo dos instaladores verificados.
 
 ## 17/12/2026 — Tutorial em destaque e opções de virabrequim
 
