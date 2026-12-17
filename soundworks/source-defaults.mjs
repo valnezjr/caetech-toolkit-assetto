@@ -9,5 +9,5 @@ export function revisedSourceDefinition(d){
  else if(a==='flat'){sourceCharacter=n<=4?'compact':'flat';width=n<=4?75.6:68;}
  else if(a==='v'){sourceCharacter=n<=4?'compact':n===6?'six':n===8?'standard':n===10?'ten':'multi';width=n===6?70:n===10?60:n>=12?55:75.6;}
  else{sourceCharacter=n<=4?'compact':'line';width=n===6?72:75.6;}
- return {...d,sourceCharacter,pulseWidthDegrees:width};
+ return {...d,acousticModel:'dynamic-v1',sourceCharacter,pulseWidthDegrees:width};
 }

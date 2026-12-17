@@ -1,0 +1,3864 @@
+{
+  "coreVersion": "studio-research-36-lab1",
+  "referenceGainDb": 5,
+  "normalizedPerCapture": false,
+  "measuredNotListeningApproved": true,
+  "points": [
+    {
+      "id": "i3",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -48.155108571151445,
+        "peakDbFS": -36.383461182927206,
+        "limitedFraction": 0,
+        "dc": -0.00004344135441730965,
+        "firings": 11,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -47.50335640261067,
+        "peakDbFS": -36.62201045450222,
+        "limitedFraction": 0,
+        "dc": 0.000016221742245748303,
+        "firings": 11,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "i3",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -46.646046914630624,
+        "peakDbFS": -34.586860234828535,
+        "limitedFraction": 0,
+        "dc": 0.000018202081718398093,
+        "firings": 37,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -46.179468501596936,
+        "peakDbFS": -34.78231639100627,
+        "limitedFraction": 0,
+        "dc": -0.000011702859864471057,
+        "firings": 37,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "i3",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -34.38239012596759,
+        "peakDbFS": -22.273173379422595,
+        "limitedFraction": 0,
+        "dc": 0.00008211168812777563,
+        "firings": 37,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -35.60202267949825,
+        "peakDbFS": -23.6014556975016,
+        "limitedFraction": 0,
+        "dc": -0.00000863384073992172,
+        "firings": 37,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1224919774648106,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "i3",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -34.37203215564023,
+        "peakDbFS": -22.89105966923823,
+        "limitedFraction": 0,
+        "dc": 0.00005730146781208555,
+        "firings": 84,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -35.87802309870778,
+        "peakDbFS": -24.77977121196469,
+        "limitedFraction": 0,
+        "dc": 0.00003226247104303293,
+        "firings": 84,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.0560042289531892,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "i4",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -47.94395200147009,
+        "peakDbFS": -37.327966669831596,
+        "limitedFraction": 0,
+        "dc": -0.000025443649803338826,
+        "firings": 14,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -47.74394617344042,
+        "peakDbFS": -37.136886995652894,
+        "limitedFraction": 0,
+        "dc": -0.00002997017562555713,
+        "firings": 14,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "i4",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -47.52628769837693,
+        "peakDbFS": -35.90102110278768,
+        "limitedFraction": 0,
+        "dc": 0.0000016640466200709636,
+        "firings": 50,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -46.86515975269635,
+        "peakDbFS": -36.30104473261517,
+        "limitedFraction": 0,
+        "dc": 9.20703435981642e-7,
+        "firings": 50,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "i4",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -35.24257854077782,
+        "peakDbFS": -23.438105498279185,
+        "limitedFraction": 0,
+        "dc": 0.0000059497851235326504,
+        "firings": 50,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -36.19769790788898,
+        "peakDbFS": -25.001605926302176,
+        "limitedFraction": 0,
+        "dc": 0.0000027698540090513966,
+        "firings": 50,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1224919774648106,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "i4",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -33.616960596181954,
+        "peakDbFS": -24.085206519144883,
+        "limitedFraction": 0,
+        "dc": 0.000025860426205176877,
+        "firings": 113,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -35.62267159102392,
+        "peakDbFS": -26.101814417033353,
+        "limitedFraction": 0,
+        "dc": -0.000027186813971342155,
+        "firings": 113,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.0560042289531892,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "i5",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -48.02648006641245,
+        "peakDbFS": -40.278977320134246,
+        "limitedFraction": 0,
+        "dc": 0.00005654818163241596,
+        "firings": 18,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -47.90696777567546,
+        "peakDbFS": -40.393143812070555,
+        "limitedFraction": 0,
+        "dc": 0.00004910174568870286,
+        "firings": 18,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "i5",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -48.03882246906775,
+        "peakDbFS": -39.82277717799863,
+        "limitedFraction": 0,
+        "dc": 0.0000031984985576404214,
+        "firings": 62,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -46.73839563602209,
+        "peakDbFS": -39.04871077789559,
+        "limitedFraction": 0,
+        "dc": 0.000023893325402920907,
+        "firings": 62,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "i5",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -35.55971750814414,
+        "peakDbFS": -27.05703175996255,
+        "limitedFraction": 0,
+        "dc": 0.000013749749185458718,
+        "firings": 62,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -36.53565464449224,
+        "peakDbFS": -27.622537732494035,
+        "limitedFraction": 0,
+        "dc": 0.00005989942958273147,
+        "firings": 62,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1414567985752155,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "i5",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -38.038518194110225,
+        "peakDbFS": -28.449210604901076,
+        "limitedFraction": 0,
+        "dc": -0.00004564087646796017,
+        "firings": 141,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -40.12815282506171,
+        "peakDbFS": -30.306753499164614,
+        "limitedFraction": 0,
+        "dc": -0.000038343097978652774,
+        "firings": 141,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.1463267806604185,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "i6",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -48.873294978219036,
+        "peakDbFS": -42.278960715445784,
+        "limitedFraction": 0,
+        "dc": 0.000053280702575226185,
+        "firings": 21,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -48.323567686102265,
+        "peakDbFS": -42.261506584558575,
+        "limitedFraction": 0,
+        "dc": 0.000047683221393454944,
+        "firings": 21,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "i6",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -49.43821193658643,
+        "peakDbFS": -41.37458838767981,
+        "limitedFraction": 0,
+        "dc": -0.0000017691973170278683,
+        "firings": 75,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -48.4519676822842,
+        "peakDbFS": -41.278670995520486,
+        "limitedFraction": 0,
+        "dc": -0.00000613609956220919,
+        "firings": 75,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "i6",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -36.86944588555225,
+        "peakDbFS": -28.53514508004021,
+        "limitedFraction": 0,
+        "dc": -0.000002806122255053918,
+        "firings": 75,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -37.450150454904325,
+        "peakDbFS": -29.17464187037421,
+        "limitedFraction": 0,
+        "dc": -0.0000136400199535062,
+        "firings": 75,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1224919774648106,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "i6",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -35.26498617871158,
+        "peakDbFS": -26.84550476643603,
+        "limitedFraction": 0,
+        "dc": 0.000029553753717034098,
+        "firings": 169,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -36.53915872374719,
+        "peakDbFS": -28.470404438701756,
+        "limitedFraction": 0,
+        "dc": 0.000018632891897197628,
+        "firings": 169,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.0560042289531892,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v4",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -51.6397749987826,
+        "peakDbFS": -39.02790640532677,
+        "limitedFraction": 0,
+        "dc": -0.00003557151897788702,
+        "firings": 15,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -51.66588861604577,
+        "peakDbFS": -39.795798590428475,
+        "limitedFraction": 0,
+        "dc": -0.0000751578291219042,
+        "firings": 15,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v4",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -50.263705736915874,
+        "peakDbFS": -38.09596335041982,
+        "limitedFraction": 0,
+        "dc": -0.000003426656820894427,
+        "firings": 50,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -49.51388138604031,
+        "peakDbFS": -37.96228804488481,
+        "limitedFraction": 0,
+        "dc": -0.00002008028432199179,
+        "firings": 50,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v4",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -38.004948859495606,
+        "peakDbFS": -25.651417022309037,
+        "limitedFraction": 0,
+        "dc": -0.00001483183041630748,
+        "firings": 50,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -38.9220929857993,
+        "peakDbFS": -26.765243107515673,
+        "limitedFraction": 0,
+        "dc": -0.00005110010704801642,
+        "firings": 50,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1224919774648106,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v4",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -38.713388491523126,
+        "peakDbFS": -26.76740872582881,
+        "limitedFraction": 0,
+        "dc": 0.000007728183721767474,
+        "firings": 113,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -40.11550844380557,
+        "peakDbFS": -28.051390221531534,
+        "limitedFraction": 0,
+        "dc": -0.0000027223557924938915,
+        "firings": 113,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.0560042289531892,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v6",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -49.586830511722546,
+        "peakDbFS": -43.21723139470024,
+        "limitedFraction": 0,
+        "dc": 0.000041680594216247646,
+        "firings": 21,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -49.2681252211339,
+        "peakDbFS": -43.38443850482242,
+        "limitedFraction": 0,
+        "dc": 0.000020401812274655117,
+        "firings": 21,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v6",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -53.51404232514406,
+        "peakDbFS": -44.50800697956336,
+        "limitedFraction": 0,
+        "dc": 0.000007641460909069923,
+        "firings": 75,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -52.38622212971534,
+        "peakDbFS": -44.428725695791584,
+        "limitedFraction": 0,
+        "dc": 0.000008956912800957945,
+        "firings": 75,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v6",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -40.798876365801476,
+        "peakDbFS": -31.977446199823625,
+        "limitedFraction": 0,
+        "dc": 0.00003250088922979314,
+        "firings": 75,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -41.04033147002711,
+        "peakDbFS": -32.774533095106435,
+        "limitedFraction": 0,
+        "dc": 0.000031225643339428205,
+        "firings": 75,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1224919774648106,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v6",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -39.748556813879866,
+        "peakDbFS": -30.957027829299047,
+        "limitedFraction": 0,
+        "dc": 0.000004047984262806101,
+        "firings": 169,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -40.517060746665095,
+        "peakDbFS": -31.57086221898204,
+        "limitedFraction": 0,
+        "dc": 0.000006788607504039268,
+        "firings": 169,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.0560042289531892,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v8",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -51.052943070207135,
+        "peakDbFS": -40.524911814496576,
+        "limitedFraction": 0,
+        "dc": 0.0000011352861550680265,
+        "firings": 28,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -50.98836221589019,
+        "peakDbFS": -40.44267238611863,
+        "limitedFraction": 0,
+        "dc": -0.000007397279584649531,
+        "firings": 28,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v8",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -52.639825727427365,
+        "peakDbFS": -40.157789952489296,
+        "limitedFraction": 0,
+        "dc": 0.00000632126720015889,
+        "firings": 100,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -51.68824430246447,
+        "peakDbFS": -39.929120622733066,
+        "limitedFraction": 0,
+        "dc": 0.000006231337587028657,
+        "firings": 100,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v8",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -40.50478624175188,
+        "peakDbFS": -28.101004259878533,
+        "limitedFraction": 0,
+        "dc": 0.00002580032513942646,
+        "firings": 100,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -41.01235486241553,
+        "peakDbFS": -28.52927772988387,
+        "limitedFraction": 0,
+        "dc": 0.000019066659372573537,
+        "firings": 100,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1224919774648106,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v8",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -37.927727630229946,
+        "peakDbFS": -27.261821693508463,
+        "limitedFraction": 0,
+        "dc": 0.00001710509358303142,
+        "firings": 225,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -39.39272042967982,
+        "peakDbFS": -28.729386656118514,
+        "limitedFraction": 0,
+        "dc": 0.000013322204483467441,
+        "firings": 225,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.0560042289531892,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v10",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -54.813298317567515,
+        "peakDbFS": -46.18724991389229,
+        "limitedFraction": 0,
+        "dc": -0.00000919303864531521,
+        "firings": 35,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -54.42403187780435,
+        "peakDbFS": -46.24549256467774,
+        "limitedFraction": 0,
+        "dc": 0.000014464452759143591,
+        "firings": 35,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v10",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -52.81249796489704,
+        "peakDbFS": -43.87023262504245,
+        "limitedFraction": 0,
+        "dc": 0.000007255037714502262,
+        "firings": 125,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -51.97461186955316,
+        "peakDbFS": -43.16423517191243,
+        "limitedFraction": 0,
+        "dc": 0.0000065810814731563636,
+        "firings": 125,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v10",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -40.0134619057011,
+        "peakDbFS": -30.78884603651872,
+        "limitedFraction": 0,
+        "dc": 0.000031383582161044246,
+        "firings": 125,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -40.47478110430035,
+        "peakDbFS": -31.277048338908074,
+        "limitedFraction": 0,
+        "dc": 0.000022769995195382197,
+        "firings": 125,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1224919774648106,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v10",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -40.894820744169174,
+        "peakDbFS": -29.6551292064403,
+        "limitedFraction": 0,
+        "dc": 0.000011408049301890664,
+        "firings": 281,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -42.073019635016664,
+        "peakDbFS": -31.68518872484551,
+        "limitedFraction": 0,
+        "dc": 0.000002085356844922825,
+        "firings": 281,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.0560042289531892,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v12",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -52.99334404084698,
+        "peakDbFS": -42.2327789084191,
+        "limitedFraction": 0,
+        "dc": 0.00001671979741298505,
+        "firings": 43,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -52.94937255424584,
+        "peakDbFS": -42.947842810565945,
+        "limitedFraction": 0,
+        "dc": 0.00002622669458910898,
+        "firings": 43,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v12",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -49.80917594689197,
+        "peakDbFS": -39.0040888295826,
+        "limitedFraction": 0,
+        "dc": -0.000002943860473302013,
+        "firings": 150,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -48.988209634318586,
+        "peakDbFS": -39.202719297576934,
+        "limitedFraction": 0,
+        "dc": -0.000006773866156960601,
+        "firings": 150,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v12",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -37.56977922897021,
+        "peakDbFS": -26.718178964325098,
+        "limitedFraction": 0,
+        "dc": -0.000015223487594020566,
+        "firings": 150,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -38.09989844713087,
+        "peakDbFS": -28.518530216991444,
+        "limitedFraction": 0,
+        "dc": -0.000023484490769826332,
+        "firings": 150,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1224919774648106,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "v12",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -36.51893633886635,
+        "peakDbFS": -27.616537731306728,
+        "limitedFraction": 0,
+        "dc": 0.00004481032824156245,
+        "firings": 338,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -37.63898624447447,
+        "peakDbFS": -29.163813201872387,
+        "limitedFraction": 0,
+        "dc": 0.00002047025150460457,
+        "firings": 338,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.0560042289531892,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "vr5",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -48.66917947133116,
+        "peakDbFS": -39.70880124056989,
+        "limitedFraction": 0,
+        "dc": 0.00005192542214272592,
+        "firings": 18,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -48.48055929209111,
+        "peakDbFS": -39.811117273536574,
+        "limitedFraction": 0,
+        "dc": 0.00003434911094171017,
+        "firings": 18,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "vr5",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -49.04007994297321,
+        "peakDbFS": -41.54612850791985,
+        "limitedFraction": 0,
+        "dc": 0.000021941108729141083,
+        "firings": 62,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -48.13745247017728,
+        "peakDbFS": -41.039458338011265,
+        "limitedFraction": 0,
+        "dc": 0.000010911539242416215,
+        "firings": 62,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "vr5",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -36.452658339009275,
+        "peakDbFS": -28.50388510529905,
+        "limitedFraction": 0,
+        "dc": 0.00008993761147757279,
+        "firings": 62,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -37.256757614301776,
+        "peakDbFS": -28.647936190162998,
+        "limitedFraction": 0,
+        "dc": 0.00003466472905782524,
+        "firings": 62,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1224919774648106,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "vr5",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -36.744591658191254,
+        "peakDbFS": -28.61502742360194,
+        "limitedFraction": 0,
+        "dc": -0.0000032988783150605397,
+        "firings": 141,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -38.27684761124255,
+        "peakDbFS": -29.51757421065605,
+        "limitedFraction": 0,
+        "dc": 0.000008686488113953141,
+        "firings": 141,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.0560042289531892,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "vr6",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -49.924081403746854,
+        "peakDbFS": -43.285625960639614,
+        "limitedFraction": 0,
+        "dc": 0.00005194849645186407,
+        "firings": 21,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -49.470835384585826,
+        "peakDbFS": -43.1715710503288,
+        "limitedFraction": 0,
+        "dc": 0.00003183594283482735,
+        "firings": 21,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "vr6",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -53.83802385271548,
+        "peakDbFS": -45.36644635514655,
+        "limitedFraction": 0,
+        "dc": -0.0000073344396312835095,
+        "firings": 75,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -52.80791268110158,
+        "peakDbFS": -44.94585931274172,
+        "limitedFraction": 0,
+        "dc": -0.000003687505198157535,
+        "firings": 75,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "vr6",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -41.249575164704304,
+        "peakDbFS": -32.870900669072576,
+        "limitedFraction": 0,
+        "dc": -0.00002478381072079357,
+        "firings": 75,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -41.57144233251109,
+        "peakDbFS": -33.08416706157776,
+        "limitedFraction": 0,
+        "dc": -0.000012044703460341267,
+        "firings": 75,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1224919774648106,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "vr6",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -38.93978675979122,
+        "peakDbFS": -29.487488511257936,
+        "limitedFraction": 0,
+        "dc": 0.000020650046110796283,
+        "firings": 169,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -39.81236285521096,
+        "peakDbFS": -30.327351003501178,
+        "limitedFraction": 0,
+        "dc": 0.000015377432276875027,
+        "firings": 169,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.0560042289531892,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "w8",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -51.713005716541865,
+        "peakDbFS": -43.764221775404266,
+        "limitedFraction": 0,
+        "dc": -0.000021304537030522717,
+        "firings": 28,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -51.37787121445393,
+        "peakDbFS": -43.87964814753811,
+        "limitedFraction": 0,
+        "dc": -0.000029603081762932512,
+        "firings": 28,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "w8",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -51.17465508558531,
+        "peakDbFS": -42.07309724515332,
+        "limitedFraction": 0,
+        "dc": -0.000004292477485528327,
+        "firings": 100,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -49.95425448115064,
+        "peakDbFS": -41.66596809177456,
+        "limitedFraction": 0,
+        "dc": -0.0000026516184359078573,
+        "firings": 100,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "w8",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -38.45486626109556,
+        "peakDbFS": -29.82939127140098,
+        "limitedFraction": 0,
+        "dc": -0.000020476121308905417,
+        "firings": 100,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -38.66378264619972,
+        "peakDbFS": -30.13356583312205,
+        "limitedFraction": 0,
+        "dc": -0.000013330032106737343,
+        "firings": 100,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1224919774648106,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "w8",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -36.484952892900125,
+        "peakDbFS": -28.14904263861317,
+        "limitedFraction": 0,
+        "dc": -0.0000089388321909359,
+        "firings": 225,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -37.45330219173742,
+        "peakDbFS": -29.468984508560222,
+        "limitedFraction": 0,
+        "dc": -0.000001345811327899243,
+        "firings": 225,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.0560042289531892,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "w12",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -55.53511140340074,
+        "peakDbFS": -46.31770694673257,
+        "limitedFraction": 0,
+        "dc": 0.000010774221730589763,
+        "firings": 43,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -55.41721253582405,
+        "peakDbFS": -47.392730583489325,
+        "limitedFraction": 0,
+        "dc": 0.0000041326281083043524,
+        "firings": 43,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "w12",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -49.907668251981114,
+        "peakDbFS": -42.44616383528606,
+        "limitedFraction": 0,
+        "dc": 0.0000026088997406411794,
+        "firings": 150,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -48.98692896004861,
+        "peakDbFS": -42.09230080627308,
+        "limitedFraction": 0,
+        "dc": -0.00000127520427018738,
+        "firings": 150,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "w12",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -36.9996666190991,
+        "peakDbFS": -29.39174403817162,
+        "limitedFraction": 0,
+        "dc": 0.000009765341980706945,
+        "firings": 150,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -37.505432118406034,
+        "peakDbFS": -30.060088925294927,
+        "limitedFraction": 0,
+        "dc": -0.000005920269391741149,
+        "firings": 150,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1224919774648106,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "w12",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -37.562665605966025,
+        "peakDbFS": -28.15244010563262,
+        "limitedFraction": 0,
+        "dc": -0.000004871894678863001,
+        "firings": 338,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -38.35768516660279,
+        "peakDbFS": -30.306516450360842,
+        "limitedFraction": 0,
+        "dc": 0.000012163976806086907,
+        "firings": 338,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.0560042289531892,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "w16",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -54.03001440161656,
+        "peakDbFS": -47.97685584653543,
+        "limitedFraction": 0,
+        "dc": -0.000005668252761924241,
+        "firings": 57,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -53.70303134711019,
+        "peakDbFS": -48.020652297602396,
+        "limitedFraction": 0,
+        "dc": 0.000010431845772633575,
+        "firings": 57,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "w16",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -55.55871787070092,
+        "peakDbFS": -45.47590851136877,
+        "limitedFraction": 0,
+        "dc": -0.0000013424168574104932,
+        "firings": 200,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -54.99043103161774,
+        "peakDbFS": -44.69732880487776,
+        "limitedFraction": 0,
+        "dc": -0.0000010456289530351825,
+        "firings": 200,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "w16",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -42.708164126022396,
+        "peakDbFS": -32.16555135303378,
+        "limitedFraction": 0,
+        "dc": -0.000008024429900698878,
+        "firings": 200,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -43.157682715617156,
+        "peakDbFS": -32.5784370075509,
+        "limitedFraction": 0,
+        "dc": -0.0000037301991857647265,
+        "firings": 200,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1224919774648106,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "w16",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -39.73207004551851,
+        "peakDbFS": -30.878883392274584,
+        "limitedFraction": 0,
+        "dc": 8.066340595353786e-7,
+        "firings": 450,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -40.46594928026263,
+        "peakDbFS": -32.142188037255714,
+        "limitedFraction": 0,
+        "dc": -0.000009853408387910105,
+        "firings": 450,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.0560042289531892,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "flat4",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -48.574346542147175,
+        "peakDbFS": -39.13054804630195,
+        "limitedFraction": 0,
+        "dc": -0.00003822088132830647,
+        "firings": 14,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -48.267255318851845,
+        "peakDbFS": -38.596611633847935,
+        "limitedFraction": 0,
+        "dc": -0.000015010128579778066,
+        "firings": 14,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "flat4",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -45.57067377168592,
+        "peakDbFS": -35.985235065347815,
+        "limitedFraction": 0,
+        "dc": 0.000008734103006368952,
+        "firings": 50,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -44.94943762177566,
+        "peakDbFS": -36.12140709076309,
+        "limitedFraction": 0,
+        "dc": 0.000003955790648969,
+        "firings": 50,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "flat4",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -33.289435703524155,
+        "peakDbFS": -23.718438056759588,
+        "limitedFraction": 0,
+        "dc": 0.000030015500935017554,
+        "firings": 50,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -34.489082054879695,
+        "peakDbFS": -25.024515261902174,
+        "limitedFraction": 0,
+        "dc": 0.000012496448075440789,
+        "firings": 50,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1224919774648106,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "flat4",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -33.89351489786076,
+        "peakDbFS": -24.79726248302886,
+        "limitedFraction": 0,
+        "dc": -0.00007078240772817066,
+        "firings": 113,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -35.78480157869517,
+        "peakDbFS": -26.996579292015397,
+        "limitedFraction": 0,
+        "dc": -0.00004512903488875343,
+        "firings": 113,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.0560042289531892,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "flat6",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -52.213825755244926,
+        "peakDbFS": -43.14049053364079,
+        "limitedFraction": 0,
+        "dc": 0.000010311097601818144,
+        "firings": 21,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -51.4190701702016,
+        "peakDbFS": -42.65815717456703,
+        "limitedFraction": 0,
+        "dc": 0.00001691558084488187,
+        "firings": 21,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "flat6",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -53.705561435128445,
+        "peakDbFS": -41.96941145284072,
+        "limitedFraction": 0,
+        "dc": 0.000008084792527585998,
+        "firings": 75,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -52.77482628340488,
+        "peakDbFS": -41.92606402402555,
+        "limitedFraction": 0,
+        "dc": -0.000009097932747723615,
+        "firings": 75,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "flat6",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -41.054329156109056,
+        "peakDbFS": -28.991470433402053,
+        "limitedFraction": 0,
+        "dc": 0.000033570895875166646,
+        "firings": 75,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -41.72482523896058,
+        "peakDbFS": -30.005809680857286,
+        "limitedFraction": 0,
+        "dc": -0.000027361922205857266,
+        "firings": 75,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1224919774648106,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "flat6",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -41.31090445135075,
+        "peakDbFS": -29.506195238059824,
+        "limitedFraction": 0,
+        "dc": 0.000009763198603187877,
+        "firings": 169,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -42.00803003630156,
+        "peakDbFS": -30.69081840765854,
+        "limitedFraction": 0,
+        "dc": 0.000013119925897420608,
+        "firings": 169,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.0560042289531892,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "rotary2",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -45.14189213472822,
+        "peakDbFS": -37.0498470846579,
+        "limitedFraction": 0,
+        "dc": -0.000004220490660954189,
+        "firings": 14,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -45.26151485480889,
+        "peakDbFS": -37.13108697577879,
+        "limitedFraction": 0,
+        "dc": -0.000012611575599370447,
+        "firings": 14,
+        "operating": {
+          "kind": "rotary",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 173,
+          "intakeDuration": 130,
+          "exhaustOpen": 70,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "rotary2",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -44.6117539435115,
+        "peakDbFS": -36.47912237827644,
+        "limitedFraction": 0,
+        "dc": 0.0000038812648708105346,
+        "firings": 50,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -43.81809831558493,
+        "peakDbFS": -36.1422937816997,
+        "limitedFraction": 0,
+        "dc": 0.000005488817182344185,
+        "firings": 50,
+        "operating": {
+          "kind": "rotary",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 173,
+          "intakeDuration": 130,
+          "exhaustOpen": 70,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "rotary2",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -32.360584558917616,
+        "peakDbFS": -24.2410633508009,
+        "limitedFraction": 0,
+        "dc": 0.000016067226095119478,
+        "firings": 50,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -33.33176864148868,
+        "peakDbFS": -25.094762566442764,
+        "limitedFraction": 0,
+        "dc": 0.000014431094309604168,
+        "firings": 50,
+        "operating": {
+          "kind": "rotary",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 173,
+          "intakeDuration": 130,
+          "exhaustOpen": 70,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1224919774648106,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "rotary2",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -30.687160705849955,
+        "peakDbFS": -22.92375334221721,
+        "limitedFraction": 0,
+        "dc": 0.00013764089696263678,
+        "firings": 112,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -32.52199130615424,
+        "peakDbFS": -24.643095432246483,
+        "limitedFraction": 0,
+        "dc": 0.00009868012915618172,
+        "firings": 112,
+        "operating": {
+          "kind": "rotary",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 173,
+          "intakeDuration": 130,
+          "exhaustOpen": 70,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.0560042289531892,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "rotary3",
+      "tag": "idle",
+      "rpm": 850,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -44.18639039086408,
+        "peakDbFS": -38.452841802195145,
+        "limitedFraction": 0,
+        "dc": -0.00005681323270977952,
+        "firings": 21,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -43.75148485397962,
+        "peakDbFS": -38.22734154002485,
+        "limitedFraction": 0,
+        "dc": -0.00005317316238597041,
+        "firings": 21,
+        "operating": {
+          "kind": "rotary",
+          "nominalTiming": true,
+          "rpm": 850,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 173,
+          "intakeDuration": 130,
+          "exhaustOpen": 70,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "rotary3",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -45.79838483312088,
+        "peakDbFS": -41.34576509803363,
+        "limitedFraction": 0,
+        "dc": 0.000009137380753703678,
+        "firings": 75,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -45.68418943367921,
+        "peakDbFS": -40.66276686522733,
+        "limitedFraction": 0,
+        "dc": 0.000007705275920023988,
+        "firings": 75,
+        "operating": {
+          "kind": "rotary",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 173,
+          "intakeDuration": 130,
+          "exhaustOpen": 70,
+          "widthFactor": 1.0958691748003249,
+          "drive": 0.3316127591643895,
+          "irregularity": 0.7581804623955587,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "rotary3",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -33.52051507792187,
+        "peakDbFS": -29.072769782400947,
+        "limitedFraction": 0,
+        "dc": 0.000036551013875054917,
+        "firings": 75,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -34.93196212535469,
+        "peakDbFS": -30.140287887391516,
+        "limitedFraction": 0,
+        "dc": 0.000025348841926032812,
+        "firings": 75,
+        "operating": {
+          "kind": "rotary",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.32330825199675284,
+          "intakeOpen": 173,
+          "intakeDuration": 130,
+          "exhaustOpen": 70,
+          "widthFactor": 0.9796691815140686,
+          "drive": 1.1224919774648106,
+          "irregularity": 0.5391353562227837,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "rotary3",
+      "tag": "high",
+      "rpm": 6750,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -30.852406587347932,
+        "peakDbFS": -24.577621872360822,
+        "limitedFraction": 0,
+        "dc": -0.0000345201738343063,
+        "firings": 169,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -32.752500021935056,
+        "peakDbFS": -26.82735605015905,
+        "limitedFraction": 0,
+        "dc": -0.00003432023907448783,
+        "firings": 169,
+        "operating": {
+          "kind": "rotary",
+          "nominalTiming": true,
+          "rpm": 6750,
+          "load": 0.949999952044687,
+          "speed": 0.8872179938515545,
+          "intakeOpen": 173,
+          "intakeDuration": 130,
+          "exhaustOpen": 70,
+          "widthFactor": 0.9232782073285885,
+          "drive": 1.0560042289531892,
+          "irregularity": 0.3815225728278041,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "diesel4t-4",
+      "tag": "idle",
+      "rpm": 750,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -49.05773213457757,
+        "peakDbFS": -36.29141575906283,
+        "limitedFraction": 0,
+        "dc": 0.000035652968576760595,
+        "firings": 12,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -48.634386910783505,
+        "peakDbFS": -36.33976515966607,
+        "limitedFraction": 0,
+        "dc": 0.00007358389578546314,
+        "firings": 12,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 750,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "diesel4t-4",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -48.28601930791908,
+        "peakDbFS": -34.305033473601945,
+        "limitedFraction": 0,
+        "dc": -0.0000021978718006948312,
+        "firings": 50,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -47.433428851057386,
+        "peakDbFS": -38.04763217379645,
+        "limitedFraction": 0,
+        "dc": -3.906654103231818e-7,
+        "firings": 50,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.5999999653335087,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0682000034666492,
+          "drive": 0.33062779809260956,
+          "irregularity": 0.5912800209108275,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "diesel4t-4",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -36.33583223359431,
+        "peakDbFS": -24.682498940033874,
+        "limitedFraction": 0,
+        "dc": -0.00000887158653103511,
+        "firings": 50,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -37.09952623010992,
+        "peakDbFS": -26.728669681129578,
+        "limitedFraction": 0,
+        "dc": -8.899463257619507e-7,
+        "firings": 50,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.5999999653335087,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.952000010180393,
+          "drive": 1.1191579353610805,
+          "irregularity": 0.46180001717031377,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "diesel4t-4",
+      "tag": "high",
+      "rpm": 4050,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -35.7891933203581,
+        "peakDbFS": -25.431085339752993,
+        "limitedFraction": 0,
+        "dc": -0.00005557059806415438,
+        "firings": 68,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -36.39442312208236,
+        "peakDbFS": -26.01513360790472,
+        "limitedFraction": 0,
+        "dc": -0.00003803230239279004,
+        "firings": 68,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 4050,
+          "load": 0.949999952044687,
+          "speed": 0.8799999491558133,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9240000117981626,
+          "drive": 1.0581236781700845,
+          "irregularity": 0.38354001645525976,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "diesel2t-4",
+      "tag": "idle",
+      "rpm": 650,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -46.240364063161785,
+        "peakDbFS": -36.09786447695954,
+        "limitedFraction": 0,
+        "dc": -0.00007236911971228498,
+        "firings": 22,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -45.03460963895668,
+        "peakDbFS": -35.20155495262546,
+        "limitedFraction": 0,
+        "dc": -0.00008463374216417289,
+        "firings": 22,
+        "operating": {
+          "kind": "uniflow",
+          "nominalTiming": true,
+          "rpm": 650,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 130,
+          "intakeDuration": 100,
+          "exhaustOpen": 110,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "diesel2t-4",
+      "tag": "mid-low",
+      "rpm": 2560,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -42.711363756825065,
+        "peakDbFS": -32.99818592678646,
+        "limitedFraction": 0,
+        "dc": -0.0000191457092782637,
+        "firings": 85,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -41.27721891088846,
+        "peakDbFS": -32.01374351946856,
+        "limitedFraction": 0,
+        "dc": -0.00002183486930776433,
+        "firings": 85,
+        "operating": {
+          "kind": "uniflow",
+          "nominalTiming": true,
+          "rpm": 2560,
+          "load": 0.12,
+          "speed": 0.7490195645666677,
+          "intakeOpen": 130,
+          "intakeDuration": 100,
+          "exhaustOpen": 110,
+          "widthFactor": 1.0532980435433332,
+          "drive": 0.32278282179593043,
+          "irregularity": 0.501391398653386,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "diesel2t-4",
+      "tag": "mid-high",
+      "rpm": 2560,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -30.729550932167193,
+        "peakDbFS": -22.584161468930553,
+        "limitedFraction": 0,
+        "dc": -0.00007810750910346673,
+        "firings": 85,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -30.79234246672209,
+        "peakDbFS": -22.685336990801922,
+        "limitedFraction": 0,
+        "dc": -0.00008220138733036435,
+        "firings": 85,
+        "operating": {
+          "kind": "uniflow",
+          "nominalTiming": true,
+          "rpm": 2560,
+          "load": 0.949999952044687,
+          "speed": 0.7490195645666677,
+          "intakeOpen": 130,
+          "intakeDuration": 100,
+          "exhaustOpen": 110,
+          "widthFactor": 0.9370980502570772,
+          "drive": 1.1299801806398375,
+          "irregularity": 0.42014903639759604,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "diesel2t-4",
+      "tag": "high",
+      "rpm": 2880,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -31.913997672491824,
+        "peakDbFS": -23.75561802362396,
+        "limitedFraction": 0,
+        "dc": -0.000010138188483134304,
+        "firings": 96,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -32.17048684232659,
+        "peakDbFS": -23.710414227771686,
+        "limitedFraction": 0,
+        "dc": -0.000007911499827539523,
+        "firings": 96,
+        "operating": {
+          "kind": "uniflow",
+          "nominalTiming": true,
+          "rpm": 2880,
+          "load": 0.949999952044687,
+          "speed": 0.874509753394591,
+          "intakeOpen": 130,
+          "intakeDuration": 100,
+          "exhaustOpen": 110,
+          "widthFactor": 0.9245490313742848,
+          "drive": 1.0973400420871442,
+          "irregularity": 0.38507452627320216,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "diesel4t-6",
+      "tag": "idle",
+      "rpm": 750,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -49.02292942510853,
+        "peakDbFS": -38.46441864306942,
+        "limitedFraction": 0,
+        "dc": 0.00004401829391357481,
+        "firings": 19,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -48.54449239179448,
+        "peakDbFS": -38.32006509079028,
+        "limitedFraction": 0,
+        "dc": 0.000039329626907674504,
+        "firings": 19,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 750,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "diesel4t-6",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -46.27387665102829,
+        "peakDbFS": -38.78064123240856,
+        "limitedFraction": 0,
+        "dc": 0.0000074200311027424155,
+        "firings": 75,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -45.213494482121675,
+        "peakDbFS": -37.94307406199157,
+        "limitedFraction": 0,
+        "dc": -0.000002646144663329945,
+        "firings": 75,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.5999999653335087,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 1.0682000034666492,
+          "drive": 0.33062779809260956,
+          "irregularity": 0.5912800209108275,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "diesel4t-6",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -34.657334651143906,
+        "peakDbFS": -26.40330850693718,
+        "limitedFraction": 0,
+        "dc": 0.000030024987753191904,
+        "firings": 75,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -35.347297248000615,
+        "peakDbFS": -27.136288736314288,
+        "limitedFraction": 0,
+        "dc": -0.000005272605312672254,
+        "firings": 75,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.5999999653335087,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.952000010180393,
+          "drive": 1.1191579353610805,
+          "irregularity": 0.46180001717031377,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "diesel4t-6",
+      "tag": "high",
+      "rpm": 4050,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -36.72475536833073,
+        "peakDbFS": -27.466888490868815,
+        "limitedFraction": 0,
+        "dc": -0.000009565112454169605,
+        "firings": 101,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -37.295004357947825,
+        "peakDbFS": -27.415544048584618,
+        "limitedFraction": 0,
+        "dc": -0.000009285051784595282,
+        "firings": 101,
+        "operating": {
+          "kind": "four-stroke",
+          "nominalTiming": true,
+          "rpm": 4050,
+          "load": 0.949999952044687,
+          "speed": 0.8799999491558133,
+          "intakeOpen": 348,
+          "intakeDuration": 216,
+          "exhaustOpen": 130,
+          "widthFactor": 0.9240000117981626,
+          "drive": 1.0581236781700845,
+          "irregularity": 0.38354001645525976,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "diesel2t-6",
+      "tag": "idle",
+      "rpm": 650,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -46.44707456021594,
+        "peakDbFS": -38.850287635518576,
+        "limitedFraction": 0,
+        "dc": -0.00004773154189576386,
+        "firings": 32,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -45.63121210339867,
+        "peakDbFS": -37.90767831284458,
+        "limitedFraction": 0,
+        "dc": -0.00004935713326764073,
+        "firings": 32,
+        "operating": {
+          "kind": "uniflow",
+          "nominalTiming": true,
+          "rpm": 650,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 130,
+          "intakeDuration": 100,
+          "exhaustOpen": 110,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "diesel2t-6",
+      "tag": "mid-low",
+      "rpm": 2560,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -45.145709473765415,
+        "peakDbFS": -35.92418161176357,
+        "limitedFraction": 0,
+        "dc": 0.0000045459864399825716,
+        "firings": 128,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -44.074430383931855,
+        "peakDbFS": -35.02673613368852,
+        "limitedFraction": 0,
+        "dc": 0.00000423763103331101,
+        "firings": 128,
+        "operating": {
+          "kind": "uniflow",
+          "nominalTiming": true,
+          "rpm": 2560,
+          "load": 0.12,
+          "speed": 0.7490195645666677,
+          "intakeOpen": 130,
+          "intakeDuration": 100,
+          "exhaustOpen": 110,
+          "widthFactor": 1.0532980435433332,
+          "drive": 0.32278282179593043,
+          "irregularity": 0.501391398653386,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "diesel2t-6",
+      "tag": "mid-high",
+      "rpm": 2560,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -33.84149409925505,
+        "peakDbFS": -25.9102275206391,
+        "limitedFraction": 0,
+        "dc": 0.000019275461724888078,
+        "firings": 128,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -34.040625029852876,
+        "peakDbFS": -25.693509055701092,
+        "limitedFraction": 0,
+        "dc": 0.00001620267952674297,
+        "firings": 128,
+        "operating": {
+          "kind": "uniflow",
+          "nominalTiming": true,
+          "rpm": 2560,
+          "load": 0.949999952044687,
+          "speed": 0.7490195645666677,
+          "intakeOpen": 130,
+          "intakeDuration": 100,
+          "exhaustOpen": 110,
+          "widthFactor": 0.9370980502570772,
+          "drive": 1.1299801806398375,
+          "irregularity": 0.42014903639759604,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "diesel2t-6",
+      "tag": "high",
+      "rpm": 2880,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -34.232697551123195,
+        "peakDbFS": -26.73238460025094,
+        "limitedFraction": 0,
+        "dc": 0.000010081946306921277,
+        "firings": 144,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -34.93269791092984,
+        "peakDbFS": -27.4323947206145,
+        "limitedFraction": 0,
+        "dc": 0.000003828935268597398,
+        "firings": 144,
+        "operating": {
+          "kind": "uniflow",
+          "nominalTiming": true,
+          "rpm": 2880,
+          "load": 0.949999952044687,
+          "speed": 0.874509753394591,
+          "intakeOpen": 130,
+          "intakeDuration": 100,
+          "exhaustOpen": 110,
+          "widthFactor": 0.9245490313742848,
+          "drive": 1.0973400420871442,
+          "irregularity": 0.38507452627320216,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "gas2t-1",
+      "tag": "idle",
+      "rpm": 1400,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -51.30536628507152,
+        "peakDbFS": -34.14347617816874,
+        "limitedFraction": 0,
+        "dc": 0.000007331168179151522,
+        "firings": 12,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -49.674654603631446,
+        "peakDbFS": -32.88779905446738,
+        "limitedFraction": 0,
+        "dc": -0.000002294884744943821,
+        "firings": 12,
+        "operating": {
+          "kind": "two-stroke",
+          "nominalTiming": true,
+          "rpm": 1400,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 198,
+          "intakeDuration": 144,
+          "exhaustOpen": 105,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "gas2t-1",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -50.82235696973146,
+        "peakDbFS": -34.06573094023106,
+        "limitedFraction": 0,
+        "dc": 4.813090224920861e-8,
+        "firings": 25,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -48.96980162381457,
+        "peakDbFS": -32.728829878791295,
+        "limitedFraction": 0,
+        "dc": -6.178196866099257e-8,
+        "firings": 25,
+        "operating": {
+          "kind": "two-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.1758241656654971,
+          "intakeOpen": 198,
+          "intakeDuration": 144,
+          "exhaustOpen": 105,
+          "widthFactor": 1.1106175834334504,
+          "drive": 0.32538601007405676,
+          "irregularity": 0.8471428632705722,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "gas2t-1",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -38.60210143716918,
+        "peakDbFS": -21.896911883107833,
+        "limitedFraction": 0,
+        "dc": 1.8901526115322548e-7,
+        "firings": 25,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -38.78201868450292,
+        "peakDbFS": -22.284514208676075,
+        "limitedFraction": 0,
+        "dc": -7.831286822294671e-8,
+        "firings": 25,
+        "operating": {
+          "kind": "two-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.1758241656654971,
+          "intakeOpen": 198,
+          "intakeDuration": 144,
+          "exhaustOpen": 105,
+          "widthFactor": 0.9944175901471941,
+          "drive": 1.1014147549924391,
+          "irregularity": 0.5803571611107015,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "gas2t-1",
+      "tag": "high",
+      "rpm": 9450,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -38.96915494943265,
+        "peakDbFS": -22.977961596698428,
+        "limitedFraction": 0,
+        "dc": 3.1294107200596175e-7,
+        "firings": 79,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -39.39483501846316,
+        "peakDbFS": -23.895651902773913,
+        "limitedFraction": 0,
+        "dc": -0.000006631297792152231,
+        "firings": 79,
+        "operating": {
+          "kind": "two-stroke",
+          "nominalTiming": true,
+          "rpm": 9450,
+          "load": 0.949999952044687,
+          "speed": 0.8846153335045325,
+          "intakeOpen": 198,
+          "intakeDuration": 144,
+          "exhaustOpen": 105,
+          "widthFactor": 0.9235384733632906,
+          "drive": 1.0567705382874502,
+          "irregularity": 0.3822500164434732,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "gas2t-2",
+      "tag": "idle",
+      "rpm": 1400,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -51.30157493102465,
+        "peakDbFS": -36.90686043952306,
+        "limitedFraction": 0,
+        "dc": 0.000009529322139189737,
+        "firings": 23,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -49.65226424420347,
+        "peakDbFS": -36.05527447804083,
+        "limitedFraction": 0,
+        "dc": 0.000011979505689527336,
+        "firings": 23,
+        "operating": {
+          "kind": "two-stroke",
+          "nominalTiming": true,
+          "rpm": 1400,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 198,
+          "intakeDuration": 144,
+          "exhaustOpen": 105,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "gas2t-2",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -51.500415346490044,
+        "peakDbFS": -37.42268656909636,
+        "limitedFraction": 0,
+        "dc": 3.413916027983567e-7,
+        "firings": 50,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -49.413152451079874,
+        "peakDbFS": -35.807413894482245,
+        "limitedFraction": 0,
+        "dc": 4.69456152506485e-7,
+        "firings": 50,
+        "operating": {
+          "kind": "two-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.1758241656654971,
+          "intakeOpen": 198,
+          "intakeDuration": 144,
+          "exhaustOpen": 105,
+          "widthFactor": 1.1106175834334504,
+          "drive": 0.32538601007405676,
+          "irregularity": 0.8471428632705722,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "gas2t-2",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -39.28164046648299,
+        "peakDbFS": -25.246022907107847,
+        "limitedFraction": 0,
+        "dc": 0.0000014904880594000924,
+        "firings": 50,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -39.121381663814894,
+        "peakDbFS": -25.38537940146252,
+        "limitedFraction": 0,
+        "dc": 0.0000011293554408220462,
+        "firings": 50,
+        "operating": {
+          "kind": "two-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.1758241656654971,
+          "intakeOpen": 198,
+          "intakeDuration": 144,
+          "exhaustOpen": 105,
+          "widthFactor": 0.9944175901471941,
+          "drive": 1.1014147549924391,
+          "irregularity": 0.5803571611107015,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "gas2t-2",
+      "tag": "high",
+      "rpm": 9450,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -38.66971726653213,
+        "peakDbFS": -26.019156306157104,
+        "limitedFraction": 0,
+        "dc": -0.000014741606549729708,
+        "firings": 158,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -39.574206784186714,
+        "peakDbFS": -27.020615289445594,
+        "limitedFraction": 0,
+        "dc": -0.000009773943449579319,
+        "firings": 158,
+        "operating": {
+          "kind": "two-stroke",
+          "nominalTiming": true,
+          "rpm": 9450,
+          "load": 0.949999952044687,
+          "speed": 0.8846153335045325,
+          "intakeOpen": 198,
+          "intakeDuration": 144,
+          "exhaustOpen": 105,
+          "widthFactor": 0.9235384733632906,
+          "drive": 1.0567705382874502,
+          "irregularity": 0.3822500164434732,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "gas2t-3",
+      "tag": "idle",
+      "rpm": 1400,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -51.37597351112048,
+        "peakDbFS": -39.434852276022774,
+        "limitedFraction": 0,
+        "dc": -2.72551492097623e-7,
+        "firings": 35,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -48.67330462244247,
+        "peakDbFS": -37.66502062486913,
+        "limitedFraction": 0,
+        "dc": 5.962189533731655e-7,
+        "firings": 35,
+        "operating": {
+          "kind": "two-stroke",
+          "nominalTiming": true,
+          "rpm": 1400,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 198,
+          "intakeDuration": 144,
+          "exhaustOpen": 105,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "gas2t-3",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -51.29173820329248,
+        "peakDbFS": -39.620412383377115,
+        "limitedFraction": 0,
+        "dc": 5.633358284136814e-7,
+        "firings": 75,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -51.219785379260614,
+        "peakDbFS": -39.311553060725394,
+        "limitedFraction": 0,
+        "dc": 8.339233942984111e-7,
+        "firings": 75,
+        "operating": {
+          "kind": "two-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.1758241656654971,
+          "intakeOpen": 198,
+          "intakeDuration": 144,
+          "exhaustOpen": 105,
+          "widthFactor": 1.1106175834334504,
+          "drive": 0.32538601007405676,
+          "irregularity": 0.8471428632705722,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "gas2t-3",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -38.913798806474,
+        "peakDbFS": -27.316753521062566,
+        "limitedFraction": 0,
+        "dc": 0.000002438154652162812,
+        "firings": 75,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -41.14673997227812,
+        "peakDbFS": -28.983626587328622,
+        "limitedFraction": 0,
+        "dc": 0.0000027993122293890683,
+        "firings": 75,
+        "operating": {
+          "kind": "two-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.1758241656654971,
+          "intakeOpen": 198,
+          "intakeDuration": 144,
+          "exhaustOpen": 105,
+          "widthFactor": 0.9944175901471941,
+          "drive": 1.1014147549924391,
+          "irregularity": 0.5803571611107015,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "gas2t-3",
+      "tag": "high",
+      "rpm": 9450,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -38.746331099296654,
+        "peakDbFS": -27.94801973071637,
+        "limitedFraction": 0,
+        "dc": -0.000007214593769053495,
+        "firings": 236,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -39.334547554953296,
+        "peakDbFS": -28.072840288538814,
+        "limitedFraction": 0,
+        "dc": 8.882445244568359e-7,
+        "firings": 236,
+        "operating": {
+          "kind": "two-stroke",
+          "nominalTiming": true,
+          "rpm": 9450,
+          "load": 0.949999952044687,
+          "speed": 0.8846153335045325,
+          "intakeOpen": 198,
+          "intakeDuration": 144,
+          "exhaustOpen": 105,
+          "widthFactor": 0.9235384733632906,
+          "drive": 1.0567705382874502,
+          "irregularity": 0.3822500164434732,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "gas2t-4",
+      "tag": "idle",
+      "rpm": 1400,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -51.739916240279946,
+        "peakDbFS": -41.7216288887292,
+        "limitedFraction": 0,
+        "dc": 0.000007168395349492249,
+        "firings": 47,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -50.66847878684015,
+        "peakDbFS": -40.90388947097523,
+        "limitedFraction": 0,
+        "dc": -0.000004401028582687708,
+        "firings": 47,
+        "operating": {
+          "kind": "two-stroke",
+          "nominalTiming": true,
+          "rpm": 1400,
+          "load": 0.12,
+          "speed": 0,
+          "intakeOpen": 198,
+          "intakeDuration": 144,
+          "exhaustOpen": 105,
+          "widthFactor": 1.1282,
+          "drive": 0.3142330171734979,
+          "irregularity": 0.9532,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "gas2t-4",
+      "tag": "mid-low",
+      "rpm": 3000,
+      "load": 0.12,
+      "legacy": {
+        "rmsDbFS": -53.07780476406377,
+        "peakDbFS": -41.72884106309642,
+        "limitedFraction": 0,
+        "dc": 1.0502975449550327e-7,
+        "firings": 100,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -50.6743552117226,
+        "peakDbFS": -40.1500793047277,
+        "limitedFraction": 0,
+        "dc": 6.333711549533894e-7,
+        "firings": 100,
+        "operating": {
+          "kind": "two-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.12,
+          "speed": 0.1758241656654971,
+          "intakeOpen": 198,
+          "intakeDuration": 144,
+          "exhaustOpen": 105,
+          "widthFactor": 1.1106175834334504,
+          "drive": 0.32538601007405676,
+          "irregularity": 0.8471428632705722,
+          "fuelCut": 0,
+          "state": "light-load",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "gas2t-4",
+      "tag": "mid-high",
+      "rpm": 3000,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -40.87951479546569,
+        "peakDbFS": -29.53003410681465,
+        "limitedFraction": 0,
+        "dc": 2.795726886152129e-7,
+        "firings": 100,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -40.460840729969334,
+        "peakDbFS": -29.649474488860864,
+        "limitedFraction": 0,
+        "dc": 9.974597519512857e-7,
+        "firings": 100,
+        "operating": {
+          "kind": "two-stroke",
+          "nominalTiming": true,
+          "rpm": 3000,
+          "load": 0.949999952044687,
+          "speed": 0.1758241656654971,
+          "intakeOpen": 198,
+          "intakeDuration": 144,
+          "exhaustOpen": 105,
+          "widthFactor": 0.9944175901471941,
+          "drive": 1.1014147549924391,
+          "irregularity": 0.5803571611107015,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    },
+    {
+      "id": "gas2t-4",
+      "tag": "high",
+      "rpm": 9450,
+      "load": 0.95,
+      "legacy": {
+        "rmsDbFS": -39.05726225935234,
+        "peakDbFS": -30.536257751803117,
+        "limitedFraction": 0,
+        "dc": 0.0000020504850424811107,
+        "firings": 315,
+        "operating": null
+      },
+      "dynamic-v1": {
+        "rmsDbFS": -40.51273984493179,
+        "peakDbFS": -31.253363097167096,
+        "limitedFraction": 0,
+        "dc": 0.0000027056984504009353,
+        "firings": 315,
+        "operating": {
+          "kind": "two-stroke",
+          "nominalTiming": true,
+          "rpm": 9450,
+          "load": 0.949999952044687,
+          "speed": 0.8846153335045325,
+          "intakeOpen": 198,
+          "intakeDuration": 144,
+          "exhaustOpen": 105,
+          "widthFactor": 0.9235384733632906,
+          "drive": 1.0567705382874502,
+          "irregularity": 0.3822500164434732,
+          "fuelCut": 0,
+          "state": "loaded",
+          "combustionGain": 1
+        }
+      }
+    }
+  ],
+  "summary": {
+    "bases": 26,
+    "operatingPoints": 104,
+    "comparisons": 208,
+    "maxModernLimitedFraction": 0,
+    "allFinite": true,
+    "allMonitorHeadroom": true
+  }
+}

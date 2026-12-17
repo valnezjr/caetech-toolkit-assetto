@@ -1,5 +1,16 @@
 # Histórico
 
+## 17/12/2026 — LAB: núcleo comum de giro, carga e escuta
+
+- Base da branch: f611e4f. Núcleo experimental studio-research-36-lab1; main, Pages principal, conector e instaladores estáveis não são atualizados. Commit do laboratório: em preparação.
+- Fonte compartilhada: mapa nominal contínuo de giro/carga, envelopes por evento e variação correlacionada condicionada ao regime, para todas as bases. Diferenças explícitas entre 4T, 2T, diesel uniflow e rotativos; sem ajustes por marca/modelo. Comando/VVT deslocam referências nominais dos eventos, sem substituir geometria por EQ.
+- Transientes: soltadas progressivas a gasolina acionam alívio uma vez por evento; volume do turbo deixa de controlar pressão/enchimento. Overrun exige queda de giro e baixa carga, preserva baixa carga estável e respeita carburadores; retomada suavizada. Não é uma ECU ou modelo de torque calibrado.
+- Referência de nível: novos projetos LAB usam +5 dB em todas as famílias, incluindo Wankel; sem normalização/AGC por captura. Ganhos de projetos existentes não são reescritos. Modo legacy mantém o processamento anterior para comparar o mesmo motor/controles; renders históricos preservados.
+- Escuta: Fonte direta transparente e Cabine aproximada em camada posterior ao motor. Perspectiva acompanha A/B, projetos e renders de mistura; stems pré-master preservam a fonte. Cabine é filtro procedural, sem IR de um carro real.
+- Laboratório: 26 bases genéricas disponíveis em Projetos, seleção normal de arquitetura/ciclo mantida, botões Núcleo novo/anterior e Fonte direta/Cabine aproximada em Projeto e saída. Mantidos endereço local e calibração do pedal; ativação recuperada exige pedal solto. Estado anterior da bancada é guardado antes da primeira abertura desta revisão.
+- Validação: 232 testes aprovados na fonte isolada e teste obrigatório do núcleo aprovado. Matriz de 26 bases × 4 condições × 2 modelos: 208 comparações, finitas e dentro da margem do monitor, cadência preservada; proteção de pico não atuou nos 104 pontos do modelo novo a +5 dB. Testados 48/96 kHz, alívio em rampa, VVT, overrun e transparência da perspectiva. Chromium confirmou troca I5→W16, A/B de núcleo, escuta, partida e pedal simulado (82%, giro acima de 1.500 RPM); desktop e 390 px sem sobreposição dos controles sobre o motor. Não equivale a teste do pedal físico.
+- Limites: relações semiempíricas, sem curvas medidas de pressão/injeção, transferência acústica real ou aprovação auditiva. Backend 35 recusa projetos do núcleo 36 até existir conector compatível; este laboratório usa o renderizador do navegador. Sem novo teste no jogo.
+
 ## 17/12/2026 — Laboratório: primeiras reconstruções por onboard
 
 - Base pública preservada: 26fcac1. Experimento restrito à branch soundworks-audio-lab, núcleo studio-research-35 inalterado. Commit do laboratório: 0ebda8e, em 17/12/2026; não é atualização do Pages principal.

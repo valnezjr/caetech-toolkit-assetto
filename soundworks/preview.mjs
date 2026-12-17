@@ -1,21 +1,25 @@
-import {mountCaetechSuggestions} from './suggestions.mjs?v=a93044d12ccf';
-import {mountChoiceCards} from './choice-cards.mjs?v=a93044d12ccf';
-import {mountWorkflow,mountNotices} from './workflow-ui.mjs?v=a93044d12ccf';
-import {astonV8Reference,v8SourceStudy,v8OpenStudy,compactSourceStudy,dieselStudy,remainingSourceStudy} from './sound-references.mjs?v=a93044d12ccf';
-import {mountStudio} from './studio.mjs?v=a93044d12ccf';
-import {reference,VERSION} from './core.mjs?v=a93044d12ccf';
-import {channelIds,cleanMixer} from './mixer.mjs?v=a93044d12ccf';
-import {mountLibrary} from './library-ui.mjs?v=a93044d12ccf';
-import {mountProduction,workerJob} from './production-ui.mjs?v=a93044d12ccf';
-import {mountCalibration} from './calibration-ui.mjs?v=a93044d12ccf';
-import {defaultTone} from './tone.mjs?v=a93044d12ccf';
-import {defaultSound,effectDefaults} from './sound-design.mjs?v=a93044d12ccf';
-import {eventHz,migrateDefinition} from './definition.mjs?v=a93044d12ccf';
-import {drawEngine,drawResponse} from './visual.mjs?v=a93044d12ccf';
-import {mountPedals} from './pedals-ui.mjs?v=a93044d12ccf';
+import {mountCaetechSuggestions} from './suggestions.mjs?v=70c60ac78533';
+import {mountChoiceCards} from './choice-cards.mjs?v=70c60ac78533';
+import {mountWorkflow,mountNotices} from './workflow-ui.mjs?v=70c60ac78533';
+import {astonV8Reference,v8SourceStudy,v8OpenStudy,compactSourceStudy,dieselStudy,remainingSourceStudy} from './sound-references.mjs?v=70c60ac78533';
+import {mountStudio} from './studio.mjs?v=70c60ac78533';
+import {reference,VERSION} from './core.mjs?v=70c60ac78533';
+import {channelIds,cleanMixer} from './mixer.mjs?v=70c60ac78533';
+import {mountLibrary} from './library-ui.mjs?v=70c60ac78533';
+import {mountProduction,workerJob} from './production-ui.mjs?v=70c60ac78533';
+import {mountCalibration} from './calibration-ui.mjs?v=70c60ac78533';
+import {defaultTone} from './tone.mjs?v=70c60ac78533';
+import {defaultSound,effectDefaults} from './sound-design.mjs?v=70c60ac78533';
+import {eventHz,migrateDefinition} from './definition.mjs?v=70c60ac78533';
+import {drawEngine,drawResponse} from './visual.mjs?v=70c60ac78533';
+import {mountPedals} from './pedals-ui.mjs?v=70c60ac78533';
 const $=id=>document.getElementById(id),rpm=$('rpm'),load=$('load'),volume=$('volume'),play=$('play'),download=$('download'),status=$('status');
 let choiceCards;let library=null,production=null,studioHandle,mixerState=cleanMixer(),previewBalance=1;
 const format=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
+let perspective={mode:'source'};
+try{if(localStorage.getItem('soundworks-listening-perspective-v1')==='cabin-approx')perspective.mode='cabin-approx';}catch{}
+function setPerspective(value){perspective={mode:value?.mode==='cabin-approx'?'cabin-approx':'source'};try{localStorage.setItem('soundworks-listening-perspective-v1',perspective.mode);}catch{}node?.port.postMessage({perspective});window.dispatchEvent?.(new CustomEvent('soundworks-lab-listening-state',{detail:perspective}));}
+
 let activeDefinition=migrateDefinition(reference),pedalMode=false,pedalControl={mode:'manual',throttle:0},reliefStyle='vented',dieselReleaseStyle='chuff',wastegateStyle='internal',flutterStyle='off';
 let context,node,gain,analyser,buffer,frame,worker,persistTimer,starting=false,cranking=false,holdActive=false,startToken=0,animateEngine=()=>{};
 const effectId=key=>key.replace(/[A-Z]/g,c=>'-'+c.toLowerCase());
@@ -23,7 +27,7 @@ function effectOptions(){return Object.fromEntries(Object.keys(effectDefaults).m
 function soundOptions(){return {...effectOptions(),turbo:+$('turbo').value/100,relief:+$('relief').value/100,backfire:+$('backfire').value/100,reliefStyle,dieselReleaseStyle,wastegateStyle,wastegate:+$('wastegate').value/100,wastegateThreshold:+$('wastegate-threshold').value,flutterStyle,flutter:+$('flutter').value/100,flutterRate:+$('flutter-rate').value/100};}
 function toneOptions(){return Object.fromEntries(Object.keys(defaultTone).map(key=>[key,+$('tune-'+key).value]));}
 function mixerOptions(){for(const id of channelIds)mixerState[id].gainDb=+$('mix-'+id).value;return structuredClone(mixerState);}
-function getConfig(){return structuredClone({kind:'caetech-soundworks',version:1,coreVersion:VERSION,definition:activeDefinition,sound:soundOptions(),tone:toneOptions(),mixer:mixerOptions(),render:{rpm:+rpm.value,load:+load.value/100,seconds:3,releaseAt:$('export-release').checked?1.5:null}});}
+function getConfig(){return structuredClone({kind:'caetech-soundworks',version:1,coreVersion:VERSION,definition:activeDefinition,sound:soundOptions(),tone:toneOptions(),mixer:mixerOptions(),perspective,render:{rpm:+rpm.value,load:+load.value/100,seconds:3,releaseAt:$('export-release').checked?1.5:null}});}
 function update(){
   for(const id of channelIds){$('mix-'+id+'-value').value=(+$('mix-'+id).value>0?'+':'')+format.format(+$('mix-'+id).value)+' dB';for(const attr of ['mute','solo'])document.querySelector('[data-'+attr+'="'+id+'"]').setAttribute('aria-pressed',String(mixerState[id][attr]));}
   for(const key of ['turbo','relief','backfire'])$(key+'-label').value=$(key).value+'%';
@@ -54,11 +58,12 @@ function update(){
   drawResponse(tone,context?.sampleRate||48000);
   clearTimeout(persistTimer);persistTimer=setTimeout(()=>{try{localStorage.setItem('soundworks-studio-v1',JSON.stringify({definition:activeDefinition,sound:soundOptions(),tone:toneOptions(),mixer:mixerOptions()}));}catch{}},250);library?.changed();production?.refresh();choiceCards?.refresh();
 }
-function applyDefinition(definition,sound,render,tone,mixer){
+function applyDefinition(definition,sound,render,tone,mixer,listening){
+  if(listening)setPerspective(listening);
   if(mixer){mixerState=cleanMixer(mixer);for(const id of channelIds)$('mix-'+id).value=mixerState[id].gainDb;}
   $('compressor-title').textContent=definition.turboType.startsWith('super_')?'Supercharger':'Turbo';document.querySelector('[data-audition="turbo"]').textContent=definition.turboType.startsWith('super_')?'Ouvir supercharger isolado · 4,5 s':'Ouvir turbo isolado · 4,5 s';
   $('mix-mechanical-state').textContent=definition.fuel==='diesel'?'Batida de combustão · fora do escape':'Ativo somente em diesel';$('combustion-live').textContent=definition.architecture==='wankel'?'Gasolina · rotativo':(definition.fuel==='diesel'?'Diesel':'Gasolina')+' · '+(definition.strokes??4)+'T';
-  activeDefinition=definition;$('load-caption').textContent='Carga';rpm.min=definition.idle;rpm.max=definition.redline;rpm.value=Math.max(definition.idle,Math.min(definition.redline,+rpm.value));
+  activeDefinition=definition;window.dispatchEvent?.(new CustomEvent('soundworks-lab-model-state',{detail:{model:definition.acousticModel==='legacy'?'legacy':'dynamic-v1'}}));$('load-caption').textContent='Carga';rpm.min=definition.idle;rpm.max=definition.redline;rpm.value=Math.max(definition.idle,Math.min(definition.redline,+rpm.value));
   $('turbo').disabled=$('relief').disabled=definition.turboType==='none';$('backfire').disabled=definition.fuel==='diesel';document.querySelector('[data-audition="backfire"]').disabled=definition.fuel==='diesel';
   if(sound)for(const [key,value]of Object.entries(effectDefaults))$(effectId(key)).value=(Number.isFinite(sound[key])?sound[key]:value)*100;
   if(sound){dieselReleaseStyle=['natural','chuff','none'].includes(sound.dieselReleaseStyle)?sound.dieselReleaseStyle:'chuff';for(const key of ['turbo','relief','backfire'])if(Number.isFinite(sound[key]))$(key).value=Math.max(0,Math.min(100,sound[key]*100));reliefStyle=['vented','recirculated','dual','none'].includes(sound.reliefStyle)?sound.reliefStyle:defaultSound.reliefStyle;wastegateStyle=['internal','external_recirc','external_open'].includes(sound.wastegateStyle)?sound.wastegateStyle:defaultSound.wastegateStyle;flutterStyle=['off','short','long'].includes(sound.flutterStyle)?sound.flutterStyle:defaultSound.flutterStyle;for(const [key,id,scale]of [['wastegate','wastegate',100],['wastegateThreshold','wastegate-threshold',1],['flutter','flutter',100],['flutterRate','flutter-rate',100]])$(id).value=(Number.isFinite(sound[key])?sound[key]:defaultSound[key])*scale;}
@@ -99,7 +104,7 @@ async function toggleAudio(withStarter=false){const ticket=startToken;
   if(starting)return;starting=true;play.disabled=!withStarter;setIgnitionState(context?.state==='running',true);
   try{
     if(!context){
-      context=new AudioContext({latencyHint:'interactive'});context.addEventListener('statechange',()=>{if(!starting&&!cranking)setIgnitionState(context?.state==='running');});await context.audioWorklet.addModule(new URL('./preview-worklet.mjs?v=a93044d12ccf',import.meta.url));node=new AudioWorkletNode(context,'soundworks-i5',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[1]});if(withStarter)node.port.postMessage({cancelStart:true});
+      context=new AudioContext({latencyHint:'interactive'});context.addEventListener('statechange',()=>{if(!starting&&!cranking)setIgnitionState(context?.state==='running');});await context.audioWorklet.addModule(new URL('./preview-worklet.mjs?v=70c60ac78533',import.meta.url));node=new AudioWorkletNode(context,'soundworks-i5',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[1]});if(withStarter)node.port.postMessage({cancelStart:true});
       node.port.onmessage=({data})=>{
         if(data.engineStarted){if(cranking&&holdActive){cranking=false;setIgnitionState(true);status.textContent='Motor ligado · toque em START/STOP para desligar.';}return;}if(Number.isFinite(data.startProgress)&&cranking)play.style.setProperty('--start-progress',String(data.startProgress));if(data.startCancelled)return;if(data.recordingDone){production?.onRecording(data);return;}if(data.recordingStarted)return;if(data.error){status.textContent='Motor não aplicado: '+data.error;return;}if(data.applied)return;if(data.auditionDone){endAudition();return;}if(play.dataset.state==='off')return;
         $('wastegate-live').textContent='Abertura estimada: '+Math.round((data.wastegateOpen||0)*100)+'%';$('flutter-live').textContent=(data.flutterEvents||0)+' soltadas com flutter';$('limiter-live').textContent=data.cut>0?'Corte ativo · '+Math.round(data.cut*100)+'%':activeDefinition.limiter?.method&&activeDefinition.limiter.method!=='off'?'Corte armado':'Corte desativado';$('blower-live').hidden=!activeDefinition.turboType.startsWith('super_');$('blower-live').textContent='Compressor '+Math.round(data.blowerRPM||0).toLocaleString('pt-BR')+' RPM';$('boost-value').value=Number(data.boost||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' bar';$('rpm-value').value=format.format(Math.round(data.rpm));$('hz-value').value=format.format(data.hz);animateEngine(data.angle||0);if(data.intake)$('intake-live').textContent='Ao vivo · '+(data.intake.variableActive?'percurso curto':'percurso principal')+' · ressonância aproximada '+Math.round(data.intake.runnerHz)+' Hz';
@@ -107,7 +112,7 @@ async function toggleAudio(withStarter=false){const ticket=startToken;
         $('peak-status').textContent=data.limited>0?'Pico protegido':'Headroom';production?.onTelemetry(data);if(data.peaks)for(let i=0;i<channelIds.length;i++)$('mix-'+channelIds[i]+'-meter').value=data.peaks[i];
         if(pedalMode&&!data.demo){rpm.value=Math.round(data.rpm/10)*10;load.value=Math.round(data.load*100);$('rpm-label').value=format.format(Math.round(data.rpm))+' RPM';$('load-label').value=Math.round(data.load*100)+'%';}
       };
-      node.port.postMessage({definition:activeDefinition,sound:soundOptions(),tone:toneOptions(),mixer:mixerOptions()});node.port.postMessage(pedalControl);node.port.postMessage({balance:previewBalance});gain=context.createGain();gain.gain.value=0;analyser=context.createAnalyser();analyser.fftSize=1024;buffer=new Float32Array(analyser.fftSize);node.connect(gain).connect(analyser).connect(context.destination);
+      node.port.postMessage({definition:activeDefinition,sound:soundOptions(),tone:toneOptions(),mixer:mixerOptions()});node.port.postMessage(pedalControl);node.port.postMessage({perspective});node.port.postMessage({balance:previewBalance});gain=context.createGain();gain.gain.value=0;analyser=context.createAnalyser();analyser.fftSize=1024;buffer=new Float32Array(analyser.fftSize);node.connect(gain).connect(analyser).connect(context.destination);
       node.onprocessorerror=async()=>{await context.close();context=null;node=null;gain=null;cancelAnimationFrame(frame);setIgnitionState(false);status.textContent='Falha no processamento. Tente ligar novamente.';};update();await context.resume();
     }else if(context.state==='running'&&!withStarter){node.port.postMessage({recordStop:true,cancelAudition:true});endAudition();gain.gain.setTargetAtTime(0,context.currentTime,0.015);await new Promise(resolve=>setTimeout(resolve,100));await context.suspend();}
     else{await context.resume();if(!withStarter)node.port.postMessage({resumeEngine:true});update();}
@@ -131,11 +136,11 @@ $('test-limiter').addEventListener('click',async()=>{$('studio-apply').click();i
 $('cancel-audition').addEventListener('click',()=>{node?.port.postMessage({cancelAudition:true});endAudition();});
 download.addEventListener('click',()=>{
   download.disabled=true;status.textContent='Renderizando WAV em segundo plano…';const requestedRpm=+rpm.value,definition=activeDefinition;
-  const finish=()=>{worker?.terminate();worker=null;download.disabled=false;};worker=new Worker(new URL('./export-worker.mjs?v=a93044d12ccf',import.meta.url),{type:'module'});
-  worker.onmessage=({data})=>{if(data.error)status.textContent='Falha ao renderizar: '+data.error;else{const url=URL.createObjectURL(new Blob([data.bytes],{type:'audio/wav'}));const a=document.createElement('a');a.href=url;a.download='soundworks-'+definition.architecture+'-'+definition.cylinders+'-'+requestedRpm+'rpm.wav';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);status.textContent='Download solicitado · WAV 48 kHz/24 bits com sua afinação.';}finish();};worker.onerror=()=>{status.textContent='Falha ao iniciar o renderizador.';finish();};worker.postMessage({definition,rpm:requestedRpm,load:+load.value/100,sound:soundOptions(),tone:toneOptions(),mixer:mixerOptions(),release:$('export-release').checked});
+  const finish=()=>{worker?.terminate();worker=null;download.disabled=false;};worker=new Worker(new URL('./export-worker.mjs?v=70c60ac78533',import.meta.url),{type:'module'});
+  worker.onmessage=({data})=>{if(data.error)status.textContent='Falha ao renderizar: '+data.error;else{const url=URL.createObjectURL(new Blob([data.bytes],{type:'audio/wav'}));const a=document.createElement('a');a.href=url;a.download='soundworks-'+definition.architecture+'-'+definition.cylinders+'-'+requestedRpm+'rpm.wav';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);status.textContent='Download solicitado · WAV 48 kHz/24 bits com sua afinação.';}finish();};worker.onerror=()=>{status.textContent='Falha ao iniciar o renderizador.';finish();};worker.postMessage({definition,rpm:requestedRpm,load:+load.value/100,sound:soundOptions(),tone:toneOptions(),mixer:mixerOptions(),perspective,release:$('export-release').checked});
 });
-studioHandle=mountStudio(applyDefinition,soundOptions,toneOptions,mixerOptions,c=>library.importProject(c),{needsConfirmation:config=>library.needsConfirmation(config),prepare:(config,save,name)=>library.beginBase(config,save,name)});applyDefinition(studioHandle.definition,studioHandle.sound,null,studioHandle.tone,studioHandle.mixer);
-library=mountLibrary({getConfig,beforeSave:()=>studioHandle.applyDraft(),applyConfig:c=>studioHandle.load(c),measure:async(a,b)=>(await workerJob({type:'compare',a,b}).promise).levels,onBalance:value=>{previewBalance=value;node?.port.postMessage({balance:value});}});
+studioHandle=mountStudio(applyDefinition,soundOptions,toneOptions,mixerOptions,c=>library.importProject(c),{needsConfirmation:config=>library.needsConfirmation(config),prepare:(config,save,name)=>library.beginBase(config,save,name)},()=>perspective);applyDefinition(studioHandle.definition,studioHandle.sound,null,studioHandle.tone,studioHandle.mixer);
+library=mountLibrary({getConfig,beforeSave:()=>studioHandle.applyDraft(),applyConfig:c=>{setPerspective(c.perspective);studioHandle.load(c);},measure:async(a,b)=>(await workerJob({type:'compare',a,b}).promise).levels,onBalance:value=>{previewBalance=value;node?.port.postMessage({balance:value});}});
 mountCaetechSuggestions({load:async config=>{studioHandle.applyDraft();await library.importProject(config);}});
 for(const button of document.querySelectorAll('[data-diesel-study]'))button.addEventListener('click',async()=>{button.disabled=true;try{await library.importProject(dieselStudy(Number(button.dataset.dieselStudy)));$('reference-status').textContent='Estudo diesel com batida do bloco, faixa 750–4.500 RPM e resposta de bancada própria.';}catch(error){status.textContent=error.message;}finally{button.disabled=false;}});
 for(const button of document.querySelectorAll('[data-source-study]'))button.addEventListener('click',async()=>{button.disabled=true;try{await library.importProject(['i3','i4','flat4','v4','rotary2','rotary3','v12'].includes(button.dataset.sourceStudy)?compactSourceStudy(button.dataset.sourceStudy):remainingSourceStudy(button.dataset.sourceStudy));$('reference-status').textContent='Fonte revisada carregada. Compare ao mesmo giro e carga; o projeto anterior foi preservado.';}catch(error){status.textContent=error.message;}finally{button.disabled=false;}});
@@ -155,3 +160,5 @@ workflowUI=mountWorkflow({tabs,selectTab});mountNotices();
 choiceCards=mountChoiceCards();
 
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==window.parent||event.data?.type!=='caetech-soundworks-guide')return;workflowUI.open(true,event.data.route==='full'?'full':event.data.route==='quick'?'quick':undefined);});
+
+window.addEventListener('message',event=>{if(event.source!==window)return;const data=event.data;if(data?.type==='soundworks-lab-model'&&['legacy','dynamic-v1'].includes(data.model)){studioHandle.load({...getConfig(),definition:{...activeDefinition,acousticModel:data.model}});}if(data?.type==='soundworks-lab-perspective'&&['source','cabin-approx'].includes(data.mode)){setPerspective({mode:data.mode});library?.changed();}});

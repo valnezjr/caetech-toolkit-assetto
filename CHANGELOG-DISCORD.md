@@ -1,11 +1,15 @@
 # Soundworks LAB — 17/12/2026
 
-**Primeiros estudos com referências reais de onboard**
-- Audi RS3 2.5 TFSI, Corvette Z06 LS7 e Ferrari F12berlinetta.
-- JSONs importáveis e WAVs próprios de antes/depois, sem mudar as bases aprovadas.
-- Busca por ajustes usando apenas os controles existentes e um terceiro ponto reservado para conferência.
-- No ensaio espectral, o Z06 melhorou também no ponto reservado; o RS3 piorou fora dos pontos ajustados. F12 tem vento/rodagem que limitam as conclusões.
+**Revisão compartilhada das bases sonoras**
+- Giro, carga e variação entre combustões seguem regras comuns, com diferenças explícitas entre ciclos e arquiteturas.
+- Alívio a gasolina responde a soltadas progressivas; volume do assobio não altera a pressão simulada.
+- Overrun distingue desaceleração de baixa carga estável e respeita carburadores.
+- Novas bases LAB usam o mesmo ganho de referência, sem AGC. Ganhos salvos preservados.
+- Compare **Núcleo novo/anterior** e **Fonte direta/Cabine aproximada** em Projeto e saída.
+- Endereço local e calibração do pedal mantidos.
 
-**É laboratório:** RPM/carga aproximados, sem aprovação auditiva ou promessa de equivalência. Não é atualização do site principal. Nenhum áudio dos vídeos foi incorporado aos sons.
+232 testes aprovados. Matriz com 26 bases e 208 comparações; cadência preservada e sem atuação da proteção de pico nos pontos novos testados.
 
-https://github.com/valnezjr/caetech-toolkit-assetto/tree/soundworks-audio-lab/soundworks/lab/onboard-2026-12-17
+É laboratório: timbre ainda depende de avaliação auditiva; cabine é aproximação procedural. Site principal e conector estáveis preservados. Sem teste novo no jogo.
+
+https://github.com/valnezjr/caetech-toolkit-assetto/tree/soundworks-audio-lab

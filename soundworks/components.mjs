@@ -1,6 +1,6 @@
-import {automationDefaults,automationSettings,automationIdle,autoHeaders,autoIntakes,autoCats,autoMufflers,fuelSystems,rotorCapacity} from './automation.mjs?v=a93044d12ccf';
-import {migrateDefinition,geometryRunners} from './definition.mjs?v=a93044d12ccf';
-import {applyExhaustProfile} from './exhaust.mjs?v=a93044d12ccf';
+import {automationDefaults,automationSettings,automationIdle,autoHeaders,autoIntakes,autoCats,autoMufflers,fuelSystems,rotorCapacity} from './automation.mjs?v=70c60ac78533';
+import {migrateDefinition,geometryRunners} from './definition.mjs?v=70c60ac78533';
+import {applyExhaustProfile} from './exhaust.mjs?v=70c60ac78533';
 export function componentCompatibility(d){const rotary=d.architecture==='wankel',diesel=d.fuel==='diesel',twoStroke=d.strokes===2;return {rotary,diesel,twoStroke,ports:rotary||(twoStroke&&!diesel),uniflow:twoStroke&&diesel&&!rotary,autoIdle:!rotary&&!twoStroke&&!diesel};}
 export function normalizeComponents(d,input){const a={...input},c=componentCompatibility(d);a.fuel=d.fuel;a.count=d.cylinders;a.layout=d.architecture;
  if(c.ports){a.head='ports';a.valves=1;a.cam=0;a.springs=0;a.vvl=false;a.vvt='none';}

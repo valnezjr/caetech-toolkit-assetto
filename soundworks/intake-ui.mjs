@@ -1,4 +1,4 @@
-import {intakeSettings,intakeProfiles,applyIntakeProfile,intakeGeometry,validateIntake} from './intake.mjs?v=a93044d12ccf';
+import {intakeSettings,intakeProfiles,applyIntakeProfile,intakeGeometry,validateIntake} from './intake.mjs?v=70c60ac78533';
 export function mountIntake({changed}){
  const $=id=>document.getElementById(id);let current=intakeSettings({}),filling=false,hasData=false,context;
  const fields=['runnerLength','shortLength','runnerDiameter','plenumVolume','resonance','airAmount','filterDamping','switchRpm'];

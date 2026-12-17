@@ -1,6 +1,6 @@
-import {VERSION,validate} from './core.mjs?v=a93044d12ccf';
-import {migrateDefinition,sweptVolume} from './definition.mjs?v=a93044d12ccf';
-import {manualizeConstruction} from './components.mjs?v=a93044d12ccf';
+import {VERSION,validate} from './core.mjs?v=70c60ac78533';
+import {migrateDefinition,sweptVolume} from './definition.mjs?v=70c60ac78533';
+import {manualizeConstruction} from './components.mjs?v=70c60ac78533';
 
 // Author-exported snapshots. Do not apply default-base gain or retune these configurations.
 const snapshots=[

@@ -1,3 +1,4 @@
+import {LoadTransition} from './operating-model.mjs?v=70c60ac78533';
 export const effectDefaults=Object.freeze({turboTone:0,turboAir:.5,superchargerWhine:.7,reliefTone:0,reliefDuration:.5,backfireTone:0,backfireDuration:.5,backfireRate:.5,wastegateTone:0});
 export const defaultSound=Object.freeze({turbo:0.5,relief:0.65,backfire:0,reliefStyle:'vented',dieselReleaseStyle:'chuff',wastegateStyle:'internal',wastegate:0,wastegateThreshold:0.15,flutterStyle:'off',flutter:0.65,flutterRate:0.5,...effectDefaults});
 const effectKeys=Object.keys(effectDefaults);
@@ -11,7 +12,7 @@ class Band {
 }
 // Procedural sound design. Energy/spool are not calibrated compressor maps.
 export class SoundDesign {
-  constructor(rate,seed=25,type='single',size=1,blower={}){this.fuel=blower.fuel??'gasoline';
+  constructor(rate,seed=25,type='single',size=1,blower={}){this.fuel=blower.fuel??'gasoline';this.consistent=blower.consistent===true;this.lift=this.consistent?new LoadTransition(rate):null;this.redline=blower.redline??7500;this.idle=blower.idle??850;
     this.rate=rate;this.seed=(seed^0x6d2b79f5)>>>0||1;this.target={...defaultSound};this.mix={...defaultSound};
     this.dieselLiftRef=.12;this.dieselLiftArmed=false;this.dieselLiftDown=1-Math.exp(-1/(.1*rate));this.dieselLiftUp=1-Math.exp(-1/(.025*rate));this.dieselReleaseAir=new Band(rate,2200,.65);this.dieselWhistlePhase=0;this.dieselWhistle=new Band(rate,1800,12);this.dieselWhistleHz=1800;this.dieselCombPhase=0;this.dieselCombPulses=0;this.dieselReleaseAge=2;this.dieselReleaseAmp=0;this.dieselReleaseBand=new Band(rate,950,.8);this.type=type;this.size=size;this.extraSeed=(seed^0xa5a5f00d)>>>0||1;this.gateOpen=0;this.gateDirect=0;this.gateLow=0;this.gateDamping=1-Math.exp(-2*Math.PI*650/rate);this.gateExhaustPulse=0;this.flutterAir=0;this.flutterAge=2;this.flutterWait=0;this.flutterPulseAge=1;this.flutterPulseWidth=.02;this.flutterMode='off';this.flutterEvents=0;this.flutterPulses=0;this.blower={ratio:blower.ratio??2,boostBar:blower.boostBar??0.6,redline:blower.redline??7500};this.blowerRPM=0;this.scPhase=0;this.scResponse=1-Math.exp(-1/(0.045*rate));this.energy=0;this.energy2=0;this.boost=0;this.air=0;this.airAge=1;this.airLow=0;this.noise=0;this.noise2=0;this.previousLoad=0.12;this.overrun=0;this.pop=0;this.popAge=1;this.popWait=0;this.popAmp=0;this.exhaustPulse=0;this.reliefEvents=0;this.backfireEvents=0;this.exhaustGain=1;this.turboChannel=0;this.reliefChannel=0;this.frames=0;
     const twin=type==='parallel'||type==='sequential';this.smooth=1-Math.exp(-1/(0.035*rate));this.up=1-Math.exp(-1/(0.65*size*(twin?0.72:1)*rate));this.down=1-Math.exp(-1/(1.1*size*rate));this.up2=1-Math.exp(-1/(0.72*size*rate));
@@ -25,11 +26,12 @@ export class SoundDesign {
     for(const key of effectKeys)this.mix[key]+=(this.target[key]-this.mix[key])*this.smooth;
     if(this.type.startsWith('super_'))return this.sampleSupercharger(rpm,load);
     this.mix.turbo+=(this.target.turbo-this.mix.turbo)*this.smooth;this.mix.relief+=(this.target.relief-this.mix.relief)*this.smooth;this.mix.backfire+=(this.target.backfire-this.mix.backfire)*this.smooth;
-    const drive=this.type==='none'?0:unit((rpm-1000)/4500)*unit((load-0.12)/0.88)*(this.fuel==='diesel'?1:this.mix.turbo)*exhaustEnergy;
+    const drive=this.type==='none'?0:unit((rpm-1000)/4500)*unit((load-0.12)/0.88)*(this.fuel==='diesel'||this.consistent?1:this.mix.turbo)*exhaustEnergy;
     const twin=this.type==='parallel'||this.type==='sequential',drive2=twin?drive*(this.type==='sequential'?unit((rpm-3000)/1800):1):0;
     this.energy+=(drive-this.energy)*(drive>this.energy?this.up:this.down);this.energy2+=(drive2-this.energy2)*(drive2>this.energy2?this.up2:this.down);this.boost=1.2*(this.energy*this.energy+this.energy2*this.energy2)/(twin?2:1);
-    if(this.fuel!=='diesel'&&this.previousLoad-load>0.25&&rpm>2200){
-      if(this.boost>0.035){this.air=Math.max(this.air,Math.sqrt(this.boost));this.airAge=0;this.energy*=0.75;this.energy2*=0.75;if(this.target.reliefStyle!=='none')this.reliefEvents++;if(this.target.flutterStyle!=='off'&&this.target.flutter>0){this.flutterAir=Math.sqrt(this.boost);this.flutterAge=0;this.flutterWait=0;this.flutterPulseAge=1;this.flutterMode=this.target.flutterStyle;this.flutterEvents++;}}
+    const lifted=this.lift?this.lift.sample(load):this.previousLoad-load>0.25;
+    if(this.fuel!=='diesel'&&lifted&&rpm>(this.consistent?Math.min(2200,this.idle+.2*(this.redline-this.idle)):2200)){
+      if(this.boost>0.035){this.air=Math.max(this.air,Math.sqrt(this.boost));this.airAge=0;this.energy*=0.75;this.energy2*=0.75;if(this.target.reliefStyle!=='none'&&(!this.consistent||this.target.relief>0))this.reliefEvents++;if(this.target.flutterStyle!=='off'&&this.target.flutter>0){this.flutterAir=Math.sqrt(this.boost);this.flutterAge=0;this.flutterWait=0;this.flutterPulseAge=1;this.flutterMode=this.target.flutterStyle;this.flutterEvents++;}}
       this.overrun=0.75;this.popWait=0.025;
     }
     if(this.fuel==='diesel'&&this.type!=='none'){
@@ -45,7 +47,7 @@ export class SoundDesign {
     if((this.frames++&127)===0){const pitch=2**(this.mix.turboTone*.75);this.rotor.tune((1550+4300*Math.sqrt(this.energy))/Math.sqrt(this.size)*pitch,5);this.rotor2.tune((1800+3900*Math.sqrt(this.energy2))/Math.sqrt(this.size)*pitch,4);this.tuneEffects();}
     const flow=(this.noise-this.noise2*0.35)*(.2+1.6*this.mix.turboAir);
     this.turboChannel=(this.energy*(this.rotor.sample(noise)*0.018+flow*0.0025)+this.energy2*(this.rotor2.sample(noise2)*0.016+this.noise2*0.0025*(.2+1.6*this.mix.turboAir)))/(twin?1.4:1);
-    if(this.fuel==='diesel')this.turboChannel*=this.mix.turbo;
+    if(this.fuel==='diesel'||this.consistent)this.turboChannel*=this.mix.turbo;
     this.airAge+=1/this.rate;this.air*=Math.exp(-1/(.24*2**((this.mix.reliefDuration-.5)*2)*this.rate));this.airLow+=this.high*(this.noise-this.airLow);
     const attack=Math.min(1,this.airAge/0.007);
     const atmospheric=(this.airBand.sample(this.noise)*0.07+(this.noise-this.airLow)*0.012)*this.air*attack*this.mix.relief;
@@ -113,7 +115,7 @@ export class SoundDesign {
     this.mix.turbo+=(this.target.turbo-this.mix.turbo)*this.smooth;this.mix.relief+=(this.target.relief-this.mix.relief)*this.smooth;this.mix.backfire+=(this.target.backfire-this.mix.backfire)*this.smooth;
     this.blowerRPM=rpm*this.blower.ratio;const normalized=Math.max(0,Math.min(1,rpm/this.blower.redline)),demand=unit((load-0.12)/0.88),centrifugal=this.type==='super_centrifugal',target=this.blower.boostBar*demand*(centrifugal?normalized*normalized:0.65+0.35*normalized);
     this.boost+=(target-this.boost)*this.scResponse;this.energy=this.boost/Math.max(0.1,this.blower.boostBar);
-    if(this.fuel!=='diesel'&&this.previousLoad-load>0.25&&rpm>2200){if(this.boost>0.035){this.air=Math.max(this.air,Math.sqrt(this.boost));this.airAge=0;if(this.target.reliefStyle!=='none')this.reliefEvents++;}this.overrun=0.75;this.popWait=0.025;}this.previousLoad=load;this.overrun=Math.max(0,this.overrun-1/this.rate);this.popWait=Math.max(0,this.popWait-1/this.rate);
+    if(this.fuel!=='diesel'&&this.previousLoad-load>0.25&&rpm>2200){if(this.boost>0.035){this.air=Math.max(this.air,Math.sqrt(this.boost));this.airAge=0;if(this.target.reliefStyle!=='none'&&(!this.consistent||this.target.relief>0))this.reliefEvents++;}this.overrun=0.75;this.popWait=0.025;}this.previousLoad=load;this.overrun=Math.max(0,this.overrun-1/this.rate);this.popWait=Math.max(0,this.popWait-1/this.rate);
     if(this.fuel!=='diesel'&&this.overrun>0&&load<0.28&&rpm>2200&&this.mix.backfire>0.001&&this.popWait===0){this.popAmp=(0.4+0.6*(this.random()+1)/2)*this.overrun/0.75;this.popAge=0;this.popWait=(0.065+(this.random()+1)*0.09)*2**((.5-this.mix.backfireRate)*2);this.backfireEvents++;}
     const n=this.random(),n2=this.random(),mesh=this.blowerRPM/60*(this.type==='super_roots'?3:this.type==='super_screw'?5:7);this.noise+=this.low*(n-this.noise);this.noise2+=this.low*(n2-this.noise2);
     if((this.frames++&127)===0){this.rotor.tune(Math.max(350,mesh),centrifugal?3:7);this.rotor2.tune(Math.max(700,mesh*1.7),4);this.tuneEffects();}
