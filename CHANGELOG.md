@@ -2,7 +2,7 @@
 
 ## 17/12/2026 — Sugestões Caetech a partir dos JSONs do autor
 
-- Base anterior publicada: efbe174, registro 5e1134f. Núcleo studio-research-35 mantido; mudança de catálogo/interface. Commit da entrega: em preparação.
+- Base anterior publicada: efbe174, registro 5e1134f. Núcleo studio-research-35 mantido; mudança de catálogo/interface. Commit da entrega: 75de2df; distribuição de 17/12/2026.
 - Base recebe Sugestões Caetech com CAETECH EVO3 1.5VR, CAETECH 2.5L 5CORE e Caetech 2.9 Flat6 EVO, copiados dos JSONs exportados pelo autor. Não são reconstruções das bases genéricas.
 - Carregamento preserva arquitetura, dimensões, sequência, admissão/escape, timbre, efeitos e mixer. Ganhos próprios mantidos em 5 / 4,7 / 4,2 dB, sem somar novamente o acréscimo das bases padrão. Cada abertura cria um projeto independente e conserva o anterior.
 - JSONs originais ficam preservados no catálogo; versões anteriores passam pela migração normal do Studio e usam o núcleo atual. Evitado arredondamento involuntário ao salvar um formulário carregado sem alterações. Não há garantia de render bit a bit entre núcleos históricos diferentes.
