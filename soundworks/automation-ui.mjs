@@ -1,4 +1,4 @@
-import {automationDefaults,automationSettings,automationCounts,automationHeaderOptions,constructAutomation,automationParameters,automationIdle,exhaustInches,rotorCapacity} from './automation.mjs?v=663cf26b1cc8';
+import {automationDefaults,automationSettings,automationCounts,automationHeaderOptions,constructAutomation,automationParameters,automationIdle,exhaustInches,rotorCapacity} from './automation.mjs?v=5061850ea51a';
 export const automationFields=['layout','count','fuel','head','valves','blockMaterial','headMaterial','crankMaterial','flatPlane','cam','springs','balance','vvt','vvl','vvlCam','vvlRpm','fuelSystem','throttles','intake','intakeSize','header','headerSize','cat','muffler1','muffler2','exhaustCount','bypass','diameterIndex','autoIdle','rotorR','rotorE','rotorB','useResults','intakeNoise','exhaustNoise'];
 const numbers=new Set(['count','valves','cam','springs','balance','vvlCam','vvlRpm','intakeSize','headerSize','exhaustCount','diameterIndex','rotorR','rotorE','rotorB','intakeNoise','exhaustNoise']);
 const booleans=new Set(['flatPlane','vvl','bypass','autoIdle','useResults']);

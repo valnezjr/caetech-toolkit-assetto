@@ -1,5 +1,13 @@
 # Histórico
 
+## 17/12/2026 — Volumes iniciais das bases
+
+- Base anterior publicada: 0bcc1f3, registro 2433263. Núcleo studio-research-35. Commit da entrega: em preparação.
+- Bases padrão recebem acréscimo de 5 dB no ganho de timbre: comuns em +5 dB, Wankel em +17 dB a partir dos +12 dB anteriores. A operação não se acumula ao selecionar a mesma base novamente.
+- Monitor inicia em 80%. Continua controlando só a escuta, sem alterar o WAV. Faixa do ganho de timbre ampliada para −12/+18 dB, com a proteção de pico existente.
+- Compatibilidade: projetos e referências anteriores mantêm seu ganho; não há migração automática de volume. Site, conector e instaladores recebem o mesmo núcleo para geração compatível.
+- Validação: 222 testes aprovados e regressões de seleção/ganho; valores iniciais e preservação de projeto conferidos na bancada compilada. Sem novo teste no jogo.
+
 ## 17/12/2026 — Soundworks revisado integrado ao Toolkit
 
 - Base anterior publicada: c9905f6, registro b82e812 (16/12/2026). Núcleo studio-research-34. Commit da entrega: 0bcc1f3; distribuição de 17/12/2026.

@@ -1,9 +1,9 @@
-import {applyExhaustProfile} from './exhaust.mjs?v=663cf26b1cc8';
-import {preset} from './studio.mjs?v=663cf26b1cc8';
-import {VERSION,validate} from './core.mjs?v=663cf26b1cc8';
-import {defaultTone} from './tone.mjs?v=663cf26b1cc8';
-import {defaultSound} from './sound-design.mjs?v=663cf26b1cc8';
-import {cleanMixer} from './mixer.mjs?v=663cf26b1cc8';
+import {applyExhaustProfile} from './exhaust.mjs?v=5061850ea51a';
+import {preset} from './studio.mjs?v=5061850ea51a';
+import {VERSION,validate} from './core.mjs?v=5061850ea51a';
+import {defaultTone} from './tone.mjs?v=5061850ea51a';
+import {defaultSound} from './sound-design.mjs?v=5061850ea51a';
+import {cleanMixer} from './mixer.mjs?v=5061850ea51a';
 
 // Original synthesis settings. No audio from the source video is included.
 export function astonV8Reference(){
@@ -87,7 +87,6 @@ export function dieselTwoStrokeStudy(count=4){
 // Standard editor bases are the reviewed complete configurations. Legacy preset()
 // remains an explicit research/import baseline, not the new-project UI default.
 export function defaultBase(name){
- if(['i3','i4','flat4','v4','rotary2','rotary3','v12'].includes(name))return compactSourceStudy(name);
- if(name==='v8')return v8OpenStudy();
- return remainingSourceStudy(name);
+ const base=['i3','i4','flat4','v4','rotary2','rotary3','v12'].includes(name)?compactSourceStudy(name):name==='v8'?v8OpenStudy():remainingSourceStudy(name);
+ return {...base,tone:{...base.tone,gainDb:(base.tone.gainDb||0)+5}};
 }

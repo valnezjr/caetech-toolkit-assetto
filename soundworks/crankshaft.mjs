@@ -1,4 +1,4 @@
-import {cycleDegrees} from './definition.mjs?v=663cf26b1cc8';
+import {cycleDegrees} from './definition.mjs?v=5061850ea51a';
 const phase=x=>((x%360)+360)%360;
 // Kinematic event references at compression TDC, not a crank/bearing dynamics solver.
 // V8 numbering alternates banks: 1/3/5/7 and 2/4/6/8; paired rods 1–2, 3–4, etc.

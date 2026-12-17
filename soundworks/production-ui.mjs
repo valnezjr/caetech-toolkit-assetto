@@ -1,6 +1,6 @@
-import {wav24} from './wav.mjs?v=663cf26b1cc8';
-import {rpmGrid} from './render-tools.mjs?v=663cf26b1cc8';
-export function workerJob(data,onProgress=()=>{}){const worker=new Worker(new URL('./production-worker.mjs?v=663cf26b1cc8',import.meta.url),{type:'module'});let done;const promise=new Promise((resolve,reject)=>{done=()=>worker.terminate();worker.onmessage=({data})=>{if(data.progress){onProgress(data.progress);return;}done();data.error?reject(Error(data.error)):resolve(data);};worker.onerror=()=>{done();reject(Error('Falha no renderizador'));};worker.postMessage(data);});return {promise,cancel:()=>worker.postMessage({type:'cancel'}),terminate:()=>worker.terminate()};}
+import {wav24} from './wav.mjs?v=5061850ea51a';
+import {rpmGrid} from './render-tools.mjs?v=5061850ea51a';
+export function workerJob(data,onProgress=()=>{}){const worker=new Worker(new URL('./production-worker.mjs?v=5061850ea51a',import.meta.url),{type:'module'});let done;const promise=new Promise((resolve,reject)=>{done=()=>worker.terminate();worker.onmessage=({data})=>{if(data.progress){onProgress(data.progress);return;}done();data.error?reject(Error(data.error)):resolve(data);};worker.onerror=()=>{done();reject(Error('Falha no renderizador'));};worker.postMessage(data);});return {promise,cancel:()=>worker.postMessage({type:'cancel'}),terminate:()=>worker.terminate()};}
 export function downloadFile(data,name,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 export function mountProduction({getConfig,send,isRunning,getDB}){
   const $=id=>document.getElementById(id);let recorded=null,captureConfig=null,job=null,recording=false,playbackURL;

@@ -1,4 +1,4 @@
-import {routeFromDefinition,exhaustGeometry} from './exhaust.mjs?v=663cf26b1cc8';
+import {routeFromDefinition,exhaustGeometry} from './exhaust.mjs?v=5061850ea51a';
 export function mountRoute(getDraft,onChange){
  const $=id=>document.getElementById(id);let route=[{type:'straight',lengthM:1.8}],invalid=null;
  function definition(){return {...getDraft(),exhaustBends:[],exhaustRoute:route};}

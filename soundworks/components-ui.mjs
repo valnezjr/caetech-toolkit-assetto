@@ -1,5 +1,5 @@
-import {componentSettings,constructComponents,componentCompatibility,normalizeComponents} from './components.mjs?v=663cf26b1cc8';
-import {automationParameters,automationIdle,rotorCapacity} from './automation.mjs?v=663cf26b1cc8';
+import {componentSettings,constructComponents,componentCompatibility,normalizeComponents} from './components.mjs?v=5061850ea51a';
+import {automationParameters,automationIdle,rotorCapacity} from './automation.mjs?v=5061850ea51a';
 export const componentFields=['head','valves','blockMaterial','headMaterial','crankMaterial','cam','springs','balance','vvt','vvl','vvlCam','vvlRpm','fuelSystem','cat','muffler1','muffler2','bypass','autoIdle','rotorR','rotorE','rotorB'];
 const numbers=new Set(['valves','cam','springs','balance','vvlCam','vvlRpm','headerSize','rotorR','rotorE','rotorB','intakeNoise','exhaustNoise']),bools=new Set(['vvl','bypass','autoIdle','useResults']);
 export function mountComponents({readBase,apply,error}){
