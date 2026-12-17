@@ -431,3 +431,6 @@ body[data-panel=criador] .creator-context{padding:0;background:none;min-width:0}
 
 /* Make the Studio guide an explicit primary entry point. */
 #sound-guide-open{background:var(--color-accent);color:var(--color-on-accent);border-color:var(--color-accent);font-weight:500}
+
+/* Histórico de atualizações */
+#panel-changelog>section{max-width:960px;width:100%;min-width:0;box-sizing:border-box}.changelog-entry{border-top:1px solid var(--border-color,#3f3f46);padding:16px 0}.changelog-entry summary{cursor:pointer;font-weight:600;line-height:1.5;overflow-wrap:anywhere}.changelog-entry li{margin:12px 0;line-height:1.65;overflow-wrap:anywhere}.changelog-entry ul{padding-left:24px}

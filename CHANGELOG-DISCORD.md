@@ -1,8 +1,10 @@
-# Soundworks — 17/12/2026
+# Caetech Toolkit · 17/12/2026
 
-- Removidos os botões de teste **Abrir ronco** e **Abertura anterior**.
-- O dial de abertura continua como controle do ronco, sem alterar os sons ou projetos salvos.
+**Changelog na página**
+- Nova seção no menu e na busca do Toolkit.
+- Confira seis atualizações recentes com mudanças, compatibilidade e validação.
+- Abra os detalhes de cada atualização e acesse a instalação pela própria seção.
 
-https://valnezjr.github.io/caetech-toolkit-assetto/
+Disponível sem conector. Basta recarregar o site; não é necessário reinstalar componentes.
 
-Atualize com **Ctrl+F5**. Para uso local, atualize o conector pelo Toolkit.
+https://valnezjr.github.io/caetech-toolkit-assetto/?panel=changelog

@@ -1,5 +1,13 @@
 # Histórico
 
+## 17/12/2026 — Changelog na página do Toolkit
+
+- Base publicada: cb42570 (registro 26fcac1). Publicação desta atualização em 17/12/2026; commit identificado pelo histórico Git desta entrada.
+- Interface: nova seção Changelog no menu e na busca, com seis atualizações publicadas, detalhes expansíveis e acesso à instalação. Atualização mais recente aberta inicialmente.
+- Compatibilidade: funciona sem conector. Soundworks, áudio, projetos, instaladores e Runtime preservados nas versões publicadas. Histórico exibido exige atualização editorial nas próximas entregas.
+- Validação: compilação e 11 testes de Toolkit/editor aprovados; prévia local aprovada pelo usuário.
+
+
 ## 17/12/2026 — Afinação sem atalhos de teste
 
 - Base publicada: fcb5de2. Removidos os botões de teste Abrir ronco e Abertura anterior, além dos seus eventos. Abertura continua ajustável pelo dial existente.
