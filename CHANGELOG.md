@@ -2,7 +2,7 @@
 
 ## 17/12/2026 — LAB: núcleo comum de giro, carga e escuta
 
-- Base da branch: f611e4f. Núcleo experimental studio-research-36-lab1; main, Pages principal, conector e instaladores estáveis não são atualizados. Commit do laboratório: em preparação.
+- Base da branch: f611e4f. Núcleo experimental studio-research-36-lab1; main, Pages principal, conector e instaladores estáveis não são atualizados. Commit do laboratório: bd89e90, em 17/12/2026.
 - Fonte compartilhada: mapa nominal contínuo de giro/carga, envelopes por evento e variação correlacionada condicionada ao regime, para todas as bases. Diferenças explícitas entre 4T, 2T, diesel uniflow e rotativos; sem ajustes por marca/modelo. Comando/VVT deslocam referências nominais dos eventos, sem substituir geometria por EQ.
 - Transientes: soltadas progressivas a gasolina acionam alívio uma vez por evento; volume do turbo deixa de controlar pressão/enchimento. Overrun exige queda de giro e baixa carga, preserva baixa carga estável e respeita carburadores; retomada suavizada. Não é uma ECU ou modelo de torque calibrado.
 - Referência de nível: novos projetos LAB usam +5 dB em todas as famílias, incluindo Wankel; sem normalização/AGC por captura. Ganhos de projetos existentes não são reescritos. Modo legacy mantém o processamento anterior para comparar o mesmo motor/controles; renders históricos preservados.
