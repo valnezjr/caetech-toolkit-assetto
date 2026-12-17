@@ -1,18 +1,18 @@
-import {mountCaetechSuggestions} from './suggestions.mjs?v=dcb99c51d3c4';
-import {mountChoiceCards} from './choice-cards.mjs?v=dcb99c51d3c4';
-import {mountWorkflow,mountNotices} from './workflow-ui.mjs?v=dcb99c51d3c4';
-import {astonV8Reference,v8SourceStudy,v8OpenStudy,compactSourceStudy,dieselStudy,remainingSourceStudy} from './sound-references.mjs?v=dcb99c51d3c4';
-import {mountStudio} from './studio.mjs?v=dcb99c51d3c4';
-import {reference,VERSION} from './core.mjs?v=dcb99c51d3c4';
-import {channelIds,cleanMixer} from './mixer.mjs?v=dcb99c51d3c4';
-import {mountLibrary} from './library-ui.mjs?v=dcb99c51d3c4';
-import {mountProduction,workerJob} from './production-ui.mjs?v=dcb99c51d3c4';
-import {mountCalibration} from './calibration-ui.mjs?v=dcb99c51d3c4';
-import {defaultTone} from './tone.mjs?v=dcb99c51d3c4';
-import {defaultSound,effectDefaults} from './sound-design.mjs?v=dcb99c51d3c4';
-import {eventHz,migrateDefinition} from './definition.mjs?v=dcb99c51d3c4';
-import {drawEngine,drawResponse} from './visual.mjs?v=dcb99c51d3c4';
-import {mountPedals} from './pedals-ui.mjs?v=dcb99c51d3c4';
+import {mountCaetechSuggestions} from './suggestions.mjs?v=a93044d12ccf';
+import {mountChoiceCards} from './choice-cards.mjs?v=a93044d12ccf';
+import {mountWorkflow,mountNotices} from './workflow-ui.mjs?v=a93044d12ccf';
+import {astonV8Reference,v8SourceStudy,v8OpenStudy,compactSourceStudy,dieselStudy,remainingSourceStudy} from './sound-references.mjs?v=a93044d12ccf';
+import {mountStudio} from './studio.mjs?v=a93044d12ccf';
+import {reference,VERSION} from './core.mjs?v=a93044d12ccf';
+import {channelIds,cleanMixer} from './mixer.mjs?v=a93044d12ccf';
+import {mountLibrary} from './library-ui.mjs?v=a93044d12ccf';
+import {mountProduction,workerJob} from './production-ui.mjs?v=a93044d12ccf';
+import {mountCalibration} from './calibration-ui.mjs?v=a93044d12ccf';
+import {defaultTone} from './tone.mjs?v=a93044d12ccf';
+import {defaultSound,effectDefaults} from './sound-design.mjs?v=a93044d12ccf';
+import {eventHz,migrateDefinition} from './definition.mjs?v=a93044d12ccf';
+import {drawEngine,drawResponse} from './visual.mjs?v=a93044d12ccf';
+import {mountPedals} from './pedals-ui.mjs?v=a93044d12ccf';
 const $=id=>document.getElementById(id),rpm=$('rpm'),load=$('load'),volume=$('volume'),play=$('play'),download=$('download'),status=$('status');
 let choiceCards;let library=null,production=null,studioHandle,mixerState=cleanMixer(),previewBalance=1;
 const format=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
@@ -84,8 +84,6 @@ for(const b of document.querySelectorAll('[data-wastegate-style]'))b.addEventLis
 for(const b of document.querySelectorAll('[data-flutter-style]'))b.addEventListener('click',()=>{flutterStyle=b.dataset.flutterStyle;if(flutterStyle!=='off'&&+$('flutter').value===0)$('flutter').value=65;update();});
 for(const key of Object.keys(defaultTone)){const face=$('dial-'+key),input=$('tune-'+key);if(!face)continue;let drag=null;face.addEventListener('pointerdown',event=>{if(event.button!==0)return;event.preventDefault();face.setPointerCapture(event.pointerId);input.focus();drag={y:event.clientY,value:+input.value};});face.addEventListener('pointermove',event=>{if(!drag)return;const span=Number(input.max)-Number(input.min);input.value=Math.max(Number(input.min),Math.min(Number(input.max),drag.value+(drag.y-event.clientY)*span/140));update();});for(const event of ['pointerup','pointercancel','lostpointercapture'])face.addEventListener(event,()=>{drag=null;});face.addEventListener('click',event=>event.preventDefault());face.addEventListener('dblclick',()=>{input.value=defaultTone[key];update();});}
 for(const b of document.querySelectorAll('[data-texture]'))b.addEventListener('click',()=>{const [organic,burble]={original:[0,0],organic:[.45,.12],aggressive:[.65,.65]}[b.dataset.texture];$('tune-organic').value=organic;$('tune-burble').value=burble;update();});
-$('open-engine-tone').addEventListener('click',()=>{$('tune-openness').value=.75;update();});
-$('legacy-engine-tone').addEventListener('click',()=>{$('tune-openness').value=0;update();});
 $('tone-reset').addEventListener('click',()=>{for(const [key,value]of Object.entries(defaultTone))$('tune-'+key).value=value;update();});
 const tabs=Array.from(document.querySelectorAll('[role=tab]'));let workflowUI;let workflowStage=null;const workflowScroll=new Map();
 function selectTab(tab){if(!tab)return;const scroller=$('stage-scroll');if(workflowStage)workflowScroll.set(workflowStage,scroller.scrollTop||0);scroller.scrollTop=workflowScroll.get(tab.id)||0;workflowStage=tab.id;for(const b of tabs){const selected=b===tab;b.setAttribute('aria-selected',String(selected));b.tabIndex=selected?0:-1;$(b.getAttribute('aria-controls')).hidden=!selected;}tab.dataset.visited='true';$('workflow-position').textContent='ETAPA '+String(tabs.indexOf(tab)+1).padStart(2,'0')+' / '+tabs.length;$('workflow-title').textContent=tab.dataset.label;const engineering=['engine','automation','intake','turbo','exhaust'].includes(tab.dataset.panel);document.querySelector('[data-workflow-apply]')?.setAttribute('data-active',String(engineering));workflowUI?.updateStage(tab);}
@@ -101,7 +99,7 @@ async function toggleAudio(withStarter=false){const ticket=startToken;
   if(starting)return;starting=true;play.disabled=!withStarter;setIgnitionState(context?.state==='running',true);
   try{
     if(!context){
-      context=new AudioContext({latencyHint:'interactive'});context.addEventListener('statechange',()=>{if(!starting&&!cranking)setIgnitionState(context?.state==='running');});await context.audioWorklet.addModule(new URL('./preview-worklet.mjs?v=dcb99c51d3c4',import.meta.url));node=new AudioWorkletNode(context,'soundworks-i5',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[1]});if(withStarter)node.port.postMessage({cancelStart:true});
+      context=new AudioContext({latencyHint:'interactive'});context.addEventListener('statechange',()=>{if(!starting&&!cranking)setIgnitionState(context?.state==='running');});await context.audioWorklet.addModule(new URL('./preview-worklet.mjs?v=a93044d12ccf',import.meta.url));node=new AudioWorkletNode(context,'soundworks-i5',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[1]});if(withStarter)node.port.postMessage({cancelStart:true});
       node.port.onmessage=({data})=>{
         if(data.engineStarted){if(cranking&&holdActive){cranking=false;setIgnitionState(true);status.textContent='Motor ligado · toque em START/STOP para desligar.';}return;}if(Number.isFinite(data.startProgress)&&cranking)play.style.setProperty('--start-progress',String(data.startProgress));if(data.startCancelled)return;if(data.recordingDone){production?.onRecording(data);return;}if(data.recordingStarted)return;if(data.error){status.textContent='Motor não aplicado: '+data.error;return;}if(data.applied)return;if(data.auditionDone){endAudition();return;}if(play.dataset.state==='off')return;
         $('wastegate-live').textContent='Abertura estimada: '+Math.round((data.wastegateOpen||0)*100)+'%';$('flutter-live').textContent=(data.flutterEvents||0)+' soltadas com flutter';$('limiter-live').textContent=data.cut>0?'Corte ativo · '+Math.round(data.cut*100)+'%':activeDefinition.limiter?.method&&activeDefinition.limiter.method!=='off'?'Corte armado':'Corte desativado';$('blower-live').hidden=!activeDefinition.turboType.startsWith('super_');$('blower-live').textContent='Compressor '+Math.round(data.blowerRPM||0).toLocaleString('pt-BR')+' RPM';$('boost-value').value=Number(data.boost||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' bar';$('rpm-value').value=format.format(Math.round(data.rpm));$('hz-value').value=format.format(data.hz);animateEngine(data.angle||0);if(data.intake)$('intake-live').textContent='Ao vivo · '+(data.intake.variableActive?'percurso curto':'percurso principal')+' · ressonância aproximada '+Math.round(data.intake.runnerHz)+' Hz';
@@ -133,7 +131,7 @@ $('test-limiter').addEventListener('click',async()=>{$('studio-apply').click();i
 $('cancel-audition').addEventListener('click',()=>{node?.port.postMessage({cancelAudition:true});endAudition();});
 download.addEventListener('click',()=>{
   download.disabled=true;status.textContent='Renderizando WAV em segundo plano…';const requestedRpm=+rpm.value,definition=activeDefinition;
-  const finish=()=>{worker?.terminate();worker=null;download.disabled=false;};worker=new Worker(new URL('./export-worker.mjs?v=dcb99c51d3c4',import.meta.url),{type:'module'});
+  const finish=()=>{worker?.terminate();worker=null;download.disabled=false;};worker=new Worker(new URL('./export-worker.mjs?v=a93044d12ccf',import.meta.url),{type:'module'});
   worker.onmessage=({data})=>{if(data.error)status.textContent='Falha ao renderizar: '+data.error;else{const url=URL.createObjectURL(new Blob([data.bytes],{type:'audio/wav'}));const a=document.createElement('a');a.href=url;a.download='soundworks-'+definition.architecture+'-'+definition.cylinders+'-'+requestedRpm+'rpm.wav';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);status.textContent='Download solicitado · WAV 48 kHz/24 bits com sua afinação.';}finish();};worker.onerror=()=>{status.textContent='Falha ao iniciar o renderizador.';finish();};worker.postMessage({definition,rpm:requestedRpm,load:+load.value/100,sound:soundOptions(),tone:toneOptions(),mixer:mixerOptions(),release:$('export-release').checked});
 });
 studioHandle=mountStudio(applyDefinition,soundOptions,toneOptions,mixerOptions,c=>library.importProject(c),{needsConfirmation:config=>library.needsConfirmation(config),prepare:(config,save,name)=>library.beginBase(config,save,name)});applyDefinition(studioHandle.definition,studioHandle.sound,null,studioHandle.tone,studioHandle.mixer);

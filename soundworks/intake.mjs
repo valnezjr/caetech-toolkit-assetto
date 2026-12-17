@@ -1,4 +1,4 @@
-import {physicalBankMap} from './definition.mjs?v=dcb99c51d3c4';
+import {physicalBankMap} from './definition.mjs?v=a93044d12ccf';
 // Original procedural intake acoustics. Geometric resonances are approximations,
 // not measured manifolds or an airflow/torque solver.
 export const intakeDefaults=Object.freeze({enabled:false,profile:'standard-mid',manifold:'single',filter:'panel',runnerLength:.32,shortLength:.16,runnerDiameter:.045,plenumVolume:3,resonance:.45,airAmount:.35,filterDamping:.5,variable:false,switchRpm:4500});

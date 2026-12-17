@@ -1,17 +1,17 @@
-import {validateComponents} from './components.mjs?v=dcb99c51d3c4';
-import {validateIntake,IntakeVoice} from './intake.mjs?v=dcb99c51d3c4';
-import {validateAutomation,AutomationVoice} from './automation.mjs?v=dcb99c51d3c4';
-import {crankProfile,matchesCrank} from './crankshaft.mjs?v=dcb99c51d3c4';
+import {validateComponents} from './components.mjs?v=a93044d12ccf';
+import {validateIntake,IntakeVoice} from './intake.mjs?v=a93044d12ccf';
+import {validateAutomation,AutomationVoice} from './automation.mjs?v=a93044d12ccf';
+import {crankProfile,matchesCrank} from './crankshaft.mjs?v=a93044d12ccf';
 // Original research prototype. SI units except explicitly named fields.
-import {SoundDesign} from './sound-design.mjs?v=dcb99c51d3c4';
-import {Tone} from './tone.mjs?v=dcb99c51d3c4';
-import {CombustionTexture,DieselPressure} from './combustion-texture.mjs?v=dcb99c51d3c4';
-import {BankNetwork} from './bank-network.mjs?v=dcb99c51d3c4';
-import {pathLength} from './bezier.mjs?v=dcb99c51d3c4';
-import {Limiter,limiterConfig} from './limiter.mjs?v=dcb99c51d3c4';
-import {Mixer,channelIds} from './mixer.mjs?v=dcb99c51d3c4';
-import {exhaustGeometry,checkBends,exhaustProfiles} from './exhaust.mjs?v=dcb99c51d3c4';
-import {migrateDefinition,architectures,turboTypes,cycleDegrees,sweptVolume} from './definition.mjs?v=dcb99c51d3c4';
+import {SoundDesign} from './sound-design.mjs?v=a93044d12ccf';
+import {Tone} from './tone.mjs?v=a93044d12ccf';
+import {CombustionTexture,DieselPressure} from './combustion-texture.mjs?v=a93044d12ccf';
+import {BankNetwork} from './bank-network.mjs?v=a93044d12ccf';
+import {pathLength} from './bezier.mjs?v=a93044d12ccf';
+import {Limiter,limiterConfig} from './limiter.mjs?v=a93044d12ccf';
+import {Mixer,channelIds} from './mixer.mjs?v=a93044d12ccf';
+import {exhaustGeometry,checkBends,exhaustProfiles} from './exhaust.mjs?v=a93044d12ccf';
+import {migrateDefinition,architectures,turboTypes,cycleDegrees,sweptVolume} from './definition.mjs?v=a93044d12ccf';
 export const VERSION = 'studio-research-35';
 export const reference = Object.freeze({schemaVersion:1, cylinders:5, boreMm:83, strokeMm:92,
   compression:9.5, idle:850, redline:7500, firingOrder:[1,2,4,5,3],

@@ -1,4 +1,4 @@
-import {pathLength,straightCubic} from './bezier.mjs?v=dcb99c51d3c4';
+import {pathLength,straightCubic} from './bezier.mjs?v=a93044d12ccf';
 // Read-only bridge for saved projects. The curve drawing UI was replaced by profiles.
 export function mountHeader(){
  let paths;

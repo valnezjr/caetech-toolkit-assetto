@@ -1,9 +1,9 @@
-import {checkedConfig} from './render-tools.mjs?v=dcb99c51d3c4';
-import {migrateDefinition} from './definition.mjs?v=dcb99c51d3c4';
-import {exhaustGeometry} from './exhaust.mjs?v=dcb99c51d3c4';
-import {defaultSound} from './sound-design.mjs?v=dcb99c51d3c4';
-import {defaultTone} from './tone.mjs?v=dcb99c51d3c4';
-import {cleanMixer} from './mixer.mjs?v=dcb99c51d3c4';
+import {checkedConfig} from './render-tools.mjs?v=a93044d12ccf';
+import {migrateDefinition} from './definition.mjs?v=a93044d12ccf';
+import {exhaustGeometry} from './exhaust.mjs?v=a93044d12ccf';
+import {defaultSound} from './sound-design.mjs?v=a93044d12ccf';
+import {defaultTone} from './tone.mjs?v=a93044d12ccf';
+import {cleanMixer} from './mixer.mjs?v=a93044d12ccf';
 export function projectConfigKey(config){if(!config)return '';const d=migrateDefinition(config.definition),g=exhaustGeometry(d),sort=x=>Array.isArray(x)?x.map(sort):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,sort(x[k])])):x;return JSON.stringify(sort({definition:{...d,exhaustRoute:g.segments,exhaustLength:g.length,exhaustBends:[]},sound:{...defaultSound,...config.sound},tone:{...defaultTone,...config.tone},mixer:cleanMixer(config.mixer)}));}
 export const copy=x=>structuredClone(x);
 export class History {
