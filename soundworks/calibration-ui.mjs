@@ -1,6 +1,6 @@
-import {workerJob,downloadFile} from './production-ui.mjs?v=5061850ea51a';
-import {spectrum} from './analysis.mjs?v=5061850ea51a';
-import {eventHz} from './definition.mjs?v=5061850ea51a';
+import {workerJob,downloadFile} from './production-ui.mjs?v=5c00f7e03e73';
+import {spectrum} from './analysis.mjs?v=5c00f7e03e73';
+import {eventHz} from './definition.mjs?v=5c00f7e03e73';
 export function mountCalibration({getConfig,pauseEngine}){
   const $=id=>document.getElementById(id);let generated=null,reference=null,probeConfig=null,probeRPM=3000,urls=[],map=null,revealed=false,reviewed=false;
   function sourcePlayers(){revealed=false;reviewed=false;$('cal-preferred').value='none';const a=$('cal-audio-a'),b=$('cal-audio-b');for(const u of urls)URL.revokeObjectURL(u);urls=[];if(!generated)return;const files=reference?[generated,reference]:[generated];map=reference&&crypto.getRandomValues(new Uint8Array(1))[0]%2?['reference','synth']:['synth','reference'];for(const [i,p]of [a,b].entries()){const kind=map[i],file=kind==='synth'?generated:reference;if(file){const url=URL.createObjectURL(file.blob);urls.push(url);p.src=url;}else p.removeAttribute('src');}if(reference){const target=Math.min(generated.rms,reference.rms);a.volume=Math.min(1,target/(map[0]==='synth'?generated.rms:reference.rms)||1);b.volume=Math.min(1,target/(map[1]==='synth'?generated.rms:reference.rms)||1);}$('cal-reveal-result').textContent='Identidades ocultas até revelar. Igualação aproximada por RMS do arquivo inteiro.';}

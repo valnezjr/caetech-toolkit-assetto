@@ -1,20 +1,21 @@
 {
-  "builtAt": "2026-12-17T08:06:19.597Z",
-  "connector": "downloads/caetech-conector-dcfd75fad71d.zip",
-  "connectorDownload": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-conector-dcfd75fad71d.zip",
-  "connectorSha256": "dcfd75fad71de1b4dc2f6a240c60de8dcb2e61278cc31f2f37f62f0bb2c79260",
+  "builtAt": "2026-12-17T08:21:03.819Z",
+  "connector": "downloads/caetech-conector-f0185d1084d9.zip",
+  "connectorDownload": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-conector-f0185d1084d9.zip",
+  "connectorSha256": "f0185d1084d91e90d99e2c389d12c0f25305ff1ef7ad7d949876eded1af96e53",
   "connectorPackage": {
-    "url": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-conector-dcfd75fad71d.zip",
-    "size": 7101113,
-    "sha256": "dcfd75fad71de1b4dc2f6a240c60de8dcb2e61278cc31f2f37f62f0bb2c79260",
+    "url": "https://raw.githubusercontent.com/valnezjr/caetech-toolkit-assetto/main/downloads/caetech-conector-f0185d1084d9.zip",
+    "size": 7119753,
+    "sha256": "f0185d1084d91e90d99e2c389d12c0f25305ff1ef7ad7d949876eded1af96e53",
     "files": {
-      "src/app.cjs": "659f41b397c2c189af95097799fdd8669e3b4bf09837eb90befa829adcce91e4",
-      "soundworks/index.html": "ec37f683d5d3caccb0d43ab4fb8838d1d97364d9023a34b8de2f5682ffa0827e",
-      "soundworks/preview.css": "4e5a8ab13996561817bb49fb0e19b84caaa300e54321673e9c91e38b72ac2c1f",
+      "src/app.cjs": "9f1ac392a68129ad4af0d28104baef09ecdf3db7545f525181807c8c1bdd030c",
+      "soundworks/index.html": "cb3047432ca7e68116f8fae6001cc7c022bdde94f64d25f09d3d7c3337709671",
+      "soundworks/preview.css": "2c501c074106ea1b0af77e0cd9273926a28b02e72f5ac9c3d5e2c95bd371fb35",
       "soundworks/ds/tokens.css": "dce6e201b44ba64e3789da99cf3b5dbfecd869b42fa3bb07ba57bd97303b633a",
       "soundworks/ds/components.css": "37fa914f3dd4d975a7139eafa897f0a84852268447b23f9b932e5a6a48644743",
       "soundworks/ds/LICENSE": "23134c3c2cd72d7a6133a687cfa7d59677305973d8067baaca3cf03b40573415",
-      "soundworks/workflow-ui.mjs": "433598ddeadece3b55ee53a797507285b4dfc069ce0ab787a2fb1e47136b8d27",
+      "soundworks/suggestions.mjs": "728af1d93618c53408bf93f0c7c6bb98f0a1fd433c0d3d02c27214cb09eec8a7",
+      "soundworks/workflow-ui.mjs": "c7b931dc995d8a0cba5104dd79d2989d5279105f5d9c607f16d465859cb305c5",
       "soundworks/source-defaults.mjs": "2d473b84c642291980c86897703293a5e2f3edb3981bbd1fbe4773c3772f78a1",
       "soundworks/choice-cards.mjs": "a422db0eff3ae5f11499a466c9e001a63fb11f27415e825289034991d9d0794b",
       "soundworks/starter.mjs": "c89df6aa2d36e466922fc999cac63e6d43c46e671372495dfb6c05716ce3d326",
@@ -27,7 +28,7 @@
       "soundworks/crankshaft.mjs": "e72109ad79007e75ef4588b672ac8fc154b6cddc69a82bb99d66c79f97879391",
       "soundworks/firing-ui.mjs": "de7b379100ea42a73bf9ecd68c0e5b3cf9103343c1601b282925dc121fc14918",
       "soundworks/sound-references.mjs": "ceccf5bb29d32879d8c5cf8c149318d04191343f09658cd9130ac6777272121a",
-      "soundworks/preview.mjs": "a51b61e25009a4cec1bd615ddfca0d6f659de1f33bf580b791572becbcc36b00",
+      "soundworks/preview.mjs": "6830dd46182c0d57d67370c7f1522280c582f84ebd36add02d1622d088a0ec09",
       "soundworks/core.mjs": "16f3858507e88e96ac68d066132636e92aa81b4a157de55b17f55330627732f6",
       "soundworks/wav.mjs": "f7ca4695cd63199506f939387a6b315263bca65d949eb23fa3597b41fc4c04db",
       "soundworks/preview-worklet.mjs": "6954f80b8fad8822ec4e51702896e8798bba62615b1e1dad7ebc25c609077c5f",
@@ -36,7 +37,7 @@
       "soundworks/pedals-ui.mjs": "d355341d8e0a22115685ead8850b9adb2407ef84b351a161938d7931afc5e43e",
       "soundworks/sound-design.mjs": "9d9e5273837a68e11cb1394fd957090b412301c7238a5397a03024d80e5238d1",
       "soundworks/definition.mjs": "baec66ce3bbf426333ab0c2026f89c6e31a11d4d1144c4f43f1e6d1e67cc3d7e",
-      "soundworks/studio.mjs": "4471c55bc312a4a5ee35ed42a718fe458a4b5ff63e7815f7b5405296e5ec722d",
+      "soundworks/studio.mjs": "3c6ae6980f77d4ab4a812f25e4968e86d2fe5766e6bcd7f642cc2ca25859964e",
       "soundworks/tone.mjs": "ec13d0db788667e30bdf1156a57d9de4a398fa4aba98aec3e8daeba7f279b13f",
       "soundworks/visual.mjs": "05b8f57bb4a8eff8396309931061fbd628d669afb1040f047def81fd87dd7691",
       "soundworks/mixer.mjs": "2704c7304a2f638fd79d685a7e51ce7ff4a8da0beff53e75d805d923652669e5",
@@ -310,5 +311,5 @@
       "LEIA-ME.txt": "47a42508b0ed2902871f1b00a84c8cbae5c602f3a0e98e0b8b7698a7c17e62d4"
     }
   },
-  "files": 251
+  "files": 252
 }

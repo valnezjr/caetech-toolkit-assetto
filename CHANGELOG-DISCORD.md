@@ -1,9 +1,15 @@
-# Soundworks — Volumes iniciais — 17/12/2026
+# Soundworks — Sugestões Caetech — 17/12/2026
 
-- Bases padrão começam com mais 5 dB de ganho de timbre.
-- Bases comuns: +5 dB. Wankel: +17 dB, preservando os +12 dB anteriores e somando o novo acréscimo.
-- Monitor inicia em 80%; ele só altera a escuta, sem mudar o WAV.
-- Projetos salvos e configurações de comparação conservam seus valores. Selecionar a mesma base não acumula ganho.
+Três configurações do autor agora aparecem em Base → Sugestões Caetech:
+- CAETECH EVO3 1.5VR
+- CAETECH 2.5L 5CORE
+- Caetech 2.9 Flat6 EVO
 
-Recarregue com Ctrl+F5. Para gerar/aplicar som no carro, use o conector atualizado, no mesmo núcleo do Studio.
+Carregadas a partir dos JSONs originais, com afinação, efeitos, admissão/escape e mixer preservados. Ganhos próprios: 5 / 4,7 / 4,2 dB; não recebem novamente o ganho das bases padrão.
+
+Cada sugestão abre um projeto independente e mantém o anterior. Corrigido arredondamento involuntário ao salvar uma configuração carregada sem alterações. Monitor continua iniciando em 80%.
+
+224 testes aprovados; carregamento e tela pequena conferidos no navegador. Núcleo 35 e Runtime mantidos. Projetos de núcleos anteriores usam a migração normal, sem promessa de reprodução idêntica entre versões históricas.
+
+Recarregue com Ctrl+F5.
 https://valnezjr.github.io/caetech-toolkit-assetto/

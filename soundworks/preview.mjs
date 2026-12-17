@@ -1,17 +1,18 @@
-import {mountChoiceCards} from './choice-cards.mjs?v=5061850ea51a';
-import {mountWorkflow,mountNotices} from './workflow-ui.mjs?v=5061850ea51a';
-import {astonV8Reference,v8SourceStudy,v8OpenStudy,compactSourceStudy,dieselStudy,remainingSourceStudy} from './sound-references.mjs?v=5061850ea51a';
-import {mountStudio} from './studio.mjs?v=5061850ea51a';
-import {reference,VERSION} from './core.mjs?v=5061850ea51a';
-import {channelIds,cleanMixer} from './mixer.mjs?v=5061850ea51a';
-import {mountLibrary} from './library-ui.mjs?v=5061850ea51a';
-import {mountProduction,workerJob} from './production-ui.mjs?v=5061850ea51a';
-import {mountCalibration} from './calibration-ui.mjs?v=5061850ea51a';
-import {defaultTone} from './tone.mjs?v=5061850ea51a';
-import {defaultSound,effectDefaults} from './sound-design.mjs?v=5061850ea51a';
-import {eventHz,migrateDefinition} from './definition.mjs?v=5061850ea51a';
-import {drawEngine,drawResponse} from './visual.mjs?v=5061850ea51a';
-import {mountPedals} from './pedals-ui.mjs?v=5061850ea51a';
+import {mountCaetechSuggestions} from './suggestions.mjs?v=5c00f7e03e73';
+import {mountChoiceCards} from './choice-cards.mjs?v=5c00f7e03e73';
+import {mountWorkflow,mountNotices} from './workflow-ui.mjs?v=5c00f7e03e73';
+import {astonV8Reference,v8SourceStudy,v8OpenStudy,compactSourceStudy,dieselStudy,remainingSourceStudy} from './sound-references.mjs?v=5c00f7e03e73';
+import {mountStudio} from './studio.mjs?v=5c00f7e03e73';
+import {reference,VERSION} from './core.mjs?v=5c00f7e03e73';
+import {channelIds,cleanMixer} from './mixer.mjs?v=5c00f7e03e73';
+import {mountLibrary} from './library-ui.mjs?v=5c00f7e03e73';
+import {mountProduction,workerJob} from './production-ui.mjs?v=5c00f7e03e73';
+import {mountCalibration} from './calibration-ui.mjs?v=5c00f7e03e73';
+import {defaultTone} from './tone.mjs?v=5c00f7e03e73';
+import {defaultSound,effectDefaults} from './sound-design.mjs?v=5c00f7e03e73';
+import {eventHz,migrateDefinition} from './definition.mjs?v=5c00f7e03e73';
+import {drawEngine,drawResponse} from './visual.mjs?v=5c00f7e03e73';
+import {mountPedals} from './pedals-ui.mjs?v=5c00f7e03e73';
 const $=id=>document.getElementById(id),rpm=$('rpm'),load=$('load'),volume=$('volume'),play=$('play'),download=$('download'),status=$('status');
 let choiceCards;let library=null,production=null,studioHandle,mixerState=cleanMixer(),previewBalance=1;
 const format=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
@@ -100,7 +101,7 @@ async function toggleAudio(withStarter=false){const ticket=startToken;
   if(starting)return;starting=true;play.disabled=!withStarter;setIgnitionState(context?.state==='running',true);
   try{
     if(!context){
-      context=new AudioContext({latencyHint:'interactive'});context.addEventListener('statechange',()=>{if(!starting&&!cranking)setIgnitionState(context?.state==='running');});await context.audioWorklet.addModule(new URL('./preview-worklet.mjs?v=5061850ea51a',import.meta.url));node=new AudioWorkletNode(context,'soundworks-i5',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[1]});if(withStarter)node.port.postMessage({cancelStart:true});
+      context=new AudioContext({latencyHint:'interactive'});context.addEventListener('statechange',()=>{if(!starting&&!cranking)setIgnitionState(context?.state==='running');});await context.audioWorklet.addModule(new URL('./preview-worklet.mjs?v=5c00f7e03e73',import.meta.url));node=new AudioWorkletNode(context,'soundworks-i5',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[1]});if(withStarter)node.port.postMessage({cancelStart:true});
       node.port.onmessage=({data})=>{
         if(data.engineStarted){if(cranking&&holdActive){cranking=false;setIgnitionState(true);status.textContent='Motor ligado · toque em START/STOP para desligar.';}return;}if(Number.isFinite(data.startProgress)&&cranking)play.style.setProperty('--start-progress',String(data.startProgress));if(data.startCancelled)return;if(data.recordingDone){production?.onRecording(data);return;}if(data.recordingStarted)return;if(data.error){status.textContent='Motor não aplicado: '+data.error;return;}if(data.applied)return;if(data.auditionDone){endAudition();return;}if(play.dataset.state==='off')return;
         $('wastegate-live').textContent='Abertura estimada: '+Math.round((data.wastegateOpen||0)*100)+'%';$('flutter-live').textContent=(data.flutterEvents||0)+' soltadas com flutter';$('limiter-live').textContent=data.cut>0?'Corte ativo · '+Math.round(data.cut*100)+'%':activeDefinition.limiter?.method&&activeDefinition.limiter.method!=='off'?'Corte armado':'Corte desativado';$('blower-live').hidden=!activeDefinition.turboType.startsWith('super_');$('blower-live').textContent='Compressor '+Math.round(data.blowerRPM||0).toLocaleString('pt-BR')+' RPM';$('boost-value').value=Number(data.boost||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' bar';$('rpm-value').value=format.format(Math.round(data.rpm));$('hz-value').value=format.format(data.hz);animateEngine(data.angle||0);if(data.intake)$('intake-live').textContent='Ao vivo · '+(data.intake.variableActive?'percurso curto':'percurso principal')+' · ressonância aproximada '+Math.round(data.intake.runnerHz)+' Hz';
@@ -132,11 +133,12 @@ $('test-limiter').addEventListener('click',async()=>{$('studio-apply').click();i
 $('cancel-audition').addEventListener('click',()=>{node?.port.postMessage({cancelAudition:true});endAudition();});
 download.addEventListener('click',()=>{
   download.disabled=true;status.textContent='Renderizando WAV em segundo plano…';const requestedRpm=+rpm.value,definition=activeDefinition;
-  const finish=()=>{worker?.terminate();worker=null;download.disabled=false;};worker=new Worker(new URL('./export-worker.mjs?v=5061850ea51a',import.meta.url),{type:'module'});
+  const finish=()=>{worker?.terminate();worker=null;download.disabled=false;};worker=new Worker(new URL('./export-worker.mjs?v=5c00f7e03e73',import.meta.url),{type:'module'});
   worker.onmessage=({data})=>{if(data.error)status.textContent='Falha ao renderizar: '+data.error;else{const url=URL.createObjectURL(new Blob([data.bytes],{type:'audio/wav'}));const a=document.createElement('a');a.href=url;a.download='soundworks-'+definition.architecture+'-'+definition.cylinders+'-'+requestedRpm+'rpm.wav';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);status.textContent='Download solicitado · WAV 48 kHz/24 bits com sua afinação.';}finish();};worker.onerror=()=>{status.textContent='Falha ao iniciar o renderizador.';finish();};worker.postMessage({definition,rpm:requestedRpm,load:+load.value/100,sound:soundOptions(),tone:toneOptions(),mixer:mixerOptions(),release:$('export-release').checked});
 });
 studioHandle=mountStudio(applyDefinition,soundOptions,toneOptions,mixerOptions,c=>library.importProject(c),{needsConfirmation:config=>library.needsConfirmation(config),prepare:(config,save,name)=>library.beginBase(config,save,name)});applyDefinition(studioHandle.definition,studioHandle.sound,null,studioHandle.tone,studioHandle.mixer);
 library=mountLibrary({getConfig,beforeSave:()=>studioHandle.applyDraft(),applyConfig:c=>studioHandle.load(c),measure:async(a,b)=>(await workerJob({type:'compare',a,b}).promise).levels,onBalance:value=>{previewBalance=value;node?.port.postMessage({balance:value});}});
+mountCaetechSuggestions({load:async config=>{studioHandle.applyDraft();await library.importProject(config);}});
 for(const button of document.querySelectorAll('[data-diesel-study]'))button.addEventListener('click',async()=>{button.disabled=true;try{await library.importProject(dieselStudy(Number(button.dataset.dieselStudy)));$('reference-status').textContent='Estudo diesel com batida do bloco, faixa 750–4.500 RPM e resposta de bancada própria.';}catch(error){status.textContent=error.message;}finally{button.disabled=false;}});
 for(const button of document.querySelectorAll('[data-source-study]'))button.addEventListener('click',async()=>{button.disabled=true;try{await library.importProject(['i3','i4','flat4','v4','rotary2','rotary3','v12'].includes(button.dataset.sourceStudy)?compactSourceStudy(button.dataset.sourceStudy):remainingSourceStudy(button.dataset.sourceStudy));$('reference-status').textContent='Fonte revisada carregada. Compare ao mesmo giro e carga; o projeto anterior foi preservado.';}catch(error){status.textContent=error.message;}finally{button.disabled=false;}});
 $('reference-v8-open').addEventListener('click',async()=>{const button=$('reference-v8-open');button.disabled=true;try{await library.importProject(v8OpenStudy());$('studio-status').textContent='V8 mais aberto. Compare com V8 · fonte em teste no mesmo giro e carga.';}catch(error){status.textContent=error.message;}finally{button.disabled=false;}});

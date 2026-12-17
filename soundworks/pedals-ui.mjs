@@ -1,4 +1,4 @@
-import {calibrate,throttle,validMapping,standardTriggerMapping} from './pedals.mjs?v=5061850ea51a';
+import {calibrate,throttle,validMapping,standardTriggerMapping} from './pedals.mjs?v=5c00f7e03e73';
 export function mountPedals(send,onMode){
  const $=id=>document.getElementById(id),device=$('pedal-device'),enabled=$('pedal-enabled'),message=$('pedal-status');
  const saved=new Map();let mapping=null,released=null,lastList=null,lastSent=0,selectedId='',preferred='',waitingRelease=false;

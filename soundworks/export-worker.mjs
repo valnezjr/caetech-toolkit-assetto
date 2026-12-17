@@ -1,3 +1,3 @@
-import {render} from './core.mjs?v=5061850ea51a';
-import {wav24} from './wav.mjs?v=5061850ea51a';
+import {render} from './core.mjs?v=5c00f7e03e73';
+import {wav24} from './wav.mjs?v=5c00f7e03e73';
 self.onmessage=({data})=>{try{const result=render({definition:data.definition,rpm:data.rpm,load:data.load,sound:data.sound,tone:data.tone,mixer:data.mixer,releaseAt:data.release?1.5:null,seconds:3});const bytes=wav24(result.audio);self.postMessage({bytes},[bytes.buffer]);}catch(error){self.postMessage({error:error.message});}};
